@@ -1,10 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
 import { classify, defaultLevel, hasSecret, maskKeys, redact, rosterOf, type Company } from '@bureau/shared';
 import { Engine, MAX_CALLS } from '../engine.ts';
-import { parseResults, publicUrl, sharpSearchArgs, WebConnector, PAGE } from '../connectors/web.ts';
+import { parseResults, publicUrl, sharpSearchArgs, WebConnector, PAGE, bundledSearch } from '../connectors/web.ts';
 import type { McpLink, UpstreamTool } from '../connectors/local-mcp.ts';
 import { Vault } from '../vault.ts';
 import { openGateway } from '../gateway.ts';
@@ -100,11 +100,36 @@ it('ne lit que des pages publiques en http(s)', () => {
     expect(publicUrl(bad), bad).toBeNull();
 });
 
-it('lance sharp-search dans un conteneur verrouillé, sans ses replis qui se font passer pour d’autres', () => {
+it('lance sharp-search dans un conteneur verrouillé, ou livré avec l’app dans un bac à sable', () => {
   const args = sharpSearchArgs('bureau-web-1');
-  expect(args).toEqual(expect.arrayContaining(['--read-only', '--cap-drop', 'ALL', '--no-fallbacks', 'no-new-privileges']));
+  expect(args).toEqual(expect.arrayContaining(['--read-only', '--cap-drop', 'ALL', 'no-new-privileges']));
   expect(args.find((a) => a.startsWith('ghcr.io/'))).toMatch(/@sha256:[0-9a-f]{64}$/);
   expect(args).not.toContain('--pull=always');
+  const dir = mkdtempSync(join(tmpdir(), 'bureau-recherche-'));
+  expect(bundledSearch(dir, dir + '/temp')).toBeNull();
+  writeFileSync(join(dir, 'lancer.py'), '');
+  const spec = bundledSearch(dir, dir + '/temp')!;
+  expect(spec.command).toBe('/usr/bin/sandbox-exec');
+  expect(spec.args.join(' ')).toMatch(/MAISON=\/.* OUTIL=\/.* TEMP=\/.*bac-a-sable\.sb .*python3\.14 -I -B .*lancer\.py$/);
+  // Aucune variable du Mac, et un dossier personnel vide : rien à lire, rien à emporter.
+  expect(Object.keys(spec.env!).sort()).toEqual(['HOME', 'LANG', 'PATH', 'TMPDIR']);
+  expect(spec.env!.HOME).toMatch(/\/temp$/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+it('la recherche normale tombe : Claude prend le relais, puis elle est réessayée', async () => {
+  let now = 0;
+  let broken = true;
+  const link = fakeLink({ tools: async () => { if (broken) throw new Error('arrêtée'); return TOOLS; } });
+  const web = new WebConnector(link, () => now, () => fakeLink());
+  await web.check();
+  expect(web.card()).toMatchObject({ state: 'disponible', detail: expect.stringMatching(/secours/) });
+  expect(web.usable()).toBe(true);
+  broken = false;
+  now += 11 * 60000;
+  web.usable();
+  await web.check();
+  expect(web.card()).toMatchObject({ state: 'disponible', detail: undefined });
 });
 
 it('n’est disponible qu’après un essai réussi, et se coupe si ses outils changent', async () => {
@@ -209,7 +234,7 @@ it('borne les appels par tour, et ne propose rien quand le service est indisponi
   await e.web!.check();
   await steps(10);
   expect(e.events().filter((x) => x.type === 'tool.called')).toHaveLength(MAX_CALLS);
-  expect(answers.at(-1)).toMatch(/Limite de 8 appels/);
+  expect(answers.at(-1)).toMatch(/Limite de 20 appels/);
 
   const none: (string[] | undefined)[] = [];
   const off = setup(

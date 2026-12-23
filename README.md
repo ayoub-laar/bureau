@@ -20,7 +20,7 @@ npx playwright install chromium   # navigateur piloté des employés
 npm run dev
 ```
 
-La recherche web des employés tourne dans Docker si Docker Desktop est lancé avant Bureau. Sans Docker, elle passe par Claude, avec l’abonnement connecté.
+La recherche web est [sharp-search](https://github.com/Belluxx/sharp-search), sans clé ni quota. L’app installée la livre, avec son propre Python. En développement, `node scripts/recherche.ts` l’assemble dans `build/` ; sans cet assemblage, Bureau utilise le conteneur Docker. L’outil de Claude ne sert qu’en secours.
 
 - [Bureau](http://127.0.0.1:5173/) rouvre la dernière company vue, la démo au premier lancement. Le nom de la company, en haut à gauche, ouvre l’**Accueil** : une carte par company, **+ Nouvelle company** et **Structures**.
 - La démo rejoue la journée inventée de Coffret & Co. Les deux essais de l’étape 2 sont archivés : ils se relisent sans aucun tour de modèle.
@@ -46,7 +46,7 @@ Pour comparer les décisions sur un objectif constant, `npm run compare` consomm
 
 ### Agir dans le monde réel (étape 4)
 
-- **Recherche web** : [sharp-search](https://github.com/Belluxx/sharp-search) (licence MIT) tourne sur le Mac dans un conteneur verrouillé, sans clé ni compte. Son image est figée par son empreinte. Un employé au travail peut faire 8 recherches ou lectures par tour. Les pages lues sont jointes à son brouillon dans « Fait ».
+- **Recherche web** : sharp-search tourne sur le Mac, dans un bac à sable qui lui interdit les fichiers personnels et le trousseau (ou dans un conteneur verrouillé). Sa version est figée par son empreinte. Un employé au travail peut faire 20 recherches ou lectures par tour. Les pages lues sont jointes à son brouillon dans « Fait ».
 - **Navigateur piloté** : chaque company a son Chromium, avec son profil dans `data/navigateurs/`. L’employé ouvre, lit, clique et remplit, au plus 20 gestes par tour, selon le mode du site réglé dans **Moteur → Sites du navigateur** : un site non listé se lit seulement, en Assisté c’est toi qui publies, paies ou envoies. L’écran de l’employé montre la vraie page en direct.
 - **Prendre la main** : depuis le cadenas d’une demande de connexion, le bandeau « Tu as la main » ou la fiche de l’employé (**Voir son navigateur**). Tu te connectes toi-même, double authentification comprise. Rien n’est enregistré pendant ce temps. **Rendre la main** permet de laisser un mot.
 - **Services** : **Moteur → Services** propose un catalogue. **Connecter** ouvre la page du service, ou demande une clé dans un champ protégé. Ses outils arrivent coupés : vérifier leur niveau, puis **Activer les outils**. Une lecture passe seule. Une écriture arrive dans les demandes avec l’appel exact, que le serveur exécute après ton accord. L’ajout par adresse est en bas du panneau, en mode avancé.

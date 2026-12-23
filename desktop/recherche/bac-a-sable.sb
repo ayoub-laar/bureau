@@ -1,0 +1,13 @@
+; La recherche lit des pages inconnues : elle n'a besoin ni des fichiers de la personne, ni du trousseau.
+; Même esprit que le conteneur : réseau sortant, lecture de son propre dossier, écriture dans le sien.
+(version 1)
+(allow default)
+(deny file-read* (subpath (param "MAISON")))
+(allow file-read-metadata (subpath (param "MAISON")))
+(allow file-read* (subpath (param "OUTIL")) (subpath (param "TEMP")))
+(deny file-write*)
+(allow file-write* (subpath (param "TEMP")) (literal "/dev/null") (literal "/dev/dtracehelper") (literal "/dev/tty"))
+(deny process-exec*)
+(allow process-exec* (subpath (param "OUTIL")) (literal "/bin/sh") (literal "/bin/bash"))
+(deny mach-lookup (global-name "com.apple.SecurityServer") (global-name "com.apple.securityd.xpc") (global-name "com.apple.pasteboard.1"))
+(deny appleevent-send)

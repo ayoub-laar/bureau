@@ -88,7 +88,7 @@ type Job = {
   waiting?: boolean;
 };
 /** Appels de connecteurs par tour : assez pour une recherche, sans vider le quota. */
-export const MAX_CALLS = 8;
+export const MAX_CALLS = 20;
 /** Actions dans le navigateur par tour : remplir un formulaire demande plusieurs gestes. */
 export const MAX_ACTIONS = 20;
 /** Un appel exact validé par Ayoub, que le serveur exécute lui-même, une seule fois. */

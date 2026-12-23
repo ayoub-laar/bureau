@@ -33,18 +33,27 @@ function environment() {
  * Serveur MCP local, lancé par Bureau en sous-processus (stdio), par exemple dans un conteneur
  * Docker. Il démarre au premier appel, redémarre après une panne et s'arrête avec le moteur.
  */
+export interface LocalSpec {
+  command: string;
+  args: string[];
+  /** Conteneur à retirer à la fermeture. */
+  container?: string;
+  /** Remplace l'environnement minimal, pour un programme livré avec l'app. */
+  env?: Record<string, string>;
+  cwd?: string;
+}
 export class LocalMcp implements McpLink {
   private client?: Promise<Client>;
-  private spec: { command: string; args: string[]; container?: string };
+  readonly spec: LocalSpec;
   private timeout: number;
-  constructor(spec: { command: string; args: string[]; container?: string }, timeout = 40000) {
+  constructor(spec: LocalSpec, timeout = 40000) {
     this.spec = spec;
     this.timeout = timeout;
   }
 
   private connect() {
     this.client ??= (async () => {
-      const transport = new StdioClientTransport({ command: this.spec.command, args: this.spec.args, env: environment(), stderr: 'ignore' });
+      const transport = new StdioClientTransport({ command: this.spec.command, args: this.spec.args, env: this.spec.env ?? environment(), cwd: this.spec.cwd, stderr: 'ignore' });
       const client = new Client({ name: 'bureau', version: '1.0.0' });
       transport.onclose = () => {
         this.client = undefined;

@@ -15,7 +15,7 @@
 
 ### Ce que la personne fait
 
-1. Ouvrir le fichier `Bureau-0.5.0-x64.dmg` (278 Mo) et glisser Bureau dans Applications.
+1. Ouvrir le fichier `.dmg` de la dernière version et glisser Bureau dans Applications.
 2. Donner son prénom et se connecter à Claude sur la page d’Anthropic.
 3. Attendre le navigateur de l’équipe, qui se télécharge tout seul, puis créer sa company.
 
@@ -24,11 +24,27 @@ Aucun terminal, et rien d’autre à installer : ni Node.js, ni Claude Code, ni 
 ### Ce qui a changé
 
 - **Les données vivent hors de l’app**, dans « Application Support ». Une mise à jour remplace l’app en entier sans y toucher.
-- **La recherche web fonctionne sans Docker.** Elle passe alors par Claude, avec un petit tour Haiku par recherche (9 secondes à l’essai). Les pages se lisent directement. Avec Docker, sharp-search reste utilisé : il lit mieux les sites protégés.
+- **La recherche web complète est livrée dans l’app** (0.5.1), sans Docker, sans clé et sans quota : c’est sharp-search, avec son propre Python. La 0.5.0 passait par Claude et ne lisait rien sur Reddit.
 - **Sans ChatGPT, toute l’équipe tourne sur Claude.** Samir et Hugo auraient échoué à chaque tâche chez elle.
 - **Le prénom se règle**, et l’équipe l’utilise. « Ayoub » n’est plus écrit dans les consignes ni dans l’interface.
 - Les liens et les pages de connexion s’ouvrent dans le navigateur de l’utilisateur. L’app de bureau les bloquait.
 - Bureau s’ouvre au démarrage du Mac. Cela se coupe dans son menu.
+
+### La recherche web, mesurée
+
+18 sites difficiles, le 23 décembre 2026 : Reddit, Amazon, Etsy, Leboncoin, AliExpress, Trustpilot, Dealabs, Le Monde…
+
+| Réglage | Pages lues |
+| --- | --- |
+| 0.5.0 sans Docker (Claude et lecture directe) | 8 sur 18, rien sur Reddit |
+| sharp-search avec le réglage de l’étape 4 | 13 sur 18 |
+| 0.5.1, sharp-search livré avec tous ses replis | 15 sur 18 |
+
+- Une recherche prend 1 à 3 secondes, une page moins de 2 secondes. L’outil occupe environ 190 Mo de mémoire.
+- Restent illisibles : Amazon, Quora et X. L’employé peut les ouvrir avec son navigateur.
+- Les replis relisent une page refusée en se présentant comme un aperçu de lien. Ils avaient été coupés à l’étape 4 et sont rétablis, à la demande d’Ayoub.
+- L’outil est enfermé : il ne lit ni les fichiers personnels, ni les données de Bureau, ni le trousseau, et n’écrit que dans son dossier. Vérifié point par point.
+- La limite passe de 8 à 20 recherches ou lectures par tour. « Sans quota » vaut pour l’outil : les moteurs interrogés peuvent ralentir une rafale de requêtes.
 
 ### Une mise à jour ne casse pas une company
 
@@ -58,4 +74,4 @@ Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028
 
 ## Contrôles
 
-Les 183 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 140 pour le serveur. Les deux tests des alertes, le contrôle TypeScript et la compilation passent aussi.
+Les 184 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 141 pour le serveur. Les deux tests des alertes, le contrôle TypeScript et la compilation passent aussi.

@@ -172,6 +172,7 @@ function startServer() {
       ELECTRON_RUN_AS_NODE: '1',
       BUREAU_APP: '1',
       BUREAU_DATA: data,
+      BUREAU_RECHERCHE: process.resourcesPath + '/recherche',
       PLAYWRIGHT_BROWSERS_PATH: home + 'navigateur',
       PORT: base.port,
       ...(trial ? { BUREAU_ESSAI: '1' } : {}),

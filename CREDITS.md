@@ -41,9 +41,22 @@ Les deux polices sont embarquées via les paquets `@fontsource/fredoka` et `@fon
 | ws (WebSocket côté serveur, via @fastify/websocket) | MIT |
 | Vite, Vitest | MIT |
 | opentype.js (conversion de la police, développement seulement) | MIT |
-| Playwright (captures, développement seulement) | Apache-2.0 |
+| Playwright (navigateur de l’équipe) | Apache-2.0 |
+| electron-updater (mises à jour), electron-builder (construction) | MIT |
 | Electron (client Mac) | MIT |
 | Claude Agent SDK | Conditions d’Anthropic, voir le [paquet](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk) |
 | Prettier (développement seulement) | MIT |
+
+## Programmes livrés avec l’app
+
+La recherche web est assemblée par `scripts/recherche.ts` à partir de versions figées et vérifiées par leur empreinte (`desktop/recherche/`). Elle tourne à part de Bureau, dans son propre processus.
+
+| Programme | Licence |
+| --- | --- |
+| [sharp-search](https://github.com/Belluxx/sharp-search) 1.2.1, non modifié | MIT |
+| [SearXNG](https://github.com/searxng/searxng) 2026.11.23, non modifié, avec son code source complet dans l’app | AGPL-3.0 |
+| Python 3.14, par [python-build-standalone](https://github.com/astral-sh/python-build-standalone) | PSF, et MPL-2.0 pour l’assemblage |
+| curl_cffi, lxml, Flask, Werkzeug et les autres bibliothèques de `desktop/recherche/requirements.txt` | Celle de chaque paquet, livrée avec lui |
+| happy-dom, compilé avec [Deno](https://deno.com) | MIT |
 
 Le client Mac joue « Glass » par le lecteur système de macOS. Ce son appartient à Apple, sous la licence de macOS. Aucun fichier audio Apple n’est redistribué. Les dossiers, les onglets, le parapheur et le tableau sont créés par le code de Bureau.

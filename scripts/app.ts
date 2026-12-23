@@ -12,6 +12,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { fileURLToPath } from 'node:url';
 import { rolldown } from 'rolldown';
 import { build, Platform, type Arch } from 'electron-builder';
+import { buildSearch } from './recherche.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const flag = (n: string) => process.argv.includes('--' + n);
@@ -59,6 +60,8 @@ writeFileSync(
 // L'exécutable de Claude est propre à chaque puce : on installe celui du Mac visé, pas du nôtre.
 run('npm', ['install', '--omit=dev', '--no-audit', '--no-fund', '--ignore-scripts', '--os=darwin', '--cpu=' + arch], stage);
 
+const search = await buildSearch(arch);
+
 const identities = execFileSync('/usr/bin/security', ['find-identity', '-v', '-p', 'codesigning'], { encoding: 'utf8' });
 const official = /"(Developer ID Application: [^"]+)"/.exec(identities)?.[1];
 const local = /"(Apple Development: [^"]+)"/.exec(identities)?.[1];
@@ -85,6 +88,8 @@ await build({
     // Fichiers en clair : l'exécutable de Claude et Playwright se lancent depuis le disque.
     asar: false,
     npmRebuild: false,
+    // Copiée telle quelle avant la signature : les filtres d'electron-builder écarteraient le Python compilé.
+    afterPack: async ({ appOutDir }) => cpSync(search, appOutDir + '/Bureau.app/Contents/Resources/recherche', { recursive: true, verbatimSymlinks: true }),
     files: ['**/*', '!**/*.{md,map,d.ts}', '!**/{test,tests,__tests__}/**'],
     artifactName: 'Bureau-${version}-${arch}.${ext}',
     publish,
@@ -97,6 +102,8 @@ await build({
       type: official ? 'distribution' : 'development',
       hardenedRuntime: true,
       gatekeeperAssess: false,
+      // Dans la recherche, seuls les vrais exécutables se signent. Les milliers de fichiers Python sont couverts par la signature de l'app.
+      signIgnore: ['/Resources/recherche/(?!.*(?:\\.so|\\.dylib|/python3\\.14|/challenge)$)'],
       entitlements: root + 'desktop/entitlements.plist',
       entitlementsInherit: root + 'desktop/entitlements.plist',
       notarize: !!official && flag('publier'),

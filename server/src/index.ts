@@ -8,7 +8,8 @@ import { Companies } from './companies.ts';
 import { Claude } from './claude.ts';
 import { Codex } from './codex.ts';
 import { Essai } from './essai.ts';
-import { WebConnector } from './connectors/web.ts';
+import { bundledSearch, WebConnector } from './connectors/web.ts';
+import { LocalMcp } from './connectors/local-mcp.ts';
 import { Vault } from './vault.ts';
 import { ClaudeWeb } from './connectors/claude-web.ts';
 import { prepareData } from './backup.ts';
@@ -46,7 +47,11 @@ const essai = process.env.BUREAU_ESSAI === '1';
 if (essai && !process.env.BUREAU_DATA) throw new Error('BUREAU_ESSAI exige BUREAU_DATA, hors du journal réel.');
 if (essai) console.warn('Essai sans modèle : réponses écrites d’avance, aucune n’est réelle.');
 // Recherche web : seulement pour de vrais tours. Le serveur d'essai ne sort pas du Mac.
-const web = essai ? undefined : new WebConnector(undefined, undefined, () => new ClaudeWeb());
+// Livrée avec l'app, ou assemblée par `scripts/recherche.ts`. Sans elle, le conteneur Docker.
+const search = essai
+  ? null
+  : bundledSearch(process.env.BUREAU_RECHERCHE ?? fileURLToPath(new URL(`../../build/recherche-${process.arch}`, import.meta.url)), dir + 'recherche');
+const web = essai ? undefined : new WebConnector(search ? new LocalMcp(search) : undefined, undefined, () => new ClaudeWeb());
 void web?.check();
 // Une nouvelle version copie les données avant de les ouvrir. Sans copie possible, elle ne démarre pas.
 const { from, backup } = prepareData(dir, version);
