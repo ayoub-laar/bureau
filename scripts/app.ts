@@ -1,9 +1,10 @@
 /**
  * Construit l'app du Mac : `Bureau.app`, son image disque et l'archive des mises à jour.
  *   node scripts/app.ts --arch x64            app complète pour un Mac Intel
- *   node scripts/app.ts --arch arm64 --dossier  l'app seule, sans image disque (essais)
+ *   node scripts/app.ts --arch arm64          app complète pour une puce Apple
+ *   … --dossier                               l'app seule, sans image disque (essais)
  *   … --essai <dossier>                       app d'essai : ses données vont dans ce dossier, sans modèle
- *   … --publier                               envoie la version sur GitHub (voir scripts/publier.ts)
+ *   … --publier                               notarisée, prête à envoyer (voir scripts/publier.ts)
  * Signature : le certificat « Developer ID Application » du trousseau s'il existe. Sinon, l'app
  * n'est bonne que pour des essais sur ce Mac.
  */
@@ -12,6 +13,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { fileURLToPath } from 'node:url';
 import { rolldown } from 'rolldown';
 import { build, Platform, type Arch } from 'electron-builder';
+import { wrongBinaries } from './puces.ts';
 import { buildSearch } from './recherche.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -24,6 +26,8 @@ const installed = (name: string) => (JSON.parse(readFileSync(root + 'node_module
 const version = flag('version') ? value('version')! : pkg.version;
 const stage = `${root}build/app-${arch}/`;
 const run = (cmd: string, args: string[], cwd = root) => execFileSync(cmd, args, { cwd, stdio: 'inherit' });
+// Dépôt des versions, « propriétaire/nom ». Une adresse http sert aux essais de mise à jour sur ce Mac.
+const releases = process.env.BUREAU_VERSIONS ?? '';
 
 rmSync(stage, { recursive: true, force: true });
 mkdirSync(stage, { recursive: true });
@@ -51,6 +55,8 @@ writeFileSync(
       type: 'module',
       main: 'desktop/main.mjs',
       ...(flag('essai') ? { essai: value('essai') } : {}),
+      // Où trouver la version Apple, si celle pour Intel est ouverte sur une puce Apple.
+      ...(/^[\w.-]+\/[\w.-]+$/.test(releases) ? { versions: releases } : {}),
       dependencies: Object.fromEntries([...external, 'ws', 'electron-updater'].map((n) => [n, installed(n)])),
     },
     null,
@@ -66,8 +72,6 @@ const identities = execFileSync('/usr/bin/security', ['find-identity', '-v', '-p
 const official = /"(Developer ID Application: [^"]+)"/.exec(identities)?.[1];
 const local = /"(Apple Development: [^"]+)"/.exec(identities)?.[1];
 if (!official) console.warn('\n⚠ Pas de certificat « Developer ID Application » : cette app ne s’ouvrira que sur ce Mac.\n');
-// Dépôt des versions, « propriétaire/nom ». Une adresse http sert aux essais de mise à jour sur ce Mac.
-const releases = process.env.BUREAU_VERSIONS ?? '';
 const [owner, repo] = releases.split('/');
 const publish = releases.startsWith('http://127.0.0.1')
   ? { provider: 'generic' as const, url: releases }
@@ -79,7 +83,8 @@ if (flag('publier') && (!official || publish?.provider !== 'github')) throw new 
 
 await build({
   targets: Platform.MAC.createTarget(flag('dossier') ? ['dir'] : flag('essai') ? ['zip'] : ['dmg', 'zip'], { x64: 1, arm64: 3 }[arch] as Arch),
-  publish: flag('publier') ? 'always' : 'never',
+  // Les deux apps partent ensemble, une fois construites : c'est `publier.ts` qui envoie.
+  publish: 'never',
   config: {
     appId: 'app.bureau.mac',
     productName: 'Bureau',
@@ -89,7 +94,11 @@ await build({
     asar: false,
     npmRebuild: false,
     // Copiée telle quelle avant la signature : les filtres d'electron-builder écarteraient le Python compilé.
-    afterPack: async ({ appOutDir }) => cpSync(search, appOutDir + '/Bureau.app/Contents/Resources/recherche', { recursive: true, verbatimSymlinks: true }),
+    afterPack: async ({ appOutDir }) => {
+      cpSync(search, appOutDir + '/Bureau.app/Contents/Resources/recherche', { recursive: true, verbatimSymlinks: true });
+      const wrong = wrongBinaries(appOutDir + '/Bureau.app', arch);
+      if (wrong.length) throw new Error(`Ces programmes ne tournent pas sur ${arch} :\n` + wrong.join('\n'));
+    },
     files: ['**/*', '!**/*.{md,map,d.ts}', '!**/{test,tests,__tests__}/**'],
     artifactName: 'Bureau-${version}-${arch}.${ext}',
     publish,

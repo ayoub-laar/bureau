@@ -2,7 +2,7 @@
   "name": "bureau",
   "private": true,
   "license": "MIT",
-  "version": "0.5.1",
+  "version": "0.5.3",
   "description": "Bureau : une entreprise d'agents IA, montrée en 3D.",
   "type": "module",
   "workspaces": [
@@ -15,7 +15,7 @@
     "build": "npm run build -w @bureau/web",
     "start": "npm run start -w @bureau/server",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present && node --test desktop/alerts.test.mjs",
+    "test": "npm run test --workspaces --if-present && node --test desktop/alerts.test.mjs desktop/main.test.mjs scripts/puces.test.ts",
     "test:sound": "node scripts/test-sound.ts",
     "fonts": "node scripts/make-typeface.ts",
     "dev:web": "npm run dev -w @bureau/web",

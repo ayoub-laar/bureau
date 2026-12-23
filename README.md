@@ -10,7 +10,11 @@ Une entreprise dont tous les employés sont des agents IA, montrée en 3D. On ou
 
 ![Sofia présente Baladog à Ayoub en réunion de fondation](docs/captures/etape3-5-reunion.jpg)
 
-## Lancer sur le Mac
+## Télécharger
+
+La [dernière version](https://github.com/ayoub-laar/bureau/releases/latest) existe pour les Mac à puce Apple et pour les Mac Intel, avec macOS 13 ou plus récent. Ouvrir le fichier, glisser Bureau dans Applications, puis se connecter à son abonnement Claude. Rien d’autre à installer. Les mises à jour arrivent toutes seules.
+
+## Lancer depuis le code
 
 Utiliser Node.js 24 et lancer les commandes depuis la racine du dépôt.
 
@@ -57,7 +61,7 @@ Pour comparer les décisions sur un objectif constant, `npm run compare` consomm
 
 ### Construire et publier l’app du Mac (étape 5)
 
-`npm run app -- --arch x64` construit l’app pour un Mac Intel dans `build/versions-x64/`, et `--arch arm64` pour une puce Apple. Sans certificat « Developer ID Application », l’app ne s’ouvre que sur ce Mac. `--essai <dossier>` construit une app d’essai, sans modèle, avec ses données à part.
+`npm run app -- --arch x64` construit l’app pour un Mac Intel dans `build/versions-x64/`, et `--arch arm64` pour une puce Apple. La construction s’arrête si un seul programme livré n’est pas fait pour la puce visée. Sans certificat « Developer ID Application », l’app ne s’ouvre que sur ce Mac. `--essai <dossier>` construit une app d’essai, sans modèle, avec ses données à part.
 
 **Publier une version.** Trois choses sont dans le trousseau du Mac, une fois pour toutes :
 
@@ -69,11 +73,11 @@ Ensuite, à chaque version :
 
 ```bash
 npm version patch --no-git-tag-version && git commit -am "Version suivante"
-npm run publier                      # tests, échantillon, app signée et notarisée, brouillon sur GitHub
+npm run publier                      # tests, échantillon, les deux apps signées et notarisées, brouillon sur GitHub
 npm run pousser -- "Ce qui change"   # le code, sans l’historique local
 ```
 
-Rien n’arrive chez personne avant la publication du brouillon sur GitHub. Les Macs installés la reçoivent ensuite dans l’heure.
+Une version contient toujours les deux apps, Intel et Apple, et un seul fichier `latest-mac.yml` où chaque Mac trouve l’archive de sa puce (`scripts/puces.ts`). Rien n’arrive chez personne avant la publication du brouillon sur GitHub. Les Macs installés la reçoivent ensuite dans l’heure.
 
 **Ne jamais casser une company existante** : un type d’événement publié ne se retire pas, et un champ publié ne se durcit pas. Un nouveau champ est facultatif. Les échantillons de `server/src/__tests__/versions/` ne se modifient jamais.
 

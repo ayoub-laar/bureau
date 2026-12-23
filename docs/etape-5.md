@@ -1,10 +1,10 @@
 # Étape 5 · Sept jours en autonomie
 
-**En cours.** Lot A codé le 22 décembre 2026.
+**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1 et 0.5.3 publiées le 23 décembre. La 0.5.3 est la première pour Intel et puce Apple.
 
 | Lot | Contenu | État |
 | --- | --- | --- |
-| A | Installation simple et mises à jour sûres | Codé, signé et publié en brouillon. Reste à l’installer sur le Mac du premier essai |
+| A | Installation simple et mises à jour sûres | Codé, signé, notarisé et publié pour Intel et puce Apple. Reste à l’essayer sur le Mac visé |
 | B | L’inscription TikTok en vrai | À faire. Le remplissage et le passage de main sont déjà codés |
 | C | Moins de travail humain : expéditions, retours, messages | À faire |
 | D | Les sept jours réels | À faire |
@@ -60,6 +60,22 @@ Aucun terminal, et rien d’autre à installer : ni Node.js, ni Claude Code, ni 
 
 **L’essai réel** : une 0.5.0 installée, avec une company au travail, a reçu une 0.5.1 servie par ce Mac. Elle a attendu la fermeture des bureaux, puis s’est installée en 14 secondes. Les 25 événements étaient identiques, avant comme après le retour à la 0.5.0. Ces essais ont eu lieu sur une puce Apple, avec une signature de développement.
 
+### Mac Intel et puce Apple
+
+À partir de la 0.5.3, chaque version existe pour les deux, en deux fichiers. La 0.5.2 n’a jamais été publiée.
+
+| Point | Puce Apple | Intel |
+| --- | --- | --- |
+| Signature, notarisation, ouverture acceptée par macOS | Vérifié | Vérifié |
+| Aucun programme livré pour l’autre puce | Vérifié à chaque construction | Vérifié à chaque construction |
+| Moteur, Claude embarqué, recherche web | Vérifié | Vérifié sous émulation |
+| Scène 3D | 98 à 106 images par seconde, qualité haute (M3 Pro, fenêtre visible) | Pas vérifiable ici |
+| Mise à jour depuis un fichier de version commun | Essai réel, serveur local | Choix de l’archive vérifié par un test |
+
+- **Un Intel ouvert sur une puce Apple** : à la prochaine mise à jour, une 0.5.1 Intel devient la version Apple. L’essai a duré trois minutes, l’installateur tournant sous émulation. Une version plus récente propose tout de suite de télécharger la bonne.
+- **macOS 13** : Playwright n’y livre plus de navigateur, sur aucune puce. L’équipe reçoit celui de macOS 14, qui accepte macOS 13. Installation et lancement vérifiés en simulant ce système, pas sur un vrai Mac.
+- **Deux moteurs sur les mêmes données** : ouverte depuis l’image disque puis rangée dans Applications, l’ancienne copie laissait un moteur actif. Présent en 0.5.0 et 0.5.1, corrigé en 0.5.3, avec un test (`desktop/main.test.mjs`).
+
 ### Ce qui n’est pas vérifié
 
 - **Le Mac Intel lui-même.** Le moteur Intel et son Claude démarrent ici sous émulation. La scène 3D y est trop lente pour être jugée. Avec un processeur ralenti quatre fois, elle tient plus de 50 images par seconde, mais sa carte graphique reste une inconnue. Un Mac Intel démarre donc en qualité moyenne.
@@ -74,4 +90,4 @@ Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028
 
 ## Contrôles
 
-Les 184 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 141 pour le serveur. Les deux tests des alertes, le contrôle TypeScript et la compilation passent aussi.
+Les 194 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 145 pour le serveur, 6 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.

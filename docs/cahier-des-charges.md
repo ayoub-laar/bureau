@@ -932,7 +932,7 @@ L’app sera publiée en open source sur GitHub, avec un lien de téléchargemen
 ### Ce que l’utilisateur installe
 
 - **Mac seulement au début.** Windows et Linux viendront plus tard, si des gens le demandent. Le client est Electron, ce qui laisse la porte ouverte.
-- **Un fichier `.dmg`** téléchargé depuis la page des versions (« Releases ») du dépôt GitHub : on le glisse dans Applications et on l’ouvre.
+- **Un fichier `.dmg`**, un pour puce Apple et un pour Intel, téléchargé depuis la page des versions (« Releases ») du dépôt GitHub : on le glisse dans Applications et on l’ouvre.
 - **Aucun prérequis technique côté machine** : le moteur est embarqué dans l’app, sans Node.js, npm ni Docker à installer.
 - **Premier lancement guidé** : un écran dit ce qui manque (connexion à Claude, connexion à ChatGPT si on veut des employés GPT) et guide pas à pas. L’app ne demande jamais d’identifiants : la connexion passe par Claude Code ou Codex eux-mêmes (voir « Brancher l’abonnement Claude »).
 - **Avec ou sans Claude Code déjà installé, le résultat est le même.** Le Claude Agent SDK livre son propre exécutable de Claude Code (constaté dans la version 0.3.353 : un paquet par plateforme, dont `darwin-arm64` et `darwin-x64`), donc l’app embarque ce qu’il faut et n’exige pas d’installation séparée :
@@ -954,7 +954,7 @@ L’app sera publiée en open source sur GitHub, avec un lien de téléchargemen
 - **Les secrets de signature** (certificat, identifiants de notarisation) vivent dans les secrets de GitHub Actions, jamais dans le dépôt ni dans un journal.
 - **Construction automatique** avec electron-builder et GitHub Actions : un tag de version produit le `.dmg` signé et notarisé, publié dans une release. Le README renvoie vers le lien « dernière version ».
 - **Mise à jour automatique** depuis les releases GitHub (electron-updater), avec la même signature.
-- **Puces Apple et Intel** : Apple Silicon d’abord. Intel seulement si le coût est faible (à vérifier avec les dépendances natives, dont SQLite).
+- **Puces Apple et Intel** : chaque version existe pour les deux (décidé le 23 décembre 2026), en deux fichiers séparés. Un fichier unique pèserait environ 750 Mo, à chaque mise à jour aussi. Une version ne part jamais avec une seule des deux.
 
 ### Avant de publier le dépôt
 

@@ -11,7 +11,7 @@ import { startUpdates } from './updates.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 app.setName('Bureau');
 /** App d'essai (`node scripts/app.ts --essai <dossier>`) : données à part, réponses écrites d'avance, sans modèle. */
-const trial = JSON.parse(readFileSync(root + 'package.json', 'utf8')).essai;
+const { essai: trial, versions } = JSON.parse(readFileSync(root + 'package.json', 'utf8'));
 if (trial) app.setPath('userData', trial);
 /** L'app installée range tout dans « Application Support » : une mise à jour la remplace sans toucher aux données. */
 const installed = app.isPackaged;
@@ -159,6 +159,7 @@ async function freePort() {
 let crashes = 0;
 /** Le moteur tourne dans un processus à part, avec le Node livré dans l'app. */
 function startServer() {
+  if (quitting) return;
   const log = home + 'bureau.log';
   if (existsSync(log) && statSync(log).size > 5_000_000) renameSync(log, home + 'bureau.ancien.log');
   const out = openSync(log, 'a', 0o600);
@@ -201,10 +202,22 @@ app
   .whenReady()
   .then(async () => {
     if (installed && !process.env.BUREAU_URL) {
+      // La version Intel s'ouvre sur une puce Apple par émulation, mais la scène y est figée.
+      if (app.runningUnderARM64Translation && versions && !trial) {
+        const go = dialog.showMessageBoxSync({
+          message: 'Ce Mac a une puce Apple.',
+          detail: 'Ce Bureau est fait pour les Mac Intel. Télécharge la version Apple, puis glisse-la dans Applications à la place de celle-ci. Tes companies sont gardées.',
+          buttons: ['Télécharger la version Apple', 'Quitter'],
+        });
+        if (go === 0) await shell.openExternal(`https://github.com/${versions}/releases/download/v${app.getVersion()}/Bureau-${app.getVersion()}-arm64.dmg`);
+        return app.quit();
+      }
       // Lancée depuis l'image disque, l'app ne pourrait pas se mettre à jour : elle se range d'abord.
       if (!app.isInApplicationsFolder() && !trial) {
         const go = dialog.showMessageBoxSync({ message: 'Ranger Bureau dans Applications ?', detail: 'C’est nécessaire pour recevoir les mises à jour.', buttons: ['Ranger et ouvrir', 'Quitter'] });
-        if (go !== 0 || !app.moveToApplicationsFolder()) return app.quit();
+        if (go === 0) app.moveToApplicationsFolder();
+        // Rangée, l'app se rouvre d'elle-même. Celle-ci s'arrête là : deux moteurs ne doivent jamais ouvrir les mêmes données.
+        return app.quit();
       }
       base = new URL('http://127.0.0.1:' + (await freePort()));
       // Avant le moteur : si une nouvelle version ne démarre pas, le retour en arrière doit déjà être prêt.

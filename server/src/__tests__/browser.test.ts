@@ -7,6 +7,7 @@ import { rosterOf, type Company } from '@bureau/shared';
 import { compact, CompanyBrowser, FINAL_ACTION, hostOf, modeFor } from '../connectors/browser.ts';
 import { Engine } from '../engine.ts';
 import type { Call } from '../provider.ts';
+import { browserPlatform } from '../setup.ts';
 
 /** Des pages servies en local. Chromium résout *.localhost vers la machine elle-même. */
 const PAGES: Record<string, string> = {
@@ -325,3 +326,9 @@ it('pendant la prise en main seulement : joindre un justificatif et glisser une 
   expect(text).toContain('facture.pdf 14');
   expect(text).toContain('Pièce glissée de 200');
 }, 60000);
+
+it('sur macOS 13, l’équipe reçoit le navigateur de macOS 14, pour la bonne puce', () => {
+  expect(browserPlatform('22.6.0', 'x64')).toEqual({ PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: 'mac14' });
+  expect(browserPlatform('22.6.0', 'arm64')).toEqual({ PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: 'mac14-arm64' });
+  expect(browserPlatform('24.1.0', 'x64')).toEqual({});
+});

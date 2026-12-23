@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { release } from 'node:os';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright';
 import { claudeBinary, claudeEnvironment } from './claude.ts';
@@ -16,6 +17,13 @@ export interface SetupState {
   browser: 'pret' | 'absent' | 'installation' | 'echec';
   progress?: number;
 }
+
+/**
+ * macOS 13 : Playwright n'y propose plus de Chromium, alors que celui de macOS 14 y tourne (il
+ * demande macOS 13, comme Electron). Sans cela, l'équipe n'aurait jamais de navigateur sur ces Macs.
+ */
+export const browserPlatform = (darwin = release(), arch: string = process.arch) =>
+  darwin.startsWith('22.') ? { PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: 'mac14' + (arch === 'arm64' ? '-arm64' : '') } : {};
 
 export class Setup {
   private check: () => Promise<string | null>;
@@ -76,7 +84,7 @@ export class Setup {
     const cli = join(dirname(createRequire(createRequire(import.meta.url).resolve('playwright')).resolve('playwright-core/package.json')), 'cli.js');
     const { PATH, HOME, TMPDIR, PLAYWRIGHT_BROWSERS_PATH, ELECTRON_RUN_AS_NODE } = process.env;
     const proc = spawn(process.execPath, [cli, 'install', '--no-shell', 'chromium'], {
-      env: { PATH, HOME, TMPDIR, PLAYWRIGHT_BROWSERS_PATH, ELECTRON_RUN_AS_NODE },
+      env: { PATH, HOME, TMPDIR, PLAYWRIGHT_BROWSERS_PATH, ELECTRON_RUN_AS_NODE, ...browserPlatform() },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     proc.stdout.on('data', (d: Buffer) => {
