@@ -846,7 +846,7 @@ function PlainReply({ event }: { event: EventOf<'approval.requested'> | EventOf<
               {o.id === event.payload.recommended ? ' · recommandé' : ''}
             </button>
           ))}
-          {event.payload.options[0]?.id !== 'retry' && (
+          {!event.payload.options.some((o) => o.id === 'retry') && (
             <>
               <input
                 aria-label="Réponse libre"

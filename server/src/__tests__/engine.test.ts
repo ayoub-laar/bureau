@@ -180,6 +180,73 @@ it('pause, reprise, quota et arrêt bloquent les nouveaux appels', async () => {
   await advance();
   expect(run).toHaveBeenCalledTimes(2);
 });
+/** Fable demande des crédits payants : l'adaptateur Claude lève alors « model ». */
+const noFable = (c: Call) => {
+  if (c.agent.model === 'fable') throw new Error('model');
+  return normal(c);
+};
+const asks = (e: Engine) => e.events().filter((x) => x.type === 'help.requested' && x.payload.options.some((o) => o.id === 'switch'));
+it('un modèle hors abonnement ne bloque que son employé, jusqu’à la réponse', async () => {
+  const { e, run, steps } = setup(noFable);
+  e.command({ type: 'member', member: { ...e.office.members[lila]!, model: 'fable' } });
+  await steps(16);
+  // La réunion se tient sans elle, personne ne dort et le moteur n'est pas en pause.
+  expect(e.events().some((x) => x.type === 'meeting.ended')).toBe(true);
+  expect(new Set(e.events().flatMap((x) => (x.type === 'message.said' ? [x.agentId] : [])))).toEqual(new Set([nora, samir, hugo, ines]));
+  expect(e.office.limits).toEqual({});
+  expect(e.office.paused).toBeNull();
+  expect(Object.values(e.office.agents).some((a) => a.asleep)).toBe(false);
+  // Une seule demande, un seul appel perdu. Ses tâches l'attendent.
+  expect(asks(e)).toHaveLength(1);
+  expect(run.mock.calls.filter(([c]) => c.agent.id === lila)).toHaveLength(1);
+  expect(e.office.agents[lila]!.folders).toHaveLength(2);
+  // Un message à un collègue passe devant celui qui l'attend.
+  e.command({ type: 'say', mode: 'a', to: lila, text: 'Où en es-tu ?' });
+  e.command({ type: 'say', mode: 'a', to: ines, text: 'Et toi ?' });
+  await steps(2);
+  expect(run.mock.calls.at(-1)![0].agent.id).toBe(ines);
+  const requestId = e.office.agents[lila]!.request!.id;
+  expect(() => e.command({ type: 'reply', requestId, text: 'À toi de décider' })).toThrow();
+  e.command({ type: 'reply', requestId, text: 'Passer sur Opus' });
+  expect(e.office.members[lila]!.model).toBe('opus');
+  await steps(8);
+  expect(e.office.agents[lila]!.folders).toHaveLength(0);
+  expect(asks(e)).toHaveLength(1);
+  expect(officeAt(shop, e.events(), Infinity)).toEqual(e.office);
+});
+it('réessayer redemande une fois, changer la fiche répond à la demande', async () => {
+  const { e, run, steps } = setup(noFable);
+  const fable = { ...e.office.members[lila]!, model: 'fable' as const };
+  e.command({ type: 'member', member: fable });
+  await steps(16);
+  e.command({ type: 'reply', requestId: e.office.agents[lila]!.request!.id, text: 'Réessayer Fable' });
+  await steps(4);
+  expect(asks(e)).toHaveLength(2);
+  expect(run.mock.calls.filter(([c]) => c.agent.id === lila)).toHaveLength(2);
+  // Une autre modification de la fiche ne change rien : le modèle est le même.
+  e.command({ type: 'member', member: { ...fable, role: 'Rédaction' } });
+  expect(e.office.agents[lila]!.request).not.toBeNull();
+  e.command({ type: 'member', member: { ...fable, model: 'sonnet' } });
+  expect(e.office.agents[lila]!.request).toBeNull();
+  await steps(4);
+  expect(e.office.agents[lila]!.folders).toHaveLength(0);
+});
+it('la direction sans modèle attend une réponse, puis reprend là où elle en était', async () => {
+  const { e, run, steps } = setup(noFable);
+  e.command({ type: 'member', member: { ...e.office.members[nora]!, model: 'fable' } });
+  await steps(5);
+  expect(run).toHaveBeenCalledTimes(1);
+  expect(e.office.paused).toBeNull();
+  e.command({ type: 'say', mode: 'crise', text: 'Que se passe-t-il ?' });
+  await steps(5);
+  expect(run).toHaveBeenCalledTimes(1);
+  e.command({ type: 'reply', requestId: e.office.agents[nora]!.request!.id, text: 'Passer sur Opus' });
+  await steps(3);
+  expect(run.mock.calls[1]![0].agent).toMatchObject({ id: nora, model: 'opus', lead: true });
+  // La réunion de crise demandée entre-temps se tient enfin.
+  expect(new Set(run.mock.calls.slice(1).map(([c]) => c.agent.id)).size).toBeGreaterThan(1);
+  expect(asks(e)).toHaveLength(1);
+});
 it('redémarrage pendant un tour incertain, sans double exécution', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'bureau-test-'));
   const file = join(dir, 'journal.sqlite');

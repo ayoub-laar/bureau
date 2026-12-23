@@ -6,6 +6,7 @@ import {
   redact,
   speechMs,
   turns,
+  CLAUDE_FALLBACK,
   MODEL_INFO,
   ACCESS_LATER,
   CAPABILITIES_NOW,
@@ -132,6 +133,8 @@ type Run = {
   busy?: Job;
   recovery?: string;
   attempts: Record<string, number>;
+  /** Employés dont le modèle est hors abonnement, avec la demande ouverte qui les fait attendre. */
+  modelAsks?: Record<string, string>;
   needs: string[];
   efforts: Record<string, Effort>;
   rules: Rule[];
@@ -525,6 +528,7 @@ export class Engine extends Journal<Run> {
           const current = this.office.members[c.member.id];
           if (!current || !this.ids.includes(c.member.id)) throw new Error('Employé inconnu');
           this.write('agent.updated', { member: this.fit({ ...c.member, lead: current.lead }) }, c.member.id);
+          this.modelChanged(c.member.id, current.model);
           break;
         }
         case 'say': {
@@ -563,6 +567,12 @@ export class Engine extends Journal<Run> {
     const e = this.events().find((e) => e.id === r.eventId);
     if (e?.type === 'help.requested') {
       const option = e.payload.options.find((o) => o.label === c.text);
+      if (s.modelAsks?.[r.agentId] === id) {
+        if (!option) throw new Error('Choisir une réponse');
+        const member = this.office.members[r.agentId]!;
+        if (option.id === 'switch') this.write('agent.updated', { member: { ...member, model: this.fallback(member.model) } }, r.agentId);
+        delete s.modelAsks[r.agentId];
+      }
       if (s.recovery === id) {
         if (!option) throw new Error();
         delete s.recovery;
@@ -712,9 +722,9 @@ export class Engine extends Journal<Run> {
       : 'budget=null.';
     const rule = 'Décisions internes exécutables en un brouillon local, aucune action externe. ' + budget;
     if (m) {
-      // Un employé endormi par son quota perd son tour. La direction répond à sa place à Ayoub.
-      m.order = m.order.filter((id) => !this.asleep(id));
-      if (m.forced && this.asleep(m.forced)) m.forced = this.lead;
+      // Un employé endormi par son quota, ou sans modèle, perd son tour. La direction répond à sa place à Ayoub.
+      m.order = m.order.filter((id) => !this.unavailable(id));
+      if (m.forced && this.unavailable(m.forced)) m.forced = this.lead;
       const last = m.turns >= 11;
       const who = m.forced ?? (last ? this.lead : (m.order[0] ?? this.lead));
       const conclude = who === this.lead && (last || (!m.forced && !m.order.length));
@@ -730,10 +740,11 @@ export class Engine extends Journal<Run> {
             : 'Interviens en réunion en 30 mots environ. Argumente selon ton métier, conteste si utile. N’engage rien.'),
       };
     }
-    if (s.aside && s.aside.order.some((id) => this.asleep(id))) {
+    if (s.aside && s.aside.order.some((id) => this.unavailable(id))) {
+      const reason = s.aside.order.some((id) => this.asleep(id)) ? 'quota épuisé' : 'modèle hors abonnement';
       this.write(
         'aside.ended',
-        { asideId: s.aside.id, outcome: 'Aparté interrompu : quota épuisé.' },
+        { asideId: s.aside.id, outcome: 'Aparté interrompu : ' + reason + '.' },
         this.office.asides[s.aside.id]!.participants[0],
       );
       delete s.aside;
@@ -746,7 +757,10 @@ export class Engine extends Journal<Run> {
         effort: 'low',
         instruction: 'Aparté en cours, 25 mots, information ou demande seulement. Sujet : ' + this.office.asides[s.aside.id]?.topic,
       };
-    if (s.direct.length && !this.asleep(s.direct[0]!.to!)) {
+    // Un message à un employé indisponible attend, sans retenir ceux des autres.
+    const ready = s.direct.findIndex((msg) => !this.unavailable(msg.to!));
+    if (ready > 0) s.direct.unshift(...s.direct.splice(ready, 1));
+    if (ready >= 0) {
       const msg = s.direct[0]!;
       return {
         turn: 'speak',
@@ -825,7 +839,7 @@ export class Engine extends Journal<Run> {
       ),
     );
     for (const id of this.ids) {
-      if (this.asleep(id) || this.state.control?.agentId === id) continue;
+      if (this.unavailable(id) || this.state.control?.agentId === id) continue;
       const a = this.office.agents[id]!;
       const t = a.folders.find((f) => !blocked.has(f.taskId));
       if (t)
@@ -1126,7 +1140,9 @@ export class Engine extends Journal<Run> {
     const id = st.agentId!;
     if (!this.ids.includes(id)) throw new Error('Employé parti');
     if (st.kind === 'modification') {
+      const before = this.office.members[id]!.model;
       this.write('agent.updated', { member: this.fit({ ...member!, lead: undefined }), requestId }, id);
+      this.modelChanged(id, before);
       missions[id] = {
         ...(missions[id] ?? {}),
         until: st.duration.temporary ? st.duration.until : undefined,
@@ -1395,6 +1411,50 @@ export class Engine extends Journal<Run> {
   private asleep(id: string) {
     return !!this.office.limits[this.providerOf(id)];
   }
+  /** Son modèle est hors abonnement : il attend la réponse de l'actionnaire, les autres continuent. */
+  private modelless(id: string) {
+    const ask = this.state.modelAsks?.[id];
+    return !!ask && !!this.office.requests[ask];
+  }
+  private unavailable(id: string) {
+    return this.asleep(id) || this.modelless(id);
+  }
+  private fallback(model: TeamMember['model']): TeamMember['model'] {
+    return CLAUDE_FALLBACK[model as keyof typeof CLAUDE_FALLBACK] ?? 'sonnet';
+  }
+  /** Un autre modèle, choisi sur la fiche, répond à la demande en attente. */
+  private modelChanged(id: string, before: TeamMember['model']) {
+    const ask = this.state.modelAsks?.[id];
+    if (!ask || this.office.members[id]!.model === before) return;
+    if (this.office.requests[ask]) this.write('help.answered', { requestId: ask, text: 'Modèle changé sur sa fiche.' }, id);
+    delete this.state.modelAsks![id];
+  }
+  private askModel(j: Job) {
+    const m = this.office.members[j.agent]!;
+    const { full } = MODEL_INFO[m.model];
+    const next = MODEL_INFO[this.fallback(m.model)].label;
+    const requestId = randomUUID();
+    this.write('action.failed', { taskId: j.taskId, title: 'Tour Claude', cause: full + ' n’est pas compris dans l’abonnement Claude.' }, j.agent, j.meetingId);
+    this.write(
+      'help.requested',
+      {
+        taskId: j.taskId,
+        requestId,
+        kind: 'blocage',
+        question: `${full} n’est pas compris dans ton abonnement. Passer ${m.name} sur ${next} ?`,
+        context: `Claude demande des crédits payants pour ce modèle. Bureau n’en dépense jamais.`,
+        options: [
+          { id: 'switch', label: 'Passer sur ' + next },
+          { id: 'retry', label: 'Réessayer ' + MODEL_INFO[m.model].label },
+        ],
+        recommended: 'switch',
+        blocked: j.agent === this.lead ? 'Toute l’équipe : la direction ne peut pas travailler' : m.name + ' seulement, les autres continuent',
+      },
+      j.agent,
+    );
+    (this.state.modelAsks ??= {})[j.agent] = requestId;
+    this.state.after = this.now() + 2000;
+  }
   private limit(provider: ProviderName, window: 'session' | 'semaine', resetsAt: string) {
     const last = this.office.limits[provider];
     if (!last || Date.parse(last.resetsAt) < Date.parse(resetsAt)) this.write('limit.reached', { provider, window, resetsAt });
@@ -1416,8 +1476,14 @@ export class Engine extends Journal<Run> {
               ? 'Quota Claude impossible à vérifier.'
               : reason === 'overage'
                 ? 'Usage supplémentaire payant activé. Tour bloqué.'
-                : 'Claude n’a pas fourni de proposition valide. Le tour a été interrompu.',
+                : reason === 'model'
+                  ? 'Le modèle de la direction n’est pas compris dans ton abonnement Claude.'
+                  : 'Claude n’a pas fourni de proposition valide. Le tour a été interrompu.',
       );
+      return;
+    }
+    if (error instanceof Error && error.message === 'model') {
+      this.askModel(j);
       return;
     }
     const provider = this.providerOf(j.agent);
@@ -2369,6 +2435,8 @@ export class Engine extends Journal<Run> {
     if (this.state.fondation?.step === 'attente' || this.state.fondation?.step === 'interrompue') return;
     // La direction endormie suspend la company, sauf crise. Les autres dorment seuls (voir next).
     if (this.asleep(this.lead) && !this.state.crisis && !this.state.interventions.length && !this.state.fondation) return;
+    // Sans modèle, elle attend une réponse en un clic : rien ne peut se tenir sans elle, même une crise.
+    if (this.modelless(this.lead)) return;
     let job: Job | undefined;
     this.change(() => {
       job = this.prepare();

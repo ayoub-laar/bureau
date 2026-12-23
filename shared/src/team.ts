@@ -42,6 +42,8 @@ export const MODEL_INFO: Record<ModelFamily, ModelInfo> = {
   terra: { provider: 'gpt', level: 'standard', label: 'GPT Terra', full: 'GPT-6.1 Terra', id: 'gpt-6.1-terra' },
   luna: { provider: 'gpt', level: 'leger', label: 'GPT Luna', full: 'GPT-6 Luna', id: 'gpt-6-luna' },
 };
+/** Modèle proposé quand l'abonnement Claude ne comprend pas celui d'un employé. */
+export const CLAUDE_FALLBACK = { fable: 'opus', opus: 'sonnet', sonnet: 'haiku', haiku: 'sonnet' } as const satisfies Partial<Record<ModelFamily, ModelFamily>>;
 export type HairStyle = 'bob' | 'curly' | 'bun' | 'cap' | 'puffs' | 'short' | 'long';
 export type TopStyle = 'blazer' | 'hoodie' | 'sweater' | 'shirt' | 'cardigan';
 export type Accessory = 'glasses' | 'headphones' | 'earrings' | 'lanyard' | null;

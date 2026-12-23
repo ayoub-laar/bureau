@@ -621,6 +621,7 @@ Ma réponse entre dans le journal et dans « Décidé ». Si elle débloque la t
 
 - **Budget** : le plafond d'argent validé pour la période (voir ci-dessous), appliqué par le serveur. Une alerte à 80 %, un arrêt à 100 %.
 - **Quota atteint** : quand une jauge d'un abonnement atteint 100 %, l'événement `limit.reached` est émis. Les employés de ce fournisseur s'endorment sur leur bureau et reprennent seuls à la remise à zéro. Il n'y a pas de plafond de quota par company ni par employé. Une jauge hebdomadaire vide coupe aussi mon accès personnel ; on ajustera si la consommation est trop forte.
+- **Modèle hors abonnement** : si l’abonnement Claude ne comprend pas le modèle d’un employé (Fable demande des crédits payants), lui seul attend. Il me propose de passer sur un modèle compris, et sa fiche ne change qu’avec mon accord. Ce refus n’est jamais compté comme un quota épuisé. Si c’est la direction, la company attend ma réponse.
 - **Pause** : aucune nouvelle action, celle en cours se termine.
 - **Arrêt d’urgence** : tous les processus et navigateurs sont coupés en moins de 2 secondes.
 - **Redémarrage du serveur** : reprise depuis le journal. Une action au résultat incertain passe en « à vérifier » et n’est jamais relancée seule.

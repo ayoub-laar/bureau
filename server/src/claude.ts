@@ -238,6 +238,8 @@ export class Claude implements Provider {
         for await (const event of q) {
           if (event.type === 'rate_limit_event') {
             const info = event.rate_limit_info;
+            // Modèle hors abonnement : le quota n'est pas épuisé, seul cet employé est concerné.
+            if (info.status === 'rejected' && info.errorCode === 'credits_required' && !info.rateLimitType) throw new Error('model');
             if (info.status === 'rejected' || info.isUsingOverage) {
               if (info.resetsAt)
                 c.limit(info.rateLimitType?.startsWith('seven') ? 'semaine' : 'session', new Date(info.resetsAt * 1000).toISOString());

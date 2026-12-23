@@ -1,0 +1,1296 @@
+{
+ "version": "0.5.5",
+ "files": {
+  "registre.sqlite": {
+   "sql": [
+    "CREATE TABLE admin_notes(id TEXT PRIMARY KEY, structure TEXT NOT NULL, body TEXT NOT NULL, at TEXT NOT NULL)",
+    "CREATE TABLE companies(id TEXT PRIMARY KEY, body TEXT NOT NULL, created INTEGER NOT NULL)",
+    "CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+    "CREATE TABLE structures(id TEXT PRIMARY KEY, body TEXT NOT NULL)",
+    "CREATE TABLE vignettes(id TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)"
+   ],
+   "rows": {
+    "admin_notes": [],
+    "companies": [
+     {
+      "id": "lanternes",
+      "body": "{\"id\":\"lanternes\",\"name\":\"Lanternes\",\"team\":\"shop-ecom\",\"demo\":false,\"kind\":\"reelle\",\"structureId\":\"str_micro_de_leila\",\"accent\":\"#d9a441\",\"roster\":\"journal\",\"space\":\"colis\",\"project\":{\"type\":\"boutique\",\"stage\":\"nouveau\",\"detail\":\"Lanternes et guirlandes\"},\"objective\":{\"result\":\"500 € par mois\",\"metric\":\"Chiffre d’affaires mensuel prouvé (€)\",\"target\":500,\"deadline\":\"2027-06-30\"},\"vision\":\"Une petite boutique soignée.\",\"hours\":{\"mode\":\"continu\",\"start\":\"00:00\",\"priorities\":\"09:30\",\"review\":\"17:00\",\"days\":[1,2,3,4,5,6,7]},\"teamMode\":\"pret\",\"founders\":[{\"id\":\"agt_nora\",\"name\":\"Nora\",\"role\":\"Directrice\",\"mission\":\"Anime les réunions, tranche et répartit le travail.\",\"model\":\"opus\",\"lead\":true,\"color\":\"#7c8cf8\",\"skin\":\"#e2b08c\",\"hair\":{\"style\":\"bob\",\"color\":\"#2a1c19\"},\"top\":{\"style\":\"blazer\",\"color\":\"#3b4777\",\"accent\":\"#f3ede4\"},\"bottom\":{\"color\":\"#2d2f3d\"},\"shoes\":{\"color\":\"#262229\",\"sole\":\"#3a3540\"},\"accessory\":\"glasses\",\"scale\":1,\"build\":1,\"energy\":0.35,\"temperament\":\"concentrée\"},{\"id\":\"agt_samir\",\"name\":\"Samir\",\"role\":\"Marketing\",\"mission\":\"Construit l’offre, les messages et les campagnes.\",\"model\":\"sol\",\"color\":\"#ff7b54\",\"skin\":\"#a8714b\",\"hair\":{\"style\":\"curly\",\"color\":\"#1b1311\"},\"top\":{\"style\":\"hoodie\",\"color\":\"#ff7b54\",\"accent\":\"#f6efe6\"},\"bottom\":{\"color\":\"#3b5a86\"},\"shoes\":{\"color\":\"#f4efe6\",\"sole\":\"#ff7b54\"},\"accessory\":\"headphones\",\"scale\":1.04,\"build\":1.06,\"energy\":0.85,\"temperament\":\"enthousiaste\"},{\"id\":\"agt_lila\",\"name\":\"Lila\",\"role\":\"Produit\",\"mission\":\"Décide de ce qu’on vend et écoute les retours clients.\",\"model\":\"sonnet\",\"color\":\"#2bb3a0\",\"skin\":\"#f0cbb0\",\"hair\":{\"style\":\"bun\",\"color\":\"#8c4a28\",\"accent\":\"#e9b949\"},\"top\":{\"style\":\"sweater\",\"color\":\"#2a9d8f\",\"accent\":\"#21877b\"},\"bottom\":{\"color\":\"#e5b44b\"},\"shoes\":{\"color\":\"#7b4a34\",\"sole\":\"#4a2c20\"},\"accessory\":\"earrings\",\"scale\":0.97,\"build\":0.94,\"energy\":0.6,\"temperament\":\"curieuse\"},{\"id\":\"agt_hugo\",\"name\":\"Hugo\",\"role\":\"Digital\",\"mission\":\"Tient la boutique, les pages et le suivi des chiffres.\",\"model\":\"terra\",\"color\":\"#76c45d\",\"skin\":\"#efc3a2\",\"hair\":{\"style\":\"cap\",\"color\":\"#b98146\",\"accent\":\"#2f3b55\"},\"top\":{\"style\":\"shirt\",\"color\":\"#6cbf58\",\"accent\":\"#f4efe6\"},\"bottom\":{\"color\":\"#cbb995\"},\"shoes\":{\"color\":\"#3b3a40\",\"sole\":\"#f4efe6\"},\"accessory\":null,\"scale\":1.01,\"build\":1,\"energy\":0.5,\"temperament\":\"tranquille\"},{\"id\":\"agt_ines\",\"name\":\"Inès\",\"role\":\"Alternante\",\"mission\":\"Fait les recherches et les petites tâches, pose les questions naïves.\",\"model\":\"haiku\",\"color\":\"#ffc23c\",\"skin\":\"#7a4a31\",\"hair\":{\"style\":\"puffs\",\"color\":\"#18110f\"},\"top\":{\"style\":\"cardigan\",\"color\":\"#ffc23c\",\"accent\":\"#fbf6ee\"},\"bottom\":{\"color\":\"#6c5a8e\"},\"shoes\":{\"color\":\"#f07ca0\",\"sole\":\"#fbf6ee\"},\"accessory\":\"lanyard\",\"scale\":0.94,\"build\":0.95,\"energy\":0.75,\"temperament\":\"motivée\"}],\"access\":[],\"extras\":false}",
+      "created": 1799136000000
+     },
+     {
+      "id": "journal-complet",
+      "body": "{\"id\":\"journal-complet\",\"name\":\"Journal complet\",\"team\":\"shop-ecom\",\"demo\":false,\"kind\":\"reelle\",\"structureId\":\"str_micro_de_leila\",\"admin\":true,\"extras\":false}",
+      "created": 1799138160000
+     }
+    ],
+    "settings": [
+     {
+      "key": "prenom",
+      "value": "Leïla"
+     }
+    ],
+    "structures": [
+     {
+      "id": "str_demo",
+      "body": "{\"id\":\"str_demo\",\"name\":\"Structure de démonstration\",\"holder\":\"Démo\",\"form\":\"micro\",\"activity\":\"vente\",\"liberatory\":false,\"vat\":\"franchise\",\"rhythm\":\"trimestriel\",\"demo\":true}"
+     },
+     {
+      "id": "str_micro_de_leila",
+      "body": "{\"id\":\"str_micro_de_leila\",\"name\":\"Micro de Leïla\",\"holder\":\"Leïla\",\"form\":\"micro\",\"activity\":\"vente\",\"liberatory\":false,\"vat\":\"franchise\",\"rhythm\":\"trimestriel\",\"demo\":false}"
+     }
+    ],
+    "vignettes": []
+   }
+  },
+  "companies/lanternes.sqlite": {
+   "sql": [
+    "CREATE TABLE events(seq INTEGER PRIMARY KEY, body TEXT NOT NULL)",
+    "CREATE TABLE queue(id INTEGER PRIMARY KEY CHECK(id=1), run TEXT NOT NULL, state TEXT NOT NULL)",
+    "CREATE TRIGGER immutable BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'journal immuable'); END",
+    "CREATE TRIGGER permanent BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT,'journal immuable'); END"
+   ],
+   "rows": {
+    "events": [
+     {
+      "seq": 1,
+      "body": "{\"id\":\"d3f424c7-53da-4831-a396-ac03cb35f662\",\"seq\":1,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:00:00.000Z\",\"proof\":null,\"type\":\"service.connected\",\"payload\":{\"service\":\"tiktok-shop\",\"name\":\"TikTok Shop\",\"tools\":14}}"
+     },
+     {
+      "seq": 2,
+      "body": "{\"id\":\"40dc8859-b7dd-4594-8de1-b1a4b6ed4d25\",\"seq\":2,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:00:00.000Z\",\"proof\":null,\"type\":\"day.started\",\"payload\":{\"goal\":{\"title\":\"500 € par mois\",\"detail\":\"Chiffre d’affaires mensuel prouvé (€) · cible 500 · échéance 2027-06-30\",\"progress\":0,\"revenueTarget\":500}}}"
+     },
+     {
+      "seq": 3,
+      "body": "{\"id\":\"a4272d77-6923-412e-84df-fd3965ab7513\",\"seq\":3,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:01:00.000Z\",\"proof\":null,\"type\":\"agent.hired\",\"agentId\":\"agt_nora\",\"payload\":{\"member\":{\"id\":\"agt_nora\",\"name\":\"Nora\",\"role\":\"Directrice\",\"mission\":\"Anime les réunions, tranche et répartit le travail.\",\"model\":\"opus\",\"lead\":true,\"color\":\"#7c8cf8\",\"skin\":\"#e2b08c\",\"hair\":{\"style\":\"bob\",\"color\":\"#2a1c19\"},\"top\":{\"style\":\"blazer\",\"color\":\"#3b4777\",\"accent\":\"#f3ede4\"},\"bottom\":{\"color\":\"#2d2f3d\"},\"shoes\":{\"color\":\"#262229\",\"sole\":\"#3a3540\"},\"accessory\":\"glasses\",\"scale\":1,\"build\":1,\"energy\":0.35,\"temperament\":\"concentrée\"},\"origin\":\"creation\"}}"
+     },
+     {
+      "seq": 4,
+      "body": "{\"id\":\"1d423fda-1f6b-45ac-a0eb-e294fda65f55\",\"seq\":4,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:02:00.000Z\",\"proof\":null,\"type\":\"agent.hired\",\"agentId\":\"agt_samir\",\"payload\":{\"member\":{\"id\":\"agt_samir\",\"name\":\"Samir\",\"role\":\"Marketing\",\"mission\":\"Construit l’offre, les messages et les campagnes.\",\"model\":\"sol\",\"color\":\"#ff7b54\",\"skin\":\"#a8714b\",\"hair\":{\"style\":\"curly\",\"color\":\"#1b1311\"},\"top\":{\"style\":\"hoodie\",\"color\":\"#ff7b54\",\"accent\":\"#f6efe6\"},\"bottom\":{\"color\":\"#3b5a86\"},\"shoes\":{\"color\":\"#f4efe6\",\"sole\":\"#ff7b54\"},\"accessory\":\"headphones\",\"scale\":1.04,\"build\":1.06,\"energy\":0.85,\"temperament\":\"enthousiaste\"},\"origin\":\"creation\"}}"
+     },
+     {
+      "seq": 5,
+      "body": "{\"id\":\"6ab78876-7391-4758-96dc-2b77265d5a9e\",\"seq\":5,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:03:00.000Z\",\"proof\":null,\"type\":\"agent.hired\",\"agentId\":\"agt_lila\",\"payload\":{\"member\":{\"id\":\"agt_lila\",\"name\":\"Lila\",\"role\":\"Produit\",\"mission\":\"Décide de ce qu’on vend et écoute les retours clients.\",\"model\":\"sonnet\",\"color\":\"#2bb3a0\",\"skin\":\"#f0cbb0\",\"hair\":{\"style\":\"bun\",\"color\":\"#8c4a28\",\"accent\":\"#e9b949\"},\"top\":{\"style\":\"sweater\",\"color\":\"#2a9d8f\",\"accent\":\"#21877b\"},\"bottom\":{\"color\":\"#e5b44b\"},\"shoes\":{\"color\":\"#7b4a34\",\"sole\":\"#4a2c20\"},\"accessory\":\"earrings\",\"scale\":0.97,\"build\":0.94,\"energy\":0.6,\"temperament\":\"curieuse\"},\"origin\":\"creation\"}}"
+     },
+     {
+      "seq": 6,
+      "body": "{\"id\":\"1e87c49c-c46e-483b-9511-046893f28ba6\",\"seq\":6,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:04:00.000Z\",\"proof\":null,\"type\":\"agent.hired\",\"agentId\":\"agt_hugo\",\"payload\":{\"member\":{\"id\":\"agt_hugo\",\"name\":\"Hugo\",\"role\":\"Digital\",\"mission\":\"Tient la boutique, les pages et le suivi des chiffres.\",\"model\":\"terra\",\"color\":\"#76c45d\",\"skin\":\"#efc3a2\",\"hair\":{\"style\":\"cap\",\"color\":\"#b98146\",\"accent\":\"#2f3b55\"},\"top\":{\"style\":\"shirt\",\"color\":\"#6cbf58\",\"accent\":\"#f4efe6\"},\"bottom\":{\"color\":\"#cbb995\"},\"shoes\":{\"color\":\"#3b3a40\",\"sole\":\"#f4efe6\"},\"accessory\":null,\"scale\":1.01,\"build\":1,\"energy\":0.5,\"temperament\":\"tranquille\"},\"origin\":\"creation\"}}"
+     },
+     {
+      "seq": 7,
+      "body": "{\"id\":\"342ffb5a-27a4-472b-9b28-fded2137c955\",\"seq\":7,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:05:00.000Z\",\"proof\":null,\"type\":\"agent.hired\",\"agentId\":\"agt_ines\",\"payload\":{\"member\":{\"id\":\"agt_ines\",\"name\":\"Inès\",\"role\":\"Alternante\",\"mission\":\"Fait les recherches et les petites tâches, pose les questions naïves.\",\"model\":\"haiku\",\"color\":\"#ffc23c\",\"skin\":\"#7a4a31\",\"hair\":{\"style\":\"puffs\",\"color\":\"#18110f\"},\"top\":{\"style\":\"cardigan\",\"color\":\"#ffc23c\",\"accent\":\"#fbf6ee\"},\"bottom\":{\"color\":\"#6c5a8e\"},\"shoes\":{\"color\":\"#f07ca0\",\"sole\":\"#fbf6ee\"},\"accessory\":\"lanyard\",\"scale\":0.94,\"build\":0.95,\"energy\":0.75,\"temperament\":\"motivée\"},\"origin\":\"creation\"}}"
+     },
+     {
+      "seq": 8,
+      "body": "{\"id\":\"7e9c4896-c44e-48c0-8655-e401f1ea44fe\",\"seq\":8,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:05:00.000Z\",\"proof\":null,\"type\":\"skill.updated\",\"agentId\":\"agt_nora\",\"payload\":{\"skill\":{\"id\":\"redaction\",\"title\":\"Ton de marque\",\"description\":\"Pour les propositions et brouillons\",\"content\":\"Écris au présent en phrases courtes. Sépare hypothèses et mesures. Propose un test réversible avec un seuil chiffré.\",\"members\":[\"agt_nora\",\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"]},\"removed\":false,\"author\":\"direction\"}}"
+     },
+     {
+      "seq": 9,
+      "body": "{\"id\":\"a14fac1e-8e32-4889-8a59-e389af574ade\",\"seq\":9,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:05:00.000Z\",\"proof\":null,\"type\":\"skill.updated\",\"agentId\":\"agt_nora\",\"payload\":{\"skill\":{\"id\":\"arbitrage\",\"title\":\"Arbitrage\",\"description\":\"Avant de trancher une priorité ou un budget\",\"content\":\"Compare deux options sur coût, délai et risque. Donne un responsable et un critère d’arrêt.\",\"members\":[\"agt_nora\"]},\"removed\":false,\"author\":\"direction\"}}"
+     },
+     {
+      "seq": 10,
+      "body": "{\"id\":\"c9697aae-e3ea-4142-94a9-5e574a4e2b5f\",\"seq\":10,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:06:00.000Z\",\"proof\":null,\"type\":\"agent.thinking\",\"agentId\":\"agt_nora\",\"payload\":{\"effort\":\"high\",\"about\":\"Priorités du jour. Un recrutement, une modification de fiche ou un départ se propose dans staffing de ta synthèse, un pa\"}}"
+     },
+     {
+      "seq": 11,
+      "body": "{\"id\":\"9a0a3d2e-6775-4cc3-a8ff-4e568155b172\",\"seq\":11,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:06:00.000Z\",\"proof\":null,\"type\":\"note.sent\",\"agentId\":\"agt_nora\",\"payload\":{\"to\":[\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"],\"text\":\"On prépare la fiche.\"}}"
+     },
+     {
+      "seq": 12,
+      "body": "{\"id\":\"556bd6e7-491a-4b69-8554-cf52567ff48d\",\"seq\":12,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:06:00.000Z\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"42220637-aace-41e4-bb85-96ce12f89386\",\"text\":\"Préparer la fiche\",\"owner\":\"agt_nora\",\"due\":\"demain\",\"success\":\"Fiche prête\"}}"
+     },
+     {
+      "seq": 13,
+      "body": "{\"id\":\"f13ece85-c9bd-42aa-81ca-e524c4167272\",\"seq\":13,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:06:00.000Z\",\"causedBy\":\"556bd6e7-491a-4b69-8554-cf52567ff48d\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"title\":\"Préparer la fiche\",\"decisionId\":\"42220637-aace-41e4-bb85-96ce12f89386\",\"kind\":\"redaction\"}}"
+     },
+     {
+      "seq": 14,
+      "body": "{\"id\":\"bc1953e4-41eb-49f7-8422-3b283694e679\",\"seq\":14,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:06:00.000Z\",\"proof\":null,\"type\":\"approval.requested\",\"agentId\":\"agt_nora\",\"payload\":{\"budget\":{\"amount\":40,\"days\":14,\"allocation\":\"Échantillons\",\"assumptions\":\"Aucune\",\"expected\":\"Deux ventes\",\"stop\":\"14 jours\",\"access\":[\"TikTok Shop\"]},\"requestId\":\"7a9f5009-6564-40a2-b650-5de2120469da\",\"title\":\"Budget initial · 40 € pour 14 jours\",\"detail\":\"Échantillons · Aucune · Deux ventes · Arrêt si 14 jours · TikTok Shop\",\"amount\":40}}"
+     },
+     {
+      "seq": 15,
+      "body": "{\"id\":\"49ec6491-b93c-42ab-a955-c59c59bba4fa\",\"seq\":15,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:06:00.000Z\",\"proof\":null,\"type\":\"usage.recorded\",\"agentId\":\"agt_nora\",\"payload\":{\"model\":\"opus\",\"effort\":\"high\",\"input\":10,\"output\":5,\"usd\":null,\"context\":2353,\"interrupted\":false}}"
+     },
+     {
+      "seq": 16,
+      "body": "{\"id\":\"5615ad01-117e-4589-811f-0d746e359aff\",\"seq\":16,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:07:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_nora\",\"payload\":{\"effort\":\"medium\",\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"title\":\"Préparer la fiche\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Brouillon\",\"text\":\"Préparer la fiche\"}}}"
+     },
+     {
+      "seq": 17,
+      "body": "{\"id\":\"7d1a7a7b-5f8e-49ac-8a6f-d416cc99a535\",\"seq\":17,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:07:00.000Z\",\"proof\":null,\"type\":\"action.failed\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"title\":\"Tour Claude\",\"cause\":\"Réponse absente ou hors limites.\",\"attempt\":1}}"
+     },
+     {
+      "seq": 18,
+      "body": "{\"id\":\"5a8bb6c8-584e-4fac-910b-6361c047db27\",\"seq\":18,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:07:00.000Z\",\"proof\":null,\"type\":\"usage.recorded\",\"agentId\":\"agt_nora\",\"payload\":{\"model\":\"opus\",\"effort\":\"medium\",\"input\":10,\"output\":5,\"usd\":null,\"context\":2337,\"interrupted\":false}}"
+     },
+     {
+      "seq": 19,
+      "body": "{\"id\":\"d28e00f0-ad4f-4be8-b21d-eca276053277\",\"seq\":19,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:08:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_nora\",\"payload\":{\"effort\":\"medium\",\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"title\":\"Préparer la fiche\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Brouillon\",\"text\":\"Préparer la fiche\"}}}"
+     },
+     {
+      "seq": 20,
+      "body": "{\"id\":\"2cb8ff78-47e1-4bf1-8487-2bed20344fca\",\"seq\":20,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:08:00.000Z\",\"proof\":null,\"type\":\"action.failed\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"title\":\"Tour Claude\",\"cause\":\"Réponse absente ou hors limites.\",\"attempt\":2}}"
+     },
+     {
+      "seq": 21,
+      "body": "{\"id\":\"432e2045-4712-4d99-8d1a-2af86a9c2835\",\"seq\":21,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:08:00.000Z\",\"proof\":null,\"type\":\"usage.recorded\",\"agentId\":\"agt_nora\",\"payload\":{\"model\":\"opus\",\"effort\":\"medium\",\"input\":10,\"output\":5,\"usd\":null,\"context\":2337,\"interrupted\":false}}"
+     },
+     {
+      "seq": 22,
+      "body": "{\"id\":\"98c42422-d958-4f19-82dd-1b604fd456d3\",\"seq\":22,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:09:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_nora\",\"payload\":{\"effort\":\"medium\",\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"title\":\"Préparer la fiche\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Brouillon\",\"text\":\"Préparer la fiche\"}}}"
+     },
+     {
+      "seq": 23,
+      "body": "{\"id\":\"f7a2ce2f-94f3-41db-81e3-23e9c09dc8be\",\"seq\":23,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:09:00.000Z\",\"proof\":null,\"type\":\"action.failed\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"title\":\"Tour Claude\",\"cause\":\"Réponse absente ou hors limites.\",\"attempt\":3}}"
+     },
+     {
+      "seq": 24,
+      "body": "{\"id\":\"5ce6cdb0-3499-4858-be0f-c7d36b47beb1\",\"seq\":24,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:09:00.000Z\",\"proof\":null,\"type\":\"help.requested\",\"agentId\":\"agt_nora\",\"payload\":{\"requestId\":\"21ed50a1-1113-4974-be33-6924d1283721\",\"taskId\":\"78c67b25-2736-4bf6-b876-191dcba1f330\",\"kind\":\"blocage\",\"question\":\"Trois échecs. Reprendre cette tâche ?\",\"context\":\"Réponse absente ou hors limites.\",\"options\":[{\"id\":\"retry\",\"label\":\"Réessayer\"},{\"id\":\"abandon\",\"label\":\"Abandonner\"}],\"recommended\":\"abandon\",\"blocked\":\"Cette tâche\"}}"
+     },
+     {
+      "seq": 25,
+      "body": "{\"id\":\"e7b879f5-0f39-488f-9345-91f132269af7\",\"seq\":25,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:09:00.000Z\",\"proof\":null,\"type\":\"usage.recorded\",\"agentId\":\"agt_nora\",\"payload\":{\"model\":\"opus\",\"effort\":\"medium\",\"input\":10,\"output\":5,\"usd\":null,\"context\":2337,\"interrupted\":false}}"
+     },
+     {
+      "seq": 26,
+      "body": "{\"id\":\"81ea79e4-ae6b-4087-b5ef-bb307c5b40ad\",\"seq\":26,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:10:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_samir\",\"payload\":{}}"
+     },
+     {
+      "seq": 27,
+      "body": "{\"id\":\"99176803-f0e3-4b27-9520-58b6f79bb463\",\"seq\":27,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:10:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_lila\",\"payload\":{}}"
+     },
+     {
+      "seq": 28,
+      "body": "{\"id\":\"ccf1b782-14bc-4e5b-9871-d00e0ae2213b\",\"seq\":28,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:10:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_hugo\",\"payload\":{}}"
+     },
+     {
+      "seq": 29,
+      "body": "{\"id\":\"ed9d83f6-3e1a-451f-85b4-cd1451fa4329\",\"seq\":29,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:10:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_ines\",\"payload\":{}}"
+     },
+     {
+      "seq": 30,
+      "body": "{\"id\":\"c80eb257-5179-467f-83d8-e3030de0fc71\",\"seq\":30,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:21:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"TikTok Shop · commande 5765432109876541\",\"label\":\"Commande relevée par le serveur\"},\"type\":\"revenue.recorded\",\"payload\":{\"amount\":24.9,\"label\":\"Lanterne dorée · Grande\",\"order\":\"tiktok-shop:5765432109876541\",\"soldAt\":\"2027-01-05T08:20:00.000Z\"}}"
+     },
+     {
+      "seq": 31,
+      "body": "{\"id\":\"704e6372-f610-454c-a777-0040b1fc10a8\",\"seq\":31,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:21:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"TikTok Shop · commande 5765432109876542\",\"label\":\"Commande relevée par le serveur\"},\"type\":\"revenue.recorded\",\"payload\":{\"amount\":24.9,\"label\":\"Lanterne dorée · Grande\",\"order\":\"tiktok-shop:5765432109876542\",\"soldAt\":\"2027-01-05T08:20:00.000Z\"}}"
+     },
+     {
+      "seq": 32,
+      "body": "{\"id\":\"4586566b-59f1-4c86-92c5-839fadc27c64\",\"seq\":32,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:22:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"TikTok Shop · commande 5765432109876541\",\"label\":\"Commande relevée par le serveur\"},\"type\":\"milestone.reached\",\"payload\":{\"milestoneId\":\"premiere-vente\",\"kind\":\"premiere-vente\",\"title\":\"Première vente !\",\"trophy\":\"1re vente\",\"amount\":24.9}}"
+     },
+     {
+      "seq": 33,
+      "body": "{\"id\":\"64b8a5bb-fa42-4092-86e3-177e20fa8d55\",\"seq\":33,\"companyId\":\"lanternes\",\"dayId\":\"2027-01-05\",\"at\":\"2027-01-05T08:31:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"TikTok Shop · annulation de la commande 5765432109876541\",\"label\":\"Relevé par le serveur\"},\"type\":\"revenue.refunded\",\"payload\":{\"amount\":24.9,\"label\":\"Commande annulée\",\"order\":\"tiktok-shop:5765432109876541\",\"refundedAt\":\"2027-01-05T08:28:00.000Z\",\"whole\":true}}"
+     }
+    ],
+    "queue": [
+     {
+      "id": 1,
+      "run": "549d7b21-5474-4074-bc7b-26f7d6dcbfb3",
+      "state": "{\"objective\":\"Premières ventes\",\"interventions\":[],\"direct\":[],\"after\":1799136542000,\"needs\":[],\"attempts\":{\"78c67b25-2736-4bf6-b876-191dcba1f330\":3},\"efforts\":{},\"rules\":[],\"used\":{},\"budget\":null,\"ceiling\":100,\"scheduled\":false,\"connections\":{\"tiktok-shop\":{\"id\":\"tiktok-shop\",\"name\":\"TikTok Shop\",\"url\":\"https://partner.tiktokshop.com/\",\"auth\":\"app\",\"tools\":[{\"name\":\"produits_chercher\",\"description\":\"Lister les produits de la boutique, avec leur état. `page` reprend la suite indiquée.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"statut\":{\"type\":\"string\",\"enum\":[\"ALL\",\"DRAFT\",\"PENDING\",\"FAILED\",\"ACTIVATE\",\"SELLER_DEACTIVATED\",\"PLATFORM_DEACTIVATED\"]},\"mot\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},\"page\":{\"type\":\"string\",\"maxLength\":500}},\"additionalProperties\":false},\"class\":\"lecture\",\"level\":\"auto\",\"hash\":\"85db397b81540dcc\",\"approved\":true},{\"name\":\"produit_lire\",\"description\":\"Lire la fiche d’un produit : textes, variantes, prix, stock, et motifs de refus de TikTok.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"produit\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"}},\"required\":[\"produit\"],\"additionalProperties\":false},\"class\":\"lecture\",\"level\":\"auto\",\"hash\":\"3cec049bd761a933\",\"approved\":true},{\"name\":\"categorie_proposer\",\"description\":\"Trouver la catégorie TikTok d’un produit à partir de son titre.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"titre\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":255},\"description\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":10000}},\"required\":[\"titre\"],\"additionalProperties\":false},\"class\":\"lecture\",\"level\":\"auto\",\"hash\":\"d7450aea285e4777\",\"approved\":true},{\"name\":\"categorie_regles\",\"description\":\"Ce que TikTok exige pour une catégorie : attributs, certificats, colis. À lire avant de créer un produit.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"categorie\":{\"type\":\"string\",\"pattern\":\"^c\\\\d{1,25}$\"}},\"required\":[\"categorie\"],\"additionalProperties\":false},\"class\":\"lecture\",\"level\":\"auto\",\"hash\":\"590dbb92c36afac4\",\"approved\":true},{\"name\":\"entrepots_lire\",\"description\":\"Lister les entrepôts d’expédition de la boutique.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{},\"additionalProperties\":false},\"class\":\"lecture\",\"level\":\"auto\",\"hash\":\"42b83b7e61203a6e\",\"approved\":true},{\"name\":\"photos_lister\",\"description\":\"Lister les photos de produits déposées par l’actionnaire.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{},\"additionalProperties\":false},\"class\":\"lecture\",\"level\":\"auto\",\"hash\":\"3d232c230b67f559\",\"approved\":true},{\"name\":\"commandes_resume\",\"description\":\"Résumer les commandes des derniers jours : nombre par état, montants et produits vendus. Aucune donnée d’acheteur.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"jours\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":30}},\"required\":[\"jours\"],\"additionalProperties\":false},\"class\":\"lecture\",\"level\":\"auto\",\"hash\":\"a3297e82098a46d8\",\"approved\":true},{\"name\":\"photo_envoyer\",\"description\":\"Envoyer une photo déposée vers TikTok Shop. Rend l’identifiant à mettre dans les images du produit.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"fichier\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":120}},\"required\":[\"fichier\"],\"additionalProperties\":false},\"class\":\"ecriture\",\"level\":\"validation\",\"hash\":\"548bc2bee9551cae\",\"approved\":true},{\"name\":\"produit_creer_brouillon\",\"description\":\"Créer un produit en brouillon, invisible des clients. Prix en euros, tels qu’affichés. Lis d’abord les règles de la catégorie.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"titre\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":255},\"description\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":10000},\"categorie\":{\"type\":\"string\",\"pattern\":\"^c\\\\d{1,25}$\"},\"images\":{\"minItems\":1,\"maxItems\":9,\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":3,\"maxLength\":300}},\"entrepot\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"},\"variantes\":{\"minItems\":1,\"maxItems\":50,\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"prix\":{\"type\":\"number\",\"minimum\":0.01,\"maximum\":7600},\"stock\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":99999},\"reference\":{\"type\":\"string\",\"minLength\":6,\"maxLength\":70},\"options\":{\"maxItems\":3,\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"nom\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":20},\"valeur\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":50}},\"required\":[\"nom\",\"valeur\"],\"additionalProperties\":false}}},\"required\":[\"prix\",\"stock\"],\"additionalProperties\":false}},\"poids_kg\":{\"type\":\"number\",\"minimum\":0.001,\"maximum\":100},\"colis_cm\":{\"type\":\"object\",\"properties\":{\"longueur\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":300},\"largeur\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":300},\"hauteur\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":300}},\"required\":[\"longueur\",\"largeur\",\"hauteur\"],\"additionalProperties\":false},\"attributs\":{\"maxItems\":60,\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"attribut\":{\"type\":\"string\",\"pattern\":\"^a\\\\d{1,25}$\"},\"valeurs\":{\"minItems\":1,\"maxItems\":20,\"type\":\"array\",\"items\":{\"anyOf\":[{\"type\":\"string\",\"pattern\":\"^v\\\\d{1,25}$\"},{\"type\":\"string\",\"minLength\":1,\"maxLength\":200}]}}},\"required\":[\"attribut\",\"valeurs\"],\"additionalProperties\":false}}},\"required\":[\"titre\",\"description\",\"categorie\",\"images\",\"entrepot\",\"variantes\",\"poids_kg\",\"colis_cm\"],\"additionalProperties\":false},\"class\":\"ecriture\",\"level\":\"validation\",\"hash\":\"e57de24136068e2b\",\"approved\":true},{\"name\":\"produit_modifier\",\"description\":\"Modifier les textes, images ou attributs d’un produit, en brouillon. Rien ne change pour les clients avant produit_publier.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"produit\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"},\"titre\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":255},\"description\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":10000},\"images\":{\"minItems\":1,\"maxItems\":9,\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":3,\"maxLength\":300}},\"attributs\":{\"maxItems\":60,\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"attribut\":{\"type\":\"string\",\"pattern\":\"^a\\\\d{1,25}$\"},\"valeurs\":{\"minItems\":1,\"maxItems\":20,\"type\":\"array\",\"items\":{\"anyOf\":[{\"type\":\"string\",\"pattern\":\"^v\\\\d{1,25}$\"},{\"type\":\"string\",\"minLength\":1,\"maxLength\":200}]}}},\"required\":[\"attribut\",\"valeurs\"],\"additionalProperties\":false}}},\"required\":[\"produit\"],\"additionalProperties\":false},\"class\":\"ecriture\",\"level\":\"validation\",\"hash\":\"66d95104ebad398f\",\"approved\":true},{\"name\":\"produit_publier\",\"description\":\"Mettre en ligne le brouillon d’un produit. TikTok le vérifie avant de l’afficher.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"produit\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"}},\"required\":[\"produit\"],\"additionalProperties\":false},\"class\":\"ecriture\",\"level\":\"validation\",\"hash\":\"891759530b11fa6a\",\"approved\":true},{\"name\":\"prix_modifier\",\"description\":\"Changer le prix en euros d’une variante en ligne. Effet immédiat pour les clients.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"produit\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"},\"variante\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"},\"prix\":{\"type\":\"number\",\"minimum\":0.01,\"maximum\":7600}},\"required\":[\"produit\",\"variante\",\"prix\"],\"additionalProperties\":false},\"class\":\"ecriture\",\"level\":\"validation\",\"hash\":\"68a7a9f9d3ea6b34\",\"approved\":true},{\"name\":\"stock_modifier\",\"description\":\"Changer le stock d’une variante. Effet immédiat pour les clients.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"produit\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"},\"variante\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"},\"entrepot\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"},\"quantite\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":99999}},\"required\":[\"produit\",\"variante\",\"entrepot\",\"quantite\"],\"additionalProperties\":false},\"class\":\"ecriture\",\"level\":\"validation\",\"hash\":\"c0aaf6289c58edf1\",\"approved\":true},{\"name\":\"produit_retirer\",\"description\":\"Retirer un produit de la vente. Il reste dans la boutique et peut être remis en ligne.\",\"schema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"produit\":{\"type\":\"string\",\"pattern\":\"^\\\\d{9,25}$\"}},\"required\":[\"produit\"],\"additionalProperties\":false},\"class\":\"ecriture\",\"level\":\"validation\",\"hash\":\"7b9c9c140f0a396e\",\"approved\":true}],\"state\":\"connecte\",\"at\":1799136000000,\"resource\":\"Lanternes de Leïla\",\"resourceId\":\"boutique-7001\"}},\"sensors\":{\"tiktok-shop\":{\"resource\":\"boutique-7001\",\"from\":1799136000000,\"cursor\":{\"commandes\":1799138160000,\"retours\":1799138160000,\"annulations\":1799138160000},\"earlier\":false,\"at\":1799138160000,\"toShip\":{\"count\":0,\"due\":null},\"returns\":0,\"messages\":{\"count\":0,\"since\":null},\"notes\":[]}},\"sites\":{\"exemple.fr\":\"assiste\"},\"celebrations\":[]}"
+     }
+    ]
+   }
+  },
+  "companies/journal-complet.sqlite": {
+   "sql": [
+    "CREATE TABLE events(seq INTEGER PRIMARY KEY, body TEXT NOT NULL)",
+    "CREATE TABLE queue(id INTEGER PRIMARY KEY CHECK(id=1), run TEXT NOT NULL, state TEXT NOT NULL)",
+    "CREATE TRIGGER immutable BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'journal immuable'); END",
+    "CREATE TRIGGER permanent BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT,'journal immuable'); END"
+   ],
+   "rows": {
+    "events": [
+     {
+      "seq": 1,
+      "body": "{\"id\":\"d6666d90-5292-49d2-b67d-1fafe8038ce3\",\"seq\":1,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":14,\"week\":41,\"sessionResetsAt\":\"2026-12-17T13:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 2,
+      "body": "{\"id\":\"8ebced6f-846a-4cd4-8a61-d1cd8a0a2ade\",\"seq\":2,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"gpt\",\"session\":8,\"week\":30,\"sessionResetsAt\":\"2026-12-17T14:30:00+01:00\",\"weekResetsAt\":\"2026-12-22T14:00:00+01:00\"}}"
+     },
+     {
+      "seq": 3,
+      "body": "{\"id\":\"8d9126a1-d09d-4db4-a44c-e66adeeb89e5\",\"seq\":3,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"day.started\",\"payload\":{\"goal\":{\"title\":\"30 ventes d’ici le 31 décembre\",\"detail\":\"Coffrets cadeaux · boutique ouverte hier\",\"progress\":0}}}"
+     },
+     {
+      "seq": 4,
+      "body": "{\"id\":\"94d6566b-03f6-4bc7-961a-db965162418f\",\"seq\":4,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"skill.updated\",\"agentId\":\"agt_nora\",\"payload\":{\"skill\":{\"id\":\"ton\",\"title\":\"Ton de marque\",\"description\":\"Pour les textes\",\"content\":\"Écrire au présent.\",\"members\":[\"agt_nora\",\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"]},\"removed\":false,\"author\":\"direction\"}}"
+     },
+     {
+      "seq": 5,
+      "body": "{\"id\":\"5b8c5881-1bc3-47da-a465-927c4ad00b75\",\"seq\":5,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"skill.updated\",\"agentId\":\"agt_nora\",\"payload\":{\"skill\":{\"id\":\"stock\",\"title\":\"Stock\",\"description\":\"Pour les textes\",\"content\":\"Vérifier la quantité avant une promesse.\",\"members\":[\"agt_nora\",\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"]},\"removed\":false,\"author\":\"direction\"}}"
+     },
+     {
+      "seq": 6,
+      "body": "{\"id\":\"f8708798-06d3-440a-9076-0d92c347878c\",\"seq\":6,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-1\",\"title\":\"Préparer la réunion du matin\"}}"
+     },
+     {
+      "seq": 7,
+      "body": "{\"id\":\"cebb60ee-3278-45eb-83f3-121630e83472\",\"seq\":7,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-1\",\"title\":\"Préparer la réunion du matin\",\"kind\":\"pilotage\",\"screen\":{\"title\":\"Réunion du matin\",\"text\":\"# Réunion du matin\\n1. Lancement de la boutique\\n2. Accroches à tester\\n3. Stock de coffrets\\nObjectif : 30 ventes avant le 31.\\n\"}}}"
+     },
+     {
+      "seq": 8,
+      "body": "{\"id\":\"7dada32b-3c87-4424-bf20-401c6c64e80f\",\"seq\":8,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-1\",\"title\":\"Relire les accroches\"}}"
+     },
+     {
+      "seq": 9,
+      "body": "{\"id\":\"d90bcdc6-059c-41c6-bba5-b8cd54b76638\",\"seq\":9,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-1\",\"title\":\"Relire les accroches\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Accroches\",\"text\":\"# Accroches\\nA. « Le cadeau qui fait parler. »\\nB. « Fait main, livré demain. »\\nC. « Offrez un sourire. »\\nÀ tester : la B ?\\n\"}}}"
+     },
+     {
+      "seq": 10,
+      "body": "{\"id\":\"b7c3162d-35b5-4704-b056-b79d013bdfcd\",\"seq\":10,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-1\",\"title\":\"Faire le point sur le stock\"}}"
+     },
+     {
+      "seq": 11,
+      "body": "{\"id\":\"1eb1e0ab-cbf2-4f22-ae46-9dbf0a9c86cc\",\"seq\":11,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-1\",\"title\":\"Faire le point sur le stock\",\"kind\":\"analyse\",\"screen\":{\"title\":\"Stock\",\"text\":\"# Stock\\nCoffrets en stock : 18\\nCommande en cours : 120\\nLivraison prévue : lundi\\nFournisseur : n° 1\\n\"}}}"
+     },
+     {
+      "seq": 12,
+      "body": "{\"id\":\"65bb332d-69d0-40d5-9e7c-5876e6b27a52\",\"seq\":12,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-1\",\"title\":\"Vérifier la boutique\"}}"
+     },
+     {
+      "seq": 13,
+      "body": "{\"id\":\"73e777a1-07a5-4de0-a0d9-2c7a64795546\",\"seq\":13,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-1\",\"title\":\"Vérifier la boutique\",\"kind\":\"admin\",\"screen\":{\"title\":\"Boutique\",\"text\":\"# Boutique\\nPages : 6 sur 6\\nPaiement : testé\\nLivraison : 24 h\\nPhotos : 4 sur 6\\n\"}}}"
+     },
+     {
+      "seq": 14,
+      "body": "{\"id\":\"fc9efbd9-13d4-4337-95b7-b8cd77cf90f3\",\"seq\":14,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-1\",\"title\":\"Veille des concurrents\"}}"
+     },
+     {
+      "seq": 15,
+      "body": "{\"id\":\"b3d521e9-0642-4724-ab35-8998fe17a442\",\"seq\":15,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-1\",\"title\":\"Veille des concurrents\",\"kind\":\"recherche\",\"screen\":{\"title\":\"Concurrents\",\"text\":\"# Concurrents\\n- Box & Douceurs : 39 €\\n- Joli Colis : 29 €\\n- Petits Riens : 45 €\\nNous : 34,90 €\\n\"}}}"
+     },
+     {
+      "seq": 16,
+      "body": "{\"id\":\"93148927-de3e-4e51-bc57-2ef8c6bb1406\",\"seq\":16,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.thinking\",\"agentId\":\"agt_nora\",\"payload\":{\"about\":\"L’ordre du jour\"}}"
+     },
+     {
+      "seq": 17,
+      "body": "{\"id\":\"60782884-b4ee-45c2-9862-f404e20206a0\",\"seq\":17,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_hugo\",\"payload\":{\"tool\":\"shopify.dashboard\",\"label\":\"Boutique · tableau de bord\",\"screen\":{\"kind\":\"boutique\",\"title\":\"Tableau de bord\",\"lines\":[\"Visites hier : 214\",\"Commandes : 0\",\"Panier moyen : —\",\"Conversion : 0 %\"]}}}"
+     },
+     {
+      "seq": 18,
+      "body": "{\"id\":\"54e61b1d-c004-453a-9089-ac354b192be3\",\"seq\":18,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"usage.recorded\",\"agentId\":\"agt_nora\",\"payload\":{\"model\":\"Opus · Démo\",\"effort\":\"high\",\"input\":800,\"output\":100,\"usd\":null,\"context\":2400,\"interrupted\":false}}"
+     },
+     {
+      "seq": 19,
+      "body": "{\"id\":\"2bb146d2-26fa-4dde-b44a-1312b1090076\",\"seq\":19,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_ines\",\"payload\":{\"tool\":\"web.search\",\"label\":\"Recherche web\",\"detail\":\"coffret cadeau fait main prix\",\"screen\":{\"kind\":\"web\",\"title\":\"coffret cadeau fait main\",\"lines\":[\"Box & Douceurs · dès 39 €\",\"Joli Colis · 29 €, livré en 5 jours\",\"Petits Riens · 45 €, personnalisable\"]}}}"
+     },
+     {
+      "seq": 20,
+      "body": "{\"id\":\"9acf932e-e0e5-408b-b339-aaf00330331f\",\"seq\":20,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Ordre du jour n° 1\",\"label\":\"Ordre du jour\"},\"type\":\"action.done\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-1\",\"title\":\"Ordre du jour prêt\"}}"
+     },
+     {
+      "seq": 21,
+      "body": "{\"id\":\"119a2fa4-85d4-4599-934b-22bd721c8e3e\",\"seq\":21,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-1\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 22,
+      "body": "{\"id\":\"15f7e462-a80c-45cc-9a0a-b622d7c766b8\",\"seq\":22,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"meeting.started\",\"agentId\":\"agt_nora\",\"payload\":{\"kind\":\"matin\",\"title\":\"Réunion du matin\",\"agenda\":[\"Lancement de la boutique\",\"Accroches à tester\",\"Stock de coffrets\"],\"participants\":[\"agt_nora\",\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"],\"leadId\":\"agt_nora\"}}"
+     },
+     {
+      "seq": 23,
+      "body": "{\"id\":\"8b5e9dfd-83ba-45bf-93fd-fc657b7a935b\",\"seq\":23,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Bonjour à tous ! Trois points ce matin : le lancement, les accroches et le stock.\"}}"
+     },
+     {
+      "seq": 24,
+      "body": "{\"id\":\"ae1e8cda-2d3f-46ec-ad84-d65269bd0f41\",\"seq\":24,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"La boutique tourne bien : 214 visites hier, mais aucune commande pour l’instant.\",\"mood\":\"inquiet\",\"moodReason\":\"Aucune commande malgré 214 visites.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 25,
+      "body": "{\"id\":\"31593308-1a55-4df8-a964-5bbdaa3a455a\",\"seq\":25,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"J’ai deux accroches prêtes. Je propose de tester la B en pub : « Fait main, livré demain ».\",\"mood\":\"ravi\",\"moodReason\":\"Ses accroches sont prêtes.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 26,
+      "body": "{\"id\":\"fb7a5953-52fd-47f1-aa4a-143f3ba7084a\",\"seq\":26,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_lila\",\"payload\":{\"text\":\"Côté stock, il reste 18 coffrets. Les 120 suivants arrivent lundi, si le fournisseur tient parole.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 27,
+      "body": "{\"id\":\"78e018cb-501d-4502-9b86-f2f558a6d8de\",\"seq\":27,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_ines\",\"payload\":{\"text\":\"Question naïve : comment on saura si l’accroche marche ?\",\"to\":[\"agt_samir\"]}}"
+     },
+     {
+      "seq": 28,
+      "body": "{\"id\":\"32e08f3e-b001-44b7-a397-513ad5a2a72c\",\"seq\":28,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"Au taux de clic sur 48 h, et surtout aux ventes !\",\"to\":[\"agt_ines\"]}}"
+     },
+     {
+      "seq": 29,
+      "body": "{\"id\":\"04c74cd7-5263-4bfa-a401-fa6b52d76f83\",\"seq\":29,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"On lance la B ce matin. Lila, garde un œil sur le fournisseur.\"}}"
+     },
+     {
+      "seq": 30,
+      "body": "{\"id\":\"88075391-5791-4d8a-8e28-93674b38a228\",\"seq\":30,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-1\",\"text\":\"Tester l’accroche B en publicité\",\"owner\":\"agt_samir\",\"due\":\"aujourd’hui\",\"success\":\"Plus de 1,5 % de clics sur 48 h\"}}"
+     },
+     {
+      "seq": 31,
+      "body": "{\"id\":\"23668173-d8ff-4e2c-8346-4597c6302c42\",\"seq\":31,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-2\",\"title\":\"Créer la campagne de l’accroche B\",\"decisionId\":\"d-1\"}}"
+     },
+     {
+      "seq": 32,
+      "body": "{\"id\":\"bb9903c6-d830-4f74-bd06-85e797f6ee96\",\"seq\":32,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-2\",\"text\":\"Surveiller la livraison du fournisseur\",\"owner\":\"agt_lila\",\"due\":\"lundi\",\"success\":\"120 coffrets reçus lundi\"}}"
+     },
+     {
+      "seq": 33,
+      "body": "{\"id\":\"5e5a40d6-4a71-4f19-bfde-d702eeede160\",\"seq\":33,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-2\",\"title\":\"Écrire au fournisseur\",\"decisionId\":\"d-2\"}}"
+     },
+     {
+      "seq": 34,
+      "body": "{\"id\":\"ee782f5a-aa64-4273-b233-0a1a1cd016e3\",\"seq\":34,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-3\",\"title\":\"Comparer deux fournisseurs\",\"decisionId\":\"d-2\"}}"
+     },
+     {
+      "seq": 35,
+      "body": "{\"id\":\"b996f9d3-aa93-4ad3-8790-0e1e1fc4a897\",\"seq\":35,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Merci à tous, au travail !\"}}"
+     },
+     {
+      "seq": 36,
+      "body": "{\"id\":\"8cc12bc6-bc22-482d-9cfd-a3c77ac9473a\",\"seq\":36,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_matin\",\"proof\":null,\"type\":\"meeting.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"summary\":\"On teste l’accroche B en pub et on surveille le stock.\"}}"
+     },
+     {
+      "seq": 37,
+      "body": "{\"id\":\"11008288-52a6-41fd-a5be-feb432966407\",\"seq\":37,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-1\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 38,
+      "body": "{\"id\":\"c48811a2-edbf-4911-8fea-3ba05a5e39f2\",\"seq\":38,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-2\",\"title\":\"Créer la campagne de l’accroche B\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Campagne B\",\"text\":\"# Campagne B\\nAccroche : « Fait main, livré demain. »\\nCible : 25-45 ans, idées cadeaux\\nBudget : 15 € par jour, 3 jours\\nVisuel : coffret ouvert\\n\"}}}"
+     },
+     {
+      "seq": 39,
+      "body": "{\"id\":\"93e41497-0a64-448a-bc0c-4175eecc79f8\",\"seq\":39,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-1\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 40,
+      "body": "{\"id\":\"bc382908-f9b9-466f-959a-e5f91d540476\",\"seq\":40,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-2\",\"title\":\"Écrire au fournisseur\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Message au fournisseur\",\"text\":\"# Message au fournisseur\\nBonjour,\\nPouvez-vous confirmer la livraison de lundi ?\\nMerci d’avance,\\nLila, Coffret & Co\\n\"}}}"
+     },
+     {
+      "seq": 41,
+      "body": "{\"id\":\"70bd0915-a862-4a8f-a41c-e3a9e8635ac5\",\"seq\":41,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-1\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 42,
+      "body": "{\"id\":\"ec9cba98-edc5-42b8-9439-7c63e6536f23\",\"seq\":42,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-2\",\"title\":\"Monter une vidéo de 15 s\"}}"
+     },
+     {
+      "seq": 43,
+      "body": "{\"id\":\"d3a61173-ba9b-449a-b2f0-c9d0c73ac17e\",\"seq\":43,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-2\",\"title\":\"Monter une vidéo de 15 s\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Vidéo de 15 s\",\"text\":\"# Vidéo de 15 s\\n1. Coffret fermé\\n2. Le ruban s’ouvre\\n3. Douceurs en gros plan\\n4. « Livré demain »\\n\"}}}"
+     },
+     {
+      "seq": 44,
+      "body": "{\"id\":\"df303bba-53b6-45e1-9296-33f13dd750e7\",\"seq\":44,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-1\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 45,
+      "body": "{\"id\":\"f445e789-a8bc-4d23-b031-9802b80203be\",\"seq\":45,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-2\",\"title\":\"Préparer un questionnaire clients\"}}"
+     },
+     {
+      "seq": 46,
+      "body": "{\"id\":\"9a93babc-4286-4e54-88d6-4bc6cc3c2527\",\"seq\":46,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-2\",\"title\":\"Préparer un questionnaire clients\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Questionnaire\",\"text\":\"# Questionnaire\\n1. Pour qui achetez-vous ?\\n2. Quel budget ?\\n3. Pour quelle occasion ?\\n4. En combien de temps livrer ?\\n\"}}}"
+     },
+     {
+      "seq": 47,
+      "body": "{\"id\":\"63b717cc-2521-4fcb-9448-8f32fa59a0fb\",\"seq\":47,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-2\",\"title\":\"Suivre les priorités\"}}"
+     },
+     {
+      "seq": 48,
+      "body": "{\"id\":\"2a2946cc-9cf5-4684-ad3e-ae958aa5b230\",\"seq\":48,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-2\",\"title\":\"Suivre les priorités\",\"kind\":\"pilotage\",\"screen\":{\"title\":\"Priorités du jour\",\"text\":\"# Priorités du jour\\n1. Campagne B · Samir\\n2. Stock · Lila\\n3. Vidéo · Hugo\\n4. Questionnaire · Inès\\n\"}}}"
+     },
+     {
+      "seq": 49,
+      "body": "{\"id\":\"5760b654-bf45-4615-a817-3ab58fb12b16\",\"seq\":49,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_lila\",\"payload\":{\"tool\":\"mail.send\",\"label\":\"Messagerie\",\"detail\":\"Confirmation de livraison\",\"screen\":{\"kind\":\"mail\",\"title\":\"Nouveau message\",\"lines\":[\"À : fournisseur n° 1\",\"Objet : livraison de lundi\",\"Pouvez-vous confirmer la date ?\"]}}}"
+     },
+     {
+      "seq": 50,
+      "body": "{\"id\":\"144b6ed8-b12e-4ad5-a52e-2cd33c1ab2e6\",\"seq\":50,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.thinking\",\"agentId\":\"agt_samir\",\"payload\":{\"about\":\"Le visuel de la pub\"}}"
+     },
+     {
+      "seq": 51,
+      "body": "{\"id\":\"8e917e23-c0cc-4f8e-aca0-e5f6f52c5ca6\",\"seq\":51,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_samir\",\"payload\":{\"tool\":\"meta.ads\",\"label\":\"Meta Ads · gestionnaire\",\"detail\":\"Brouillon de campagne\",\"screen\":{\"kind\":\"pub\",\"title\":\"Campagne B (brouillon)\",\"lines\":[\"« Fait main, livré demain. »\",\"Budget : 15 € par jour\",\"Durée : 3 jours\",\"Statut : brouillon\"]}}}"
+     },
+     {
+      "seq": 52,
+      "body": "{\"id\":\"5b34848d-003a-4325-b489-08cfba8230b1\",\"seq\":52,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"note.sent\",\"agentId\":\"agt_lila\",\"payload\":{\"to\":[\"agt_hugo\"],\"text\":\"Si on change de fournisseur, les coffrets changeront un peu de couleur. Tes photos tiendront ?\"}}"
+     },
+     {
+      "seq": 53,
+      "body": "{\"id\":\"28c0dfa1-b1e2-4b4f-a4b7-920b831b1cfb\",\"seq\":53,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"approval.requested\",\"agentId\":\"agt_samir\",\"payload\":{\"requestId\":\"r-pub\",\"title\":\"Lancer la campagne B\",\"detail\":\"15 € par jour pendant 3 jours, soit 45 € au total.\",\"amount\":45}}"
+     },
+     {
+      "seq": 54,
+      "body": "{\"id\":\"df68f342-1d5a-472a-b5e8-7b4879f66182\",\"seq\":54,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_ines\",\"payload\":{\"tool\":\"web.search\",\"label\":\"Recherche web\",\"detail\":\"questionnaire clients gratuit\",\"screen\":{\"kind\":\"web\",\"title\":\"questionnaire gratuit\",\"lines\":[\"Tally · gratuit, 10 questions au plus\",\"Typeform · 25 € par mois\",\"Google Forms · gratuit\"]}}}"
+     },
+     {
+      "seq": 55,
+      "body": "{\"id\":\"7f32212c-32d6-4c1e-83c1-3cf397b5b347\",\"seq\":55,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"aside.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"asideId\":\"a-photos\",\"with\":[\"agt_lila\"],\"where\":\"poste\",\"topic\":\"Les photos de la fiche\"}}"
+     },
+     {
+      "seq": 56,
+      "body": "{\"id\":\"b0b33b55-55aa-430c-9847-a77ee2cee2db\",\"seq\":56,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"J’ai vu ta note. Si la couleur change, je refais deux photos.\",\"to\":[\"agt_lila\"],\"asideId\":\"a-photos\"}}"
+     },
+     {
+      "seq": 57,
+      "body": "{\"id\":\"64cca4ff-42b9-4a3b-8707-00a8c410e3e2\",\"seq\":57,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_lila\",\"payload\":{\"text\":\"Merci ! Je te dis avant midi si on change de fournisseur.\",\"to\":[\"agt_hugo\"],\"asideId\":\"a-photos\"}}"
+     },
+     {
+      "seq": 58,
+      "body": "{\"id\":\"6a2c72d2-dadc-4631-b69d-f6fdab548411\",\"seq\":58,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"Ça marche, j’attends ton signal.\",\"to\":[\"agt_lila\"],\"asideId\":\"a-photos\"}}"
+     },
+     {
+      "seq": 59,
+      "body": "{\"id\":\"026b666d-7c96-413a-ab3a-f2a027fd7cc0\",\"seq\":59,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_lila\",\"payload\":{\"text\":\"Super, merci Hugo.\",\"to\":[\"agt_hugo\"],\"asideId\":\"a-photos\"}}"
+     },
+     {
+      "seq": 60,
+      "body": "{\"id\":\"3bda6e11-17dd-42d6-97bb-7ba426ed5777\",\"seq\":60,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"aside.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"asideId\":\"a-photos\",\"outcome\":\"Hugo refera deux photos si le fournisseur change.\"}}"
+     },
+     {
+      "seq": 61,
+      "body": "{\"id\":\"d8935886-458e-495c-9f7b-726b157e4823\",\"seq\":61,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_hugo\",\"payload\":{\"tool\":\"video.edit\",\"label\":\"Montage vidéo\",\"detail\":\"Coffret « Douceurs », 15 s\",\"screen\":{\"kind\":\"doc\",\"title\":\"Montage · 15 s\",\"lines\":[\"00:00 Coffret fermé\",\"00:04 Ruban\",\"00:08 Douceurs\",\"00:12 « Livré demain »\"]}}}"
+     },
+     {
+      "seq": 62,
+      "body": "{\"id\":\"6eea42bd-61bf-4948-ad3b-39d1a47b8487\",\"seq\":62,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"link\",\"value\":\"https://boutique.coffret.example/media/douceurs-15s.mp4\",\"label\":\"Vidéo de 15 s\"},\"type\":\"action.done\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-2\",\"title\":\"Vidéo de 15 s montée\"}}"
+     },
+     {
+      "seq": 63,
+      "body": "{\"id\":\"b8b5b994-9946-4207-83ef-f20994e9e371\",\"seq\":63,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-2\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 64,
+      "body": "{\"id\":\"2e72b2a4-1765-47af-878c-717c137c0b8f\",\"seq\":64,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-3\",\"title\":\"Mettre la vidéo sur la fiche produit\"}}"
+     },
+     {
+      "seq": 65,
+      "body": "{\"id\":\"78aed956-33b8-4d11-a6b5-6632d9b964e8\",\"seq\":65,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-3\",\"title\":\"Mettre la vidéo sur la fiche produit\",\"kind\":\"admin\",\"screen\":{\"title\":\"Coffret « Douceurs »\",\"text\":\"# Coffret « Douceurs »\\nPrix : 34,90 €\\nPhotos : 4 sur 6\\nVidéo : à ajouter\\nLivraison : 24 h\\n\"}}}"
+     },
+     {
+      "seq": 66,
+      "body": "{\"id\":\"80f3d346-d1f8-49b9-a46f-774337510dd4\",\"seq\":66,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"login.requested\",\"agentId\":\"agt_hugo\",\"payload\":{\"requestId\":\"r-login\",\"site\":\"Shopify (administration)\",\"reason\":\"La session de la boutique a expiré.\"}}"
+     },
+     {
+      "seq": 67,
+      "body": "{\"id\":\"a1571885-3d5b-496b-a556-1b1cd1f0ef86\",\"seq\":67,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"control.taken\",\"agentId\":\"agt_hugo\",\"payload\":{\"site\":\"Shopify (administration)\",\"requestId\":\"r-login\"}}"
+     },
+     {
+      "seq": 68,
+      "body": "{\"id\":\"d27d09e1-0c3c-49c3-9e84-f34c0bd34155\",\"seq\":68,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.thinking\",\"agentId\":\"agt_samir\",\"payload\":{\"about\":\"Le budget de la campagne\"}}"
+     },
+     {
+      "seq": 69,
+      "body": "{\"id\":\"73f3d039-9bf9-40dd-9ad5-50cecb01e130\",\"seq\":69,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"control.returned\",\"agentId\":\"agt_hugo\",\"payload\":{\"note\":\"Connecté, double authentification faite.\"}}"
+     },
+     {
+      "seq": 70,
+      "body": "{\"id\":\"59e68a49-6724-44cd-97e5-b85625ffed82\",\"seq\":70,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"login.completed\",\"agentId\":\"agt_hugo\",\"payload\":{\"requestId\":\"r-login\",\"site\":\"Shopify (administration)\"}}"
+     },
+     {
+      "seq": 71,
+      "body": "{\"id\":\"3eb95a45-0137-4abe-b9d1-830c77c680c1\",\"seq\":71,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-3\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 72,
+      "body": "{\"id\":\"9a7827ad-bbd2-42f8-98fd-5cd504a5b221\",\"seq\":72,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-3b\",\"title\":\"Mettre la vidéo sur la fiche produit\"}}"
+     },
+     {
+      "seq": 73,
+      "body": "{\"id\":\"daaed972-6380-488e-91c7-597c13ac49b0\",\"seq\":73,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-3b\",\"title\":\"Mettre la vidéo sur la fiche produit\",\"kind\":\"admin\",\"screen\":{\"title\":\"Coffret « Douceurs »\",\"text\":\"# Coffret « Douceurs »\\nPrix : 34,90 €\\nPhotos : 4 sur 6\\nVidéo : ajoutée\\nLivraison : 24 h\\n\"}}}"
+     },
+     {
+      "seq": 74,
+      "body": "{\"id\":\"629dfb9b-1007-4f35-8d67-365e2b50a497\",\"seq\":74,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"approval.answered\",\"agentId\":\"agt_samir\",\"payload\":{\"requestId\":\"r-pub\",\"answer\":\"accepte\",\"comment\":\"OK pour 45 €, pas plus.\"}}"
+     },
+     {
+      "seq": 75,
+      "body": "{\"id\":\"c29c5b67-68ab-4254-bf89-007a89cdb521\",\"seq\":75,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_samir\",\"payload\":{\"tool\":\"meta.ads\",\"label\":\"Meta Ads · publication\",\"screen\":{\"kind\":\"pub\",\"title\":\"Campagne B\",\"lines\":[\"Statut : en ligne\",\"Budget : 15 € par jour\",\"Clics : 0\"]}}}"
+     },
+     {
+      "seq": 76,
+      "body": "{\"id\":\"7bca8148-38ee-48f5-bbae-c729b56b4e72\",\"seq\":76,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Meta Ads · campagne 120214\",\"label\":\"Campagne 120214\"},\"type\":\"action.done\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-2\",\"title\":\"Campagne B en ligne\"}}"
+     },
+     {
+      "seq": 77,
+      "body": "{\"id\":\"3858ffa2-e0d4-4e96-9358-4a98c48241b8\",\"seq\":77,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-2\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 78,
+      "body": "{\"id\":\"e9df1dea-c246-4ad6-93c9-95eb8a95cba2\",\"seq\":78,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"link\",\"value\":\"https://boutique.coffret.example/products/douceurs\",\"label\":\"Fiche produit\"},\"type\":\"action.done\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-3b\",\"title\":\"Vidéo ajoutée à la fiche\"}}"
+     },
+     {
+      "seq": 79,
+      "body": "{\"id\":\"ead904f4-dd25-4d84-b967-931f456f92d1\",\"seq\":79,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-3b\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 80,
+      "body": "{\"id\":\"ca0cb7f7-b865-482b-be9c-ced1e1b03ce4\",\"seq\":80,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_ines\",\"payload\":{\"tool\":\"tally.send\",\"label\":\"Tally · envoi\",\"detail\":\"Questionnaire de 14 questions\",\"screen\":{\"kind\":\"web\",\"title\":\"Tally · envoi\",\"lines\":[\"Questionnaire : 14 questions\",\"Destinataires : 40\",\"Erreur : 10 questions au plus\"]}}}"
+     },
+     {
+      "seq": 81,
+      "body": "{\"id\":\"04842e53-5794-4cd3-a0e2-5701ad490464\",\"seq\":81,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"action.failed\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-2\",\"title\":\"Envoyer le questionnaire\",\"cause\":\"L’outil gratuit refuse plus de 10 questions.\",\"attempt\":1}}"
+     },
+     {
+      "seq": 82,
+      "body": "{\"id\":\"1e5ba7c2-b5a7-4464-9d68-9573678eb073\",\"seq\":82,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.thinking\",\"agentId\":\"agt_ines\",\"payload\":{\"about\":\"Le questionnaire trop long\"}}"
+     },
+     {
+      "seq": 83,
+      "body": "{\"id\":\"30b1944d-2563-47b8-b661-49d43cd99657\",\"seq\":83,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"help.requested\",\"agentId\":\"agt_ines\",\"payload\":{\"requestId\":\"r-help\",\"kind\":\"decision\",\"question\":\"Je réduis le questionnaire à 10 questions, ou je prends l’outil payant ?\",\"context\":\"Tally gratuit limite à 10 questions ; j’en ai 14.\",\"options\":[{\"id\":\"garder\",\"label\":\"Garder 10 questions\"},{\"id\":\"payer\",\"label\":\"Outil payant (25 € par mois)\"}],\"recommended\":\"garder\",\"blocked\":\"L’envoi du questionnaire aux clients.\"}}"
+     },
+     {
+      "seq": 84,
+      "body": "{\"id\":\"84b0876b-2f7e-4952-8115-14cd8563e5ae\",\"seq\":84,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-2\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 85,
+      "body": "{\"id\":\"b0a96aea-fe28-4591-b92e-83f128033d16\",\"seq\":85,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-3\",\"title\":\"Rédiger la FAQ de la boutique\"}}"
+     },
+     {
+      "seq": 86,
+      "body": "{\"id\":\"7b3d222f-b344-481c-854e-9223339f1b2b\",\"seq\":86,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-3\",\"title\":\"Rédiger la FAQ de la boutique\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Questions fréquentes\",\"text\":\"# Questions fréquentes\\nLivraison : 24 h en France\\nRetour : 14 jours\\nCarte cadeau : offerte\\nPaiement : carte ou PayPal\\n\"}}}"
+     },
+     {
+      "seq": 87,
+      "body": "{\"id\":\"0fc2b11e-3b5e-470b-bd22-8ded7ca7489e\",\"seq\":87,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_samir\",\"payload\":{\"reason\":\"Campagne lancée, en attente des premiers clics.\"}}"
+     },
+     {
+      "seq": 88,
+      "body": "{\"id\":\"835fd27a-78c7-4da7-b86e-28a42eef8e79\",\"seq\":88,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-2\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 89,
+      "body": "{\"id\":\"24145fca-d7b1-498f-822b-88e655116972\",\"seq\":89,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-3\",\"title\":\"Comparer deux fournisseurs\",\"kind\":\"analyse\",\"screen\":{\"title\":\"Fournisseurs\",\"text\":\"# Fournisseurs\\nN° 1 : 2,10 € · lundi ?\\nN° 2 : 2,90 € · 3 jours\\nRetard : non confirmé\\nDécision : avant midi\\n\"}}}"
+     },
+     {
+      "seq": 90,
+      "body": "{\"id\":\"1a916461-78d5-4629-99e7-15eeffd81736\",\"seq\":90,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_lila\",\"payload\":{\"tool\":\"sheet\",\"label\":\"Tableur\",\"detail\":\"Comparatif des fournisseurs\",\"screen\":{\"kind\":\"tableau\",\"title\":\"Comparatif\",\"lines\":[\"Fournisseur | Prix | Délai\",\"N° 1 | 2,10 € | lundi ?\",\"N° 2 | 2,90 € | 3 jours\"]}}}"
+     },
+     {
+      "seq": 91,
+      "body": "{\"id\":\"fe900455-5ed3-4e85-b912-9af777d62338\",\"seq\":91,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-3\",\"title\":\"Suivre la campagne\"}}"
+     },
+     {
+      "seq": 92,
+      "body": "{\"id\":\"6db41149-0d77-4b82-871e-478c8cb47bf8\",\"seq\":92,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-3\",\"title\":\"Suivre la campagne\",\"kind\":\"analyse\",\"screen\":{\"title\":\"Suivi de la campagne B\",\"text\":\"# Suivi de la campagne B\\nImpressions : 1 240\\nClics : 19\\nTaux de clic : 1,5 %\\nDépense : 4,10 €\\n\"}}}"
+     },
+     {
+      "seq": 93,
+      "body": "{\"id\":\"fbf620ce-aa54-49f3-95c2-24f7f6bbf34b\",\"seq\":93,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_samir\",\"payload\":{\"tool\":\"meta.ads\",\"label\":\"Meta Ads · statistiques\",\"screen\":{\"kind\":\"pub\",\"title\":\"Campagne B\",\"lines\":[\"Impressions : 1 240\",\"Clics : 19\",\"Taux de clic : 1,5 %\",\"Dépense : 4,10 €\"]}}}"
+     },
+     {
+      "seq": 94,
+      "body": "{\"id\":\"55a6545e-ccf9-40ab-b20e-d3dab18c14a6\",\"seq\":94,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.thinking\",\"agentId\":\"agt_nora\",\"payload\":{\"about\":\"Le prix face aux concurrents\"}}"
+     },
+     {
+      "seq": 95,
+      "body": "{\"id\":\"851a3216-e262-4cb0-8640-77ef9b0c7ae5\",\"seq\":95,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":46,\"week\":49,\"sessionResetsAt\":\"2026-12-17T13:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 96,
+      "body": "{\"id\":\"02605e6a-f252-4476-8d8a-f3c7999351d4\",\"seq\":96,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"gpt\",\"session\":27,\"week\":33,\"sessionResetsAt\":\"2026-12-17T14:30:00+01:00\",\"weekResetsAt\":\"2026-12-22T14:00:00+01:00\"}}"
+     },
+     {
+      "seq": 97,
+      "body": "{\"id\":\"246a5fb9-5fd9-4bcc-8777-bb87b0c74ff0\",\"seq\":97,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"shareholder.said\",\"payload\":{\"text\":\"Bravo pour le lancement ! Pensez aux paquets cadeaux pour Noël.\",\"mode\":\"tous\"}}"
+     },
+     {
+      "seq": 98,
+      "body": "{\"id\":\"c5ec3246-390e-4571-aa60-9b9071d8dae3\",\"seq\":98,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"note.sent\",\"agentId\":\"agt_nora\",\"payload\":{\"to\":[\"agt_samir\",\"agt_hugo\"],\"text\":\"Ayoub propose des paquets cadeaux pour Noël : on en parle au bilan.\"}}"
+     },
+     {
+      "seq": 99,
+      "body": "{\"id\":\"a0396bdb-d1ce-4025-a5d3-f3d66c5759fa\",\"seq\":99,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"link\",\"value\":\"https://boutique.coffret.example/pages/faq\",\"label\":\"Page FAQ\"},\"type\":\"action.done\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-3\",\"title\":\"FAQ publiée\"}}"
+     },
+     {
+      "seq": 100,
+      "body": "{\"id\":\"0847c0c6-c1e3-47b2-bedf-c60ef773996b\",\"seq\":100,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-3\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 101,
+      "body": "{\"id\":\"296f07a0-27bd-47c6-acbb-0198f9b485b1\",\"seq\":101,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_ines\",\"payload\":{\"reason\":\"En attente de ta réponse sur le questionnaire.\"}}"
+     },
+     {
+      "seq": 102,
+      "body": "{\"id\":\"3e654a97-d735-4be2-bfe0-e29b611a4756\",\"seq\":102,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-4\",\"title\":\"Retoucher les photos\"}}"
+     },
+     {
+      "seq": 103,
+      "body": "{\"id\":\"246a1c2a-37de-43ef-93dc-9934f7da4323\",\"seq\":103,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-4\",\"title\":\"Retoucher les photos\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Photos du coffret\",\"text\":\"# Photos du coffret\\n1. Fermé ✓\\n2. Ouvert ✓\\n3. Détail du ruban\\n4. La carte\\n\"}}}"
+     },
+     {
+      "seq": 104,
+      "body": "{\"id\":\"931fce38-28f0-4646-bf2f-9cd111d86904\",\"seq\":104,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-4\",\"title\":\"Chercher des paquets de Noël\"}}"
+     },
+     {
+      "seq": 105,
+      "body": "{\"id\":\"ffa01ee7-5149-4114-96cf-623f65a52673\",\"seq\":105,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-4\",\"title\":\"Chercher des paquets de Noël\",\"kind\":\"recherche\",\"screen\":{\"title\":\"Paquets de Noël\",\"text\":\"# Paquets de Noël\\n- Papier kraft et ruban rouge\\n- Étiquette « Joyeux Noël »\\n- Coût : 0,60 € par coffret\\n\"}}}"
+     },
+     {
+      "seq": 106,
+      "body": "{\"id\":\"e247092b-4d14-4369-b71b-566377bea9fa\",\"seq\":106,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_ines\",\"payload\":{\"tool\":\"web.search\",\"label\":\"Recherche web\",\"detail\":\"papier cadeau kraft Noël en gros\",\"screen\":{\"kind\":\"web\",\"title\":\"papier cadeau kraft en gros\",\"lines\":[\"Rouleau 50 m · 18 €\",\"Ruban rouge 100 m · 9 €\",\"Étiquettes Noël x200 · 7 €\"]}}}"
+     },
+     {
+      "seq": 107,
+      "body": "{\"id\":\"84185426-0284-4b0b-8c1b-2db3a8ce891c\",\"seq\":107,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_hugo\",\"payload\":{\"tool\":\"photo.edit\",\"label\":\"Retouche photo\",\"detail\":\"coffret-ouvert.jpg\",\"screen\":{\"kind\":\"doc\",\"title\":\"Retouche · coffret ouvert\",\"lines\":[\"Lumière : +10\",\"Recadrage : carré\",\"Fond : crème\"]}}}"
+     },
+     {
+      "seq": 108,
+      "body": "{\"id\":\"efea9452-9d01-488e-a633-1a0401d84566\",\"seq\":108,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"crisis.called\",\"payload\":{\"reason\":\"Un concurrent vend une copie de notre coffret 30 % moins cher.\"}}"
+     },
+     {
+      "seq": 109,
+      "body": "{\"id\":\"b0646ba9-3be5-4186-bc0d-9164bbf49b1f\",\"seq\":109,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"shareholder.said\",\"payload\":{\"text\":\"Un concurrent vend une copie de notre coffret, 30 % moins cher. On fait quoi ?\",\"mode\":\"crise\"}}"
+     },
+     {
+      "seq": 110,
+      "body": "{\"id\":\"cf85a2a7-8321-4aef-a5f3-ee4660e53748\",\"seq\":110,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"meeting.started\",\"agentId\":\"agt_nora\",\"payload\":{\"kind\":\"crise\",\"title\":\"Réunion de crise\",\"agenda\":[\"La copie du concurrent\",\"Notre réponse\"],\"participants\":[\"agt_nora\",\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"],\"leadId\":\"agt_nora\"}}"
+     },
+     {
+      "seq": 111,
+      "body": "{\"id\":\"0e00a6aa-1e48-4aa4-a502-3179bfde4aaf\",\"seq\":111,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"On garde notre calme. Samir, qu’est-ce qui nous distingue ?\",\"mood\":\"inquiet\",\"moodReason\":\"Un concurrent copie le coffret.\",\"to\":[\"agt_samir\"]}}"
+     },
+     {
+      "seq": 112,
+      "body": "{\"id\":\"c439b432-70bd-4ed3-9145-723e0a530086\",\"seq\":112,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"Le fait main et la livraison en 24 h. Eux livrent en cinq jours.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 113,
+      "body": "{\"id\":\"06d89db9-436a-4953-8e80-27b23eebc2f5\",\"seq\":113,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"Je peux ajouter un badge « Fait main en France » sur la fiche avant midi.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 114,
+      "body": "{\"id\":\"f8bf0fd3-c6ff-476c-9599-2d94c98101d8\",\"seq\":114,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_ines\",\"payload\":{\"text\":\"Et si on baissait le prix, nous aussi ?\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 115,
+      "body": "{\"id\":\"88378095-3de1-4a8b-9adc-c338112ddbc4\",\"seq\":115,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_lila\",\"payload\":{\"text\":\"Je préfère glisser une carte écrite à la main dans chaque coffret.\",\"mood\":\"content\",\"to\":[\"agt_ines\"]}}"
+     },
+     {
+      "seq": 116,
+      "body": "{\"id\":\"5a9257f2-0068-4c87-96d9-debf9fb4bcac\",\"seq\":116,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"On ne joue pas sur le prix, on joue sur le soin. Le coffret reste à 34,90 €.\",\"mood\":\"content\"}}"
+     },
+     {
+      "seq": 117,
+      "body": "{\"id\":\"b1f98db9-7203-47e0-9ebb-c9b0507579ec\",\"seq\":117,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-3\",\"text\":\"Badge « Fait main en France » sur la fiche\",\"owner\":\"agt_hugo\",\"due\":\"aujourd’hui, 12 h\",\"success\":\"Badge visible sur la boutique\"}}"
+     },
+     {
+      "seq": 118,
+      "body": "{\"id\":\"c9b17f54-4655-4dc7-8fcd-faca919f359c\",\"seq\":118,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-5\",\"title\":\"Ajouter le badge « Fait main »\",\"decisionId\":\"d-3\"}}"
+     },
+     {
+      "seq": 119,
+      "body": "{\"id\":\"d6a6a55e-a1c3-42da-8e09-9e037a68cb99\",\"seq\":119,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-4\",\"text\":\"Une carte écrite à la main dans chaque coffret\",\"owner\":\"agt_lila\",\"due\":\"dès la prochaine commande\",\"success\":\"Une carte dans chaque colis\"}}"
+     },
+     {
+      "seq": 120,
+      "body": "{\"id\":\"18b0408c-1e65-4cd1-b67b-c3a6c493ef40\",\"seq\":120,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-4\",\"title\":\"Écrire le modèle de carte\",\"decisionId\":\"d-4\"}}"
+     },
+     {
+      "seq": 121,
+      "body": "{\"id\":\"f11a0e1f-b0f3-424a-9899-0975f6cca893\",\"seq\":121,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-5\",\"text\":\"Prix inchangé : 34,90 €\",\"owner\":\"agt_nora\",\"due\":\"jusqu’au bilan de vendredi\",\"success\":\"Conversion stable\"}}"
+     },
+     {
+      "seq": 122,
+      "body": "{\"id\":\"99f02b39-f7f7-4845-acf5-e3163028737f\",\"seq\":122,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-3\",\"title\":\"Note pour Ayoub\",\"decisionId\":\"d-5\"}}"
+     },
+     {
+      "seq": 123,
+      "body": "{\"id\":\"80b930c0-5239-45d8-9521-539910143706\",\"seq\":123,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Merci Ayoub, on s’y remet tout de suite !\"}}"
+     },
+     {
+      "seq": 124,
+      "body": "{\"id\":\"928aef72-414b-4728-b6a1-487c7943dc94\",\"seq\":124,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_crise\",\"proof\":null,\"type\":\"meeting.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"summary\":\"Pas de baisse de prix : badge « Fait main » et carte manuscrite.\"}}"
+     },
+     {
+      "seq": 125,
+      "body": "{\"id\":\"9b95cb63-8043-46ee-90bc-c2162b910ad7\",\"seq\":125,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-4\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 126,
+      "body": "{\"id\":\"7581301d-5be0-42a3-be0f-168afa8e03e0\",\"seq\":126,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-5\",\"title\":\"Ajouter le badge « Fait main »\",\"kind\":\"admin\",\"screen\":{\"title\":\"Badge\",\"text\":\"# Badge\\nTexte : « Fait main en France »\\nPlace : sous le prix\\nCouleur : crème et or\\n\"}}}"
+     },
+     {
+      "seq": 127,
+      "body": "{\"id\":\"b444d502-09ab-488e-a754-7078910aab4f\",\"seq\":127,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-3\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 128,
+      "body": "{\"id\":\"2d0588cf-c56f-4026-b98b-2933fe0ffff7\",\"seq\":128,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-4\",\"title\":\"Écrire le modèle de carte\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Carte manuscrite\",\"text\":\"# Carte manuscrite\\nMerci d’avoir choisi Coffret & Co !\\nChaque coffret est préparé à la main.\\nBelles fêtes,\\nL’équipe\\n\"}}}"
+     },
+     {
+      "seq": 129,
+      "body": "{\"id\":\"daa1f1e3-9662-4deb-8a48-82496ba22236\",\"seq\":129,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-3\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 130,
+      "body": "{\"id\":\"0c99b150-f9d3-4781-b3d5-c5396d268097\",\"seq\":130,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-4\",\"title\":\"Mettre en avant le fait main\"}}"
+     },
+     {
+      "seq": 131,
+      "body": "{\"id\":\"b77134dc-447e-4373-8022-05ea69409613\",\"seq\":131,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-4\",\"title\":\"Mettre en avant le fait main\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Message de la pub\",\"text\":\"# Message de la pub\\n« Fait main en France, livré demain. »\\nVisuel : l’atelier\\nPreuve : photo de la préparation\\n\"}}}"
+     },
+     {
+      "seq": 132,
+      "body": "{\"id\":\"7506995b-4e3f-496f-930d-35a63d0b57db\",\"seq\":132,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-4\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 133,
+      "body": "{\"id\":\"d3dfe990-ea80-4df0-95dd-7969feafa2fb\",\"seq\":133,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-5\",\"title\":\"Relever les prix du concurrent\"}}"
+     },
+     {
+      "seq": 134,
+      "body": "{\"id\":\"8ad15536-26d7-4460-b30f-b671ddb02b7f\",\"seq\":134,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-5\",\"title\":\"Relever les prix du concurrent\",\"kind\":\"recherche\",\"screen\":{\"title\":\"Prix du concurrent\",\"text\":\"# Prix du concurrent\\nCopie : 24,90 €\\nLivraison : 5 jours\\nAvis : 3,1 sur 5\\n\"}}}"
+     },
+     {
+      "seq": 135,
+      "body": "{\"id\":\"efc6fb42-1bfa-4976-b640-fea171eb2c57\",\"seq\":135,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-2\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 136,
+      "body": "{\"id\":\"5c9448eb-cdd1-46e8-a354-0db7ea48dbbd\",\"seq\":136,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-3\",\"title\":\"Note pour Ayoub\",\"kind\":\"pilotage\",\"screen\":{\"title\":\"Réponse à la copie\",\"text\":\"# Réponse à la copie\\n1. Badge « Fait main »\\n2. Carte manuscrite\\n3. Prix inchangé\\nPoint au bilan de 17 h\\n\"}}}"
+     },
+     {
+      "seq": 137,
+      "body": "{\"id\":\"b6b15473-2c7d-4427-8a3b-08d0a7db37ce\",\"seq\":137,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":71,\"week\":55,\"sessionResetsAt\":\"2026-12-17T13:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 138,
+      "body": "{\"id\":\"39ba983f-2f32-43e4-a944-d85a4697e4f0\",\"seq\":138,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"gpt\",\"session\":39,\"week\":36,\"sessionResetsAt\":\"2026-12-17T14:30:00+01:00\",\"weekResetsAt\":\"2026-12-22T14:00:00+01:00\"}}"
+     },
+     {
+      "seq": 139,
+      "body": "{\"id\":\"bb121da6-53d7-43af-b09c-32ceb4961f10\",\"seq\":139,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"link\",\"value\":\"https://boutique.coffret.example/products/douceurs\",\"label\":\"Fiche produit\"},\"type\":\"action.done\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-5\",\"title\":\"Badge ajouté sur la fiche\"}}"
+     },
+     {
+      "seq": 140,
+      "body": "{\"id\":\"b9f947a3-331c-4a6a-acb9-36d841c00351\",\"seq\":140,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-5\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 141,
+      "body": "{\"id\":\"8d494d77-43cb-45fc-a23d-ac0eaacfb683\",\"seq\":141,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"capture\",\"value\":\"carte-manuscrite.png\",\"label\":\"Capture du modèle\"},\"type\":\"action.done\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-4\",\"title\":\"Modèle de carte prêt\"}}"
+     },
+     {
+      "seq": 142,
+      "body": "{\"id\":\"09c891a5-e458-4627-8ee0-6a57ea3ae018\",\"seq\":142,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-4\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 143,
+      "body": "{\"id\":\"304f0737-a7e3-4230-b8ba-bb2ccf8aae9b\",\"seq\":143,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_lila\",\"payload\":{\"reason\":\"En attente de la réponse du fournisseur.\"}}"
+     },
+     {
+      "seq": 144,
+      "body": "{\"id\":\"390393b5-bbcf-4ee4-8c89-e25cea8a1e32\",\"seq\":144,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Note n° 3\",\"label\":\"Note à l’actionnaire\"},\"type\":\"action.done\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-3\",\"title\":\"Note envoyée à Ayoub\"}}"
+     },
+     {
+      "seq": 145,
+      "body": "{\"id\":\"6f70368d-5004-4802-ab73-0c4b840ef339\",\"seq\":145,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-3\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 146,
+      "body": "{\"id\":\"9d459820-1854-4024-9aa1-33b1c4035ada\",\"seq\":146,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-5\",\"title\":\"Relancer le fournisseur\"}}"
+     },
+     {
+      "seq": 147,
+      "body": "{\"id\":\"8c41e15e-1bed-49b5-9c8b-c37d0d9322d9\",\"seq\":147,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-5\",\"title\":\"Relancer le fournisseur\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Relance\",\"text\":\"# Relance\\nBonjour,\\nSans nouvelles pour lundi,\\nnous passons au fournisseur n° 2.\\nLila\\n\"}}}"
+     },
+     {
+      "seq": 148,
+      "body": "{\"id\":\"a3b8191c-f698-40c7-93bb-18a78d7280af\",\"seq\":148,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-6\",\"title\":\"Préparer les étiquettes d’envoi\"}}"
+     },
+     {
+      "seq": 149,
+      "body": "{\"id\":\"6530e4c6-7ba4-4b17-9cc8-9224a20dabdd\",\"seq\":149,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-6\",\"title\":\"Préparer les étiquettes d’envoi\",\"kind\":\"admin\",\"screen\":{\"title\":\"Étiquettes\",\"text\":\"# Étiquettes\\nFormat : 10 × 15 cm\\nTransporteur : Colissimo\\nLogo : oui\\n\"}}}"
+     },
+     {
+      "seq": 150,
+      "body": "{\"id\":\"5f2e40ab-596d-41ed-8cc4-7b122becf89d\",\"seq\":150,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":91,\"week\":60,\"sessionResetsAt\":\"2026-12-17T13:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 151,
+      "body": "{\"id\":\"0c8e92ae-0246-4381-9dd5-beeb5fb3fe71\",\"seq\":151,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"gpt\",\"session\":48,\"week\":38,\"sessionResetsAt\":\"2026-12-17T14:30:00+01:00\",\"weekResetsAt\":\"2026-12-22T14:00:00+01:00\"}}"
+     },
+     {
+      "seq": 152,
+      "body": "{\"id\":\"0638b614-0c43-4d11-9110-79601bb99b48\",\"seq\":152,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_ines\",\"payload\":{\"tool\":\"web.search\",\"label\":\"Recherche web\",\"detail\":\"avis copie coffret\",\"screen\":{\"kind\":\"web\",\"title\":\"avis coffret concurrent\",\"lines\":[\"Livraison trop lente (3,1/5)\",\"Emballage abîmé\",\"Pas de carte\"]}}}"
+     },
+     {
+      "seq": 153,
+      "body": "{\"id\":\"ae7d3d80-d099-4d6b-ad21-3c3cf422556b\",\"seq\":153,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":100,\"week\":62,\"sessionResetsAt\":\"2026-12-17T13:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 154,
+      "body": "{\"id\":\"4bb2a9cb-fa87-4560-a4f1-b0f09069f49e\",\"seq\":154,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"limit.reached\",\"payload\":{\"provider\":\"claude\",\"window\":\"session\",\"resetsAt\":\"2026-12-17T13:20:00+01:00\"}}"
+     },
+     {
+      "seq": 155,
+      "body": "{\"id\":\"fdf2cac7-3a10-46be-bbc3-219420f8bc67\",\"seq\":155,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_samir\",\"payload\":{\"tool\":\"meta.ads\",\"label\":\"Meta Ads · statistiques\",\"screen\":{\"kind\":\"pub\",\"title\":\"Campagne B\",\"lines\":[\"Impressions : 3 980\",\"Clics : 70\",\"Taux de clic : 1,8 %\",\"Dépense : 8,20 €\"]}}}"
+     },
+     {
+      "seq": 156,
+      "body": "{\"id\":\"7221d98d-45b4-44a2-9611-b4808bde1b27\",\"seq\":156,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_hugo\",\"payload\":{\"tool\":\"colissimo\",\"label\":\"Colissimo · étiquettes\",\"screen\":{\"kind\":\"web\",\"title\":\"Colissimo Pro\",\"lines\":[\"Format : 10 × 15\",\"Expéditeur : Coffret & Co\",\"Prêt à imprimer\"]}}}"
+     },
+     {
+      "seq": 157,
+      "body": "{\"id\":\"3e7925e3-3586-4f03-a2ec-614e310792dd\",\"seq\":157,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"capture\",\"value\":\"etiquette-colissimo.png\",\"label\":\"Capture de l’étiquette\"},\"type\":\"action.done\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-6\",\"title\":\"Modèle d’étiquette prêt\"}}"
+     },
+     {
+      "seq": 158,
+      "body": "{\"id\":\"97b3bbf0-7ba6-41ae-9bf7-5388bffd602b\",\"seq\":158,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-6\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 159,
+      "body": "{\"id\":\"c9fa502b-d936-4983-a211-581271075877\",\"seq\":159,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"limit.reset\",\"payload\":{\"provider\":\"claude\"}}"
+     },
+     {
+      "seq": 160,
+      "body": "{\"id\":\"31e30c6c-879e-444f-aaf7-6e702b4e180f\",\"seq\":160,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":0,\"week\":62,\"sessionResetsAt\":\"2026-12-17T18:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 161,
+      "body": "{\"id\":\"c5f2581d-f483-400a-b39b-9e2b3cffed0b\",\"seq\":161,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-4\",\"title\":\"Préparer le point de 14 h\"}}"
+     },
+     {
+      "seq": 162,
+      "body": "{\"id\":\"7e850954-0348-4d4a-b4c0-d71f87eafc86\",\"seq\":162,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_nora\",\"payload\":{\"taskId\":\"t-nora-4\",\"title\":\"Préparer le point de 14 h\",\"kind\":\"pilotage\",\"screen\":{\"title\":\"Point de 14 h\",\"text\":\"# Point de 14 h\\n1. Campagne B\\n2. Questionnaire\\nDurée : 5 minutes\\n\"}}}"
+     },
+     {
+      "seq": 163,
+      "body": "{\"id\":\"7073e0ad-48f9-450c-8741-0dc90e6d3d5c\",\"seq\":163,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-5\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 164,
+      "body": "{\"id\":\"10888ff6-9f29-411e-aef9-a0fec295599a\",\"seq\":164,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-5b\",\"title\":\"Relancer le fournisseur\"}}"
+     },
+     {
+      "seq": 165,
+      "body": "{\"id\":\"a8b5b615-60e9-4f91-a40f-480087bd1bb1\",\"seq\":165,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-5b\",\"title\":\"Relancer le fournisseur\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Relance\",\"text\":\"# Relance\\nBonjour,\\nSans nouvelles pour lundi,\\nnous passons au fournisseur n° 2.\\nLila\\n\"}}}"
+     },
+     {
+      "seq": 166,
+      "body": "{\"id\":\"b2882606-8501-46a9-bb97-e9c0e5c02973\",\"seq\":166,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-5\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 167,
+      "body": "{\"id\":\"4492d32d-b931-407f-a062-98fec8af341d\",\"seq\":167,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-6\",\"title\":\"Résumer les avis du concurrent\"}}"
+     },
+     {
+      "seq": 168,
+      "body": "{\"id\":\"191a007c-71db-4f22-a689-d4b195a08289\",\"seq\":168,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-6\",\"title\":\"Résumer les avis du concurrent\",\"kind\":\"analyse\",\"screen\":{\"title\":\"Avis du concurrent\",\"text\":\"# Avis du concurrent\\n1. Livraison lente\\n2. Emballage abîmé\\n3. Pas de carte\\nNos atouts : les trois\\n\"}}}"
+     },
+     {
+      "seq": 169,
+      "body": "{\"id\":\"3cba1c9e-7f0d-43a5-8761-37ec6b010899\",\"seq\":169,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Meta Ads · rapport de 13 h 40\",\"label\":\"Rapport de campagne\"},\"type\":\"action.done\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-4\",\"title\":\"Rapport de la campagne B\"}}"
+     },
+     {
+      "seq": 170,
+      "body": "{\"id\":\"6ccd3dd2-73de-4edf-a158-8cebfecb5775\",\"seq\":170,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-4\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 171,
+      "body": "{\"id\":\"e8c124f6-dc93-47b4-af56-782256138397\",\"seq\":171,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"meeting.started\",\"agentId\":\"agt_nora\",\"payload\":{\"kind\":\"point\",\"title\":\"Point rapide\",\"agenda\":[\"Campagne B : premiers chiffres\",\"Questionnaire clients\"],\"participants\":[\"agt_nora\",\"agt_samir\",\"agt_ines\"],\"leadId\":\"agt_nora\"}}"
+     },
+     {
+      "seq": 172,
+      "body": "{\"id\":\"c254edea-9db2-4b76-9aca-34641b7ab03d\",\"seq\":172,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Point rapide : la campagne, puis le questionnaire.\"}}"
+     },
+     {
+      "seq": 173,
+      "body": "{\"id\":\"822d88f3-c9ff-4449-9f72-74854392cc61\",\"seq\":173,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"1,8 % de clics depuis ce matin : l’accroche B marche bien.\",\"mood\":\"ravi\",\"moodReason\":\"L’accroche B dépasse l’objectif de clics.\",\"to\":[\"agt_nora\"],\"claims\":[{\"text\":\"1,8 % de clics\",\"proof\":\"evt_0115\"}]}}"
+     },
+     {
+      "seq": 174,
+      "body": "{\"id\":\"57346a50-f4fa-4d5d-999f-64800049e684\",\"seq\":174,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_ines\",\"payload\":{\"text\":\"Et moi, j’ai envoyé le questionnaire aux 40 premiers visiteurs.\",\"to\":[\"agt_nora\"],\"claims\":[{\"text\":\"Questionnaire envoyé\"}]}}"
+     },
+     {
+      "seq": 175,
+      "body": "{\"id\":\"00623637-3d35-4938-aabc-4701a871994b\",\"seq\":175,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Inès, je ne vois aucun envoi dans le journal. Tu attends la réponse d’Ayoub, non ?\",\"to\":[\"agt_ines\"]}}"
+     },
+     {
+      "seq": 176,
+      "body": "{\"id\":\"d48c36ec-916f-46db-9e51-ccc8b6b68797\",\"seq\":176,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_ines\",\"payload\":{\"text\":\"Oups, c’est vrai. Je l’envoie dès qu’il a répondu.\",\"mood\":\"decu\",\"moodReason\":\"Elle a annoncé un envoi qui n’a pas eu lieu.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 177,
+      "body": "{\"id\":\"55cb4de1-c2ac-4b2b-997e-d39963b2410d\",\"seq\":177,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-6\",\"text\":\"Garder l’accroche B jusqu’à vendredi\",\"owner\":\"agt_samir\",\"due\":\"vendredi\",\"success\":\"Plus de 1,5 % de clics\"}}"
+     },
+     {
+      "seq": 178,
+      "body": "{\"id\":\"7c326152-0127-4cbe-8587-435c6293f047\",\"seq\":178,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-5\",\"title\":\"Ajouter la vidéo à la pub\",\"decisionId\":\"d-6\"}}"
+     },
+     {
+      "seq": 179,
+      "body": "{\"id\":\"0e57d561-7905-4679-8a06-7ab1934bd62d\",\"seq\":179,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_point\",\"proof\":null,\"type\":\"meeting.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"summary\":\"La campagne B continue jusqu’à vendredi.\"}}"
+     },
+     {
+      "seq": 180,
+      "body": "{\"id\":\"470b352d-5f5c-4870-86b0-b3ed5919f543\",\"seq\":180,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"help.answered\",\"agentId\":\"agt_ines\",\"payload\":{\"requestId\":\"r-help\",\"option\":\"garder\",\"text\":\"Garde 10 questions, c’est suffisant.\"}}"
+     },
+     {
+      "seq": 181,
+      "body": "{\"id\":\"10004cd3-4ab0-4d3d-98f0-85bebb3cd1cb\",\"seq\":181,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-6\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 182,
+      "body": "{\"id\":\"b31df368-c379-45cc-8514-c3d29b01f18c\",\"seq\":182,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-7\",\"title\":\"Envoyer le questionnaire (10 questions)\"}}"
+     },
+     {
+      "seq": 183,
+      "body": "{\"id\":\"7ca827e6-cf7c-4079-9148-afaa502dc61b\",\"seq\":183,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-7\",\"title\":\"Envoyer le questionnaire (10 questions)\",\"kind\":\"admin\",\"screen\":{\"title\":\"Questionnaire (10 questions)\",\"text\":\"# Questionnaire (10 questions)\\n1. Pour qui achetez-vous ?\\n2. Quel budget ?\\n3. Pour quelle occasion ?\\n…\\n10. Un mot pour nous ?\\n\"}}}"
+     },
+     {
+      "seq": 184,
+      "body": "{\"id\":\"6c21e344-45df-4b8a-8735-b8e37ee5bbcc\",\"seq\":184,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_ines\",\"payload\":{\"tool\":\"tally.send\",\"label\":\"Tally · envoi\",\"detail\":\"Questionnaire de 10 questions\",\"screen\":{\"kind\":\"web\",\"title\":\"Tally · envoi\",\"lines\":[\"Questionnaire : 10 questions\",\"Destinataires : 40\",\"Envoi : en cours\"]}}}"
+     },
+     {
+      "seq": 185,
+      "body": "{\"id\":\"a6e4e7b6-4dd5-41dc-ab69-4bf195dc3f16\",\"seq\":185,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Tally · formulaire QX7\",\"label\":\"Formulaire QX7\"},\"type\":\"action.done\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-7\",\"title\":\"Questionnaire envoyé à 40 visiteurs\"}}"
+     },
+     {
+      "seq": 186,
+      "body": "{\"id\":\"189a1473-930d-4271-9380-b3209069a50f\",\"seq\":186,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"t-ines-7\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 187,
+      "body": "{\"id\":\"4124813d-709e-4a0d-ad08-7900615c3153\",\"seq\":187,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"engine.paused\",\"payload\":{\"by\":\"actionnaire\",\"reason\":\"Pause demandée par Ayoub.\"}}"
+     },
+     {
+      "seq": 188,
+      "body": "{\"id\":\"b5bcb13b-97a3-400a-9186-312331ae80c0\",\"seq\":188,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"engine.resumed\",\"payload\":{}}"
+     },
+     {
+      "seq": 189,
+      "body": "{\"id\":\"246f093a-0ac0-496e-95d0-50f4d68b3e6f\",\"seq\":189,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"gpt\",\"session\":62,\"week\":41,\"sessionResetsAt\":\"2026-12-17T19:30:00+01:00\",\"weekResetsAt\":\"2026-12-22T14:00:00+01:00\"}}"
+     },
+     {
+      "seq": 190,
+      "body": "{\"id\":\"25f28783-35ba-4043-bd5a-79ddc55921d7\",\"seq\":190,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"aside.started\",\"agentId\":\"agt_samir\",\"payload\":{\"asideId\":\"a-video\",\"with\":[\"agt_hugo\"],\"where\":\"cafeteria\",\"topic\":\"La vidéo pour la pub\"}}"
+     },
+     {
+      "seq": 191,
+      "body": "{\"id\":\"85ae88dd-1b8b-4379-822f-04f1344d77fe\",\"seq\":191,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"Hugo, ta vidéo de 15 s irait très bien dans la pub B.\",\"to\":[\"agt_hugo\"],\"asideId\":\"a-video\"}}"
+     },
+     {
+      "seq": 192,
+      "body": "{\"id\":\"c4db645d-9d81-4c11-84ce-7d1df4f649f2\",\"seq\":192,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"Je te l’exporte au format carré, c’est mieux pour Instagram.\",\"to\":[\"agt_samir\"],\"asideId\":\"a-video\"}}"
+     },
+     {
+      "seq": 193,
+      "body": "{\"id\":\"44c74e76-9a4f-4883-9c88-3c3ffb8ccf9d\",\"seq\":193,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"Parfait, merci !\",\"to\":[\"agt_hugo\"],\"asideId\":\"a-video\"}}"
+     },
+     {
+      "seq": 194,
+      "body": "{\"id\":\"a8e1118c-70d5-4f7e-a995-1ec2de30b742\",\"seq\":194,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"Je te l’envoie dans dix minutes.\",\"to\":[\"agt_samir\"],\"asideId\":\"a-video\"}}"
+     },
+     {
+      "seq": 195,
+      "body": "{\"id\":\"551a2e52-898a-466b-9c4f-5584c6ed818f\",\"seq\":195,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"aside.ended\",\"agentId\":\"agt_samir\",\"payload\":{\"asideId\":\"a-video\",\"outcome\":\"Hugo exporte la vidéo au format carré pour la pub.\"}}"
+     },
+     {
+      "seq": 196,
+      "body": "{\"id\":\"3157ae20-8bef-4e81-b9d2-18cf15245acd\",\"seq\":196,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-7\",\"title\":\"Exporter la vidéo au format carré\"}}"
+     },
+     {
+      "seq": 197,
+      "body": "{\"id\":\"7f981eb4-d5e6-4dc0-b754-e2f362cbdcb2\",\"seq\":197,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-7\",\"title\":\"Exporter la vidéo au format carré\",\"kind\":\"admin\",\"screen\":{\"title\":\"Export\",\"text\":\"# Export\\nFormat : 1080 × 1080\\nDurée : 15 s\\nSous-titres : oui\\n\"}}}"
+     },
+     {
+      "seq": 198,
+      "body": "{\"id\":\"f54e5195-4393-44a9-919a-f2703f9b8dae\",\"seq\":198,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-5\",\"title\":\"Ajouter la vidéo à la pub\",\"kind\":\"redaction\",\"screen\":{\"title\":\"Pub B avec vidéo\",\"text\":\"# Pub B avec vidéo\\nVidéo : 15 s, format carré\\nTexte : « Fait main, livré demain. »\\nBouton : « Offrir »\\n\"}}}"
+     },
+     {
+      "seq": 199,
+      "body": "{\"id\":\"7f698038-9e36-4e18-9a59-7e148acd2ba3\",\"seq\":199,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"link\",\"value\":\"https://boutique.coffret.example/media/douceurs-carre.mp4\",\"label\":\"Vidéo carrée\"},\"type\":\"action.done\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-7\",\"title\":\"Vidéo carrée exportée\"}}"
+     },
+     {
+      "seq": 200,
+      "body": "{\"id\":\"0d57ccf3-f0db-410e-a498-b91d122d06cf\",\"seq\":200,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"t-hugo-7\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 201,
+      "body": "{\"id\":\"2e56af2c-8c9f-48c0-b1bb-e166d14d977d\",\"seq\":201,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_samir\",\"payload\":{\"tool\":\"meta.ads\",\"label\":\"Meta Ads · gestionnaire\",\"detail\":\"Vidéo ajoutée à la campagne B\",\"screen\":{\"kind\":\"pub\",\"title\":\"Campagne B\",\"lines\":[\"Visuel : vidéo carrée\",\"Statut : en ligne\",\"Clics : 81\"]}}}"
+     },
+     {
+      "seq": 202,
+      "body": "{\"id\":\"30daa832-5722-47b0-9615-116ffbca7700\",\"seq\":202,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_hugo\",\"payload\":{\"tool\":\"shopify.orders\",\"label\":\"Boutique · commandes\",\"screen\":{\"kind\":\"boutique\",\"title\":\"Commandes\",\"lines\":[\"#1001 · Coffret « Douceurs »\",\"34,90 € · payée\",\"Source : publicité Meta\"]}}}"
+     },
+     {
+      "seq": 203,
+      "body": "{\"id\":\"7caa6083-b986-4eda-ae31-7c921aa010e2\",\"seq\":203,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Shopify · commande #1001\",\"label\":\"Commande #1001\"},\"type\":\"milestone.reached\",\"payload\":{\"milestoneId\":\"premiere-vente\",\"kind\":\"premiere-vente\",\"title\":\"Première vente !\",\"trophy\":\"1re vente\",\"amount\":34.9,\"metric\":{\"name\":\"ventes\",\"value\":1,\"target\":30}}}"
+     },
+     {
+      "seq": 204,
+      "body": "{\"id\":\"7ad14c89-bfc0-4f5d-bb7a-fef85a83dd8a\",\"seq\":204,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Shopify · commande #1001\",\"label\":\"Commande #1001\"},\"type\":\"revenue.recorded\",\"payload\":{\"amount\":34.9,\"label\":\"Commande #1001\"}}"
+     },
+     {
+      "seq": 205,
+      "body": "{\"id\":\"d6b98d79-aca6-4b5f-8a39-2a384be99541\",\"seq\":205,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Shopify · commande #1001 · source : Meta\",\"label\":\"Source de la commande\"},\"type\":\"action.done\",\"agentId\":\"agt_hugo\",\"payload\":{\"title\":\"Source de la commande vérifiée\"}}"
+     },
+     {
+      "seq": 206,
+      "body": "{\"id\":\"232b3e88-cef4-4b5c-b244-5602ecb366c6\",\"seq\":206,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Notre première vente ! Bravo à toute l’équipe !\",\"mood\":\"fete\",\"moodReason\":\"Première vente de Coffret & Co.\"}}"
+     },
+     {
+      "seq": 207,
+      "body": "{\"id\":\"e8cc6b4f-c516-44a1-a457-0b707936f386\",\"seq\":207,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"Et elle vient de la pub B !\",\"mood\":\"fete\",\"moodReason\":\"La vente vient de sa campagne.\",\"claims\":[{\"text\":\"Vente venue de la pub B\",\"proof\":\"evt_0144\"}]}}"
+     },
+     {
+      "seq": 208,
+      "body": "{\"id\":\"b8148809-2d5a-4dbe-8812-d4178bc1d320\",\"seq\":208,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-5b\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 209,
+      "body": "{\"id\":\"7f8b5b17-d87e-40fe-87b5-2e907c80e43e\",\"seq\":209,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-6\",\"title\":\"Préparer le colis #1001\"}}"
+     },
+     {
+      "seq": 210,
+      "body": "{\"id\":\"4c15a7c2-ab4b-43ae-92c6-40e7d21d811b\",\"seq\":210,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-6\",\"title\":\"Préparer le colis #1001\",\"kind\":\"admin\",\"screen\":{\"title\":\"Colis #1001\",\"text\":\"# Colis #1001\\nCoffret « Douceurs »\\nCarte manuscrite ✓\\nPapier kraft ✓\\nÉtiquette : à imprimer\\n\"}}}"
+     },
+     {
+      "seq": 211,
+      "body": "{\"id\":\"05d5de67-e587-46cb-b17a-fa96914f3b79\",\"seq\":211,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"note.sent\",\"agentId\":\"agt_ines\",\"payload\":{\"to\":[\"agt_nora\"],\"text\":\"Six messages clients depuis la vente. Je n’arrive plus à suivre en plus du questionnaire.\"}}"
+     },
+     {
+      "seq": 212,
+      "body": "{\"id\":\"142e7934-e304-43a6-908c-0f312a8694e2\",\"seq\":212,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"note.sent\",\"agentId\":\"agt_nora\",\"payload\":{\"to\":[\"agt_samir\",\"agt_hugo\"],\"text\":\"Préparez vos chiffres pour le bilan de 17 h, s’il vous plaît.\"}}"
+     },
+     {
+      "seq": 213,
+      "body": "{\"id\":\"0f9ca06d-1c82-4137-943a-68bfe2d9835c\",\"seq\":213,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"approval.requested\",\"agentId\":\"agt_nora\",\"payload\":{\"staffing\":{\"staffingId\":\"s-emma\",\"version\":1,\"kind\":\"embauche\",\"member\":{\"id\":\"agt_emma\",\"name\":\"Emma\",\"role\":\"Service client\",\"mission\":\"Répond aux clientes en moins de deux heures pendant la vente du jour.\",\"model\":\"haiku\",\"color\":\"#5aa9e6\",\"skin\":\"#f2c9a8\",\"hair\":{\"style\":\"bob\",\"color\":\"#d9a35b\"},\"top\":{\"style\":\"shirt\",\"color\":\"#5aa9e6\",\"accent\":\"#f6efe6\"},\"bottom\":{\"color\":\"#3b3045\"},\"shoes\":{\"color\":\"#3b3045\",\"sole\":\"#5a4a60\"},\"accessory\":null,\"scale\":0.97,\"build\":0.95,\"energy\":0.75,\"temperament\":\"patiente\"},\"need\":\"Depuis la première vente, Inès reçoit six messages clients en une heure en plus du questionnaire. Les réponses dépassent deux heures.\",\"duration\":{\"temporary\":true,\"until\":\"2026-12-17\",\"criterion\":\"Fin de la vente du jour\"},\"expected\":\"Chaque cliente reçoit une réponse en moins de deux heures\",\"measure\":\"Délai de première réponse dans la messagerie\",\"review\":\"2026-12-17\",\"access\":[\"Messagerie de la boutique, en écriture\"],\"quota\":\"Haiku, une dizaine de tours dans l’après-midi\",\"estimate\":{\"provider\":\"claude\",\"tokensPerTurn\":6000,\"turnsPerDay\":8,\"measured\":false},\"spend\":0},\"requestId\":\"r-emma\",\"title\":\"Recruter Emma · Service client\",\"detail\":\"Depuis la première vente, Inès reçoit six messages clients en une heure en plus du questionnaire. Les réponses dépassent deux heures.\",\"amount\":0}}"
+     },
+     {
+      "seq": 214,
+      "body": "{\"id\":\"ca304f9a-cf47-4ce5-8703-92cd6c94c9c5\",\"seq\":214,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"approval.answered\",\"agentId\":\"agt_nora\",\"payload\":{\"requestId\":\"r-emma\",\"answer\":\"accepte\",\"version\":1}}"
+     },
+     {
+      "seq": 215,
+      "body": "{\"id\":\"d3afde86-53c7-490c-87af-673327ed3570\",\"seq\":215,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.hired\",\"agentId\":\"agt_emma\",\"payload\":{\"member\":{\"id\":\"agt_emma\",\"name\":\"Emma\",\"role\":\"Service client\",\"mission\":\"Répond aux clientes en moins de deux heures pendant la vente du jour.\",\"model\":\"haiku\",\"color\":\"#5aa9e6\",\"skin\":\"#f2c9a8\",\"hair\":{\"style\":\"bob\",\"color\":\"#d9a35b\"},\"top\":{\"style\":\"shirt\",\"color\":\"#5aa9e6\",\"accent\":\"#f6efe6\"},\"bottom\":{\"color\":\"#3b3045\"},\"shoes\":{\"color\":\"#3b3045\",\"sole\":\"#5a4a60\"},\"accessory\":null,\"scale\":0.97,\"build\":0.95,\"energy\":0.75,\"temperament\":\"patiente\"},\"origin\":\"demande\",\"requestId\":\"r-emma\"}}"
+     },
+     {
+      "seq": 216,
+      "body": "{\"id\":\"15d13644-01d4-4506-bf48-c2307fe79413\",\"seq\":216,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"aside.started\",\"agentId\":\"agt_nora\",\"payload\":{\"asideId\":\"a-emma\",\"with\":[\"agt_emma\"],\"where\":\"poste\",\"topic\":\"Accueil d’Emma : répondre aux clientes en moins de deux heures\"}}"
+     },
+     {
+      "seq": 217,
+      "body": "{\"id\":\"c3310818-a027-4a69-a548-8c5e70884215\",\"seq\":217,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Bienvenue Emma ! Six clientes attendent une réponse, la plus ancienne depuis une heure.\",\"to\":[\"agt_emma\"],\"asideId\":\"a-emma\"}}"
+     },
+     {
+      "seq": 218,
+      "body": "{\"id\":\"3afd136c-539c-4c2e-ad5c-cb34fbae82fc\",\"seq\":218,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_emma\",\"payload\":{\"text\":\"Merci Nora. Je commence par la plus ancienne et je garde le ton de la marque.\",\"mood\":\"ravi\",\"to\":[\"agt_nora\"],\"asideId\":\"a-emma\"}}"
+     },
+     {
+      "seq": 219,
+      "body": "{\"id\":\"76f822b9-5c70-4a58-b528-c3da638fb9d8\",\"seq\":219,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Parfait. Aucun geste commercial sans l’accord d’Ayoub.\",\"to\":[\"agt_emma\"],\"asideId\":\"a-emma\"}}"
+     },
+     {
+      "seq": 220,
+      "body": "{\"id\":\"13a73f8c-5c4a-4bdf-96af-dc031648699f\",\"seq\":220,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_emma\",\"payload\":{\"text\":\"Entendu, je te signale tout ce qui sort de là.\",\"to\":[\"agt_nora\"],\"asideId\":\"a-emma\"}}"
+     },
+     {
+      "seq": 221,
+      "body": "{\"id\":\"82f7506b-62c5-47d9-bfcc-a109f52c0e6f\",\"seq\":221,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"aside.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"asideId\":\"a-emma\",\"outcome\":\"Emma répond aux six clientes, sans geste commercial.\"}}"
+     },
+     {
+      "seq": 222,
+      "body": "{\"id\":\"09a2bec0-7db7-4c2f-89c4-c4deecc623f0\",\"seq\":222,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_emma\",\"payload\":{\"taskId\":\"t-emma-1\",\"title\":\"Répondre aux messages clients\"}}"
+     },
+     {
+      "seq": 223,
+      "body": "{\"id\":\"697f057a-fef4-4f4b-b636-80897f6cd7c1\",\"seq\":223,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_emma\",\"payload\":{\"taskId\":\"t-emma-1\",\"title\":\"Répondre aux messages clients\",\"kind\":\"support\",\"screen\":{\"title\":\"Messages clients\",\"text\":\"# Messages clients\\n6 en attente\\nPlus ancien : 1 h 05\\nTon : chaleureux, sans promesse\\n\"}}}"
+     },
+     {
+      "seq": 224,
+      "body": "{\"id\":\"6993f930-0820-48e8-98b7-3be40d26e68c\",\"seq\":224,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"capture\",\"value\":\"colis-1001.jpg\",\"label\":\"Photo du colis\"},\"type\":\"action.done\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-6\",\"title\":\"Colis #1001 prêt\"}}"
+     },
+     {
+      "seq": 225,
+      "body": "{\"id\":\"e4c9befd-2264-4e2f-8439-a7c8e6658cce\",\"seq\":225,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-6\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 226,
+      "body": "{\"id\":\"ecb88bbc-d830-41a7-a6ef-0ad741b00939\",\"seq\":226,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_lila\",\"payload\":{\"reason\":\"Colis prêt, rien d’urgent.\"}}"
+     },
+     {
+      "seq": 227,
+      "body": "{\"id\":\"da4bd002-a04a-4690-9548-3e0c0fa453b7\",\"seq\":227,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"tool.called\",\"agentId\":\"agt_emma\",\"payload\":{\"tool\":\"shopify.inbox\",\"label\":\"Boutique · messagerie\",\"screen\":{\"kind\":\"boutique\",\"title\":\"Messagerie\",\"lines\":[\"6 conversations\",\"4 réponses envoyées\",\"Délai moyen : 48 min\"]}}}"
+     },
+     {
+      "seq": 228,
+      "body": "{\"id\":\"f30cc546-52a1-4f12-a82e-7565fd790fbe\",\"seq\":228,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Meta Ads · annonce 88412\",\"label\":\"Annonce 88412\"},\"type\":\"action.done\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-5\",\"title\":\"Pub B mise à jour avec la vidéo\"}}"
+     },
+     {
+      "seq": 229,
+      "body": "{\"id\":\"c9e19524-302f-4e33-ba73-d5bae2c1afaa\",\"seq\":229,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-5\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 230,
+      "body": "{\"id\":\"5b11aa78-f81f-445a-8669-18160fd5280e\",\"seq\":230,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_samir\",\"payload\":{\"reason\":\"En attente des chiffres de la fin de journée.\"}}"
+     },
+     {
+      "seq": 231,
+      "body": "{\"id\":\"663691b5-4c0a-4c37-895a-48a2421b6a39\",\"seq\":231,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Messagerie · 6 conversations\",\"label\":\"Conversations répondues\"},\"type\":\"action.done\",\"agentId\":\"agt_emma\",\"payload\":{\"taskId\":\"t-emma-1\",\"title\":\"Six clientes ont reçu une réponse\"}}"
+     },
+     {
+      "seq": 232,
+      "body": "{\"id\":\"7bf3cbfc-0020-4a9b-9d8b-9c25396f79cf\",\"seq\":232,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_emma\",\"payload\":{\"taskId\":\"t-emma-1\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 233,
+      "body": "{\"id\":\"9d1b4b2b-c234-4437-8bdc-c401a1589d83\",\"seq\":233,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.idle\",\"agentId\":\"agt_emma\",\"payload\":{\"reason\":\"Plus aucun message en attente.\"}}"
+     },
+     {
+      "seq": 234,
+      "body": "{\"id\":\"dbd9bc21-c23e-4b88-b1f4-25382bc37c16\",\"seq\":234,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-7\",\"title\":\"Commander le papier kraft\"}}"
+     },
+     {
+      "seq": 235,
+      "body": "{\"id\":\"3dba60f5-7f4c-4734-bf9b-3e1affd47efb\",\"seq\":235,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_lila\",\"payload\":{\"taskId\":\"t-lila-7\",\"title\":\"Commander le papier kraft\",\"kind\":\"admin\",\"screen\":{\"title\":\"Commande\",\"text\":\"# Commande\\nPapier kraft 50 m\\nRuban rouge 100 m\\nTotal : 27 €\\nÀ valider au bilan\\n\"}}}"
+     },
+     {
+      "seq": 236,
+      "body": "{\"id\":\"ad900e3f-8ff5-45b7-ae4a-1ae4de44b582\",\"seq\":236,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"shareholder.said\",\"payload\":{\"text\":\"Hugo, ta vidéo est superbe. Tu peux en faire une pour Noël ?\",\"mode\":\"a\",\"to\":\"agt_hugo\"}}"
+     },
+     {
+      "seq": 237,
+      "body": "{\"id\":\"4660f364-c726-4a56-abf1-a2e069724a37\",\"seq\":237,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"Merci ! Avec plaisir, je m’y mets dès demain.\",\"mood\":\"ravi\",\"moodReason\":\"Ayoub a aimé sa vidéo.\"}}"
+     },
+     {
+      "seq": 238,
+      "body": "{\"id\":\"cbe795f0-50c7-440b-afdd-29c61af8515f\",\"seq\":238,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.updated\",\"agentId\":\"agt_hugo\",\"payload\":{\"member\":{\"id\":\"agt_hugo\",\"name\":\"Hugo\",\"role\":\"Digital\",\"mission\":\"Tient la boutique, les pages, les chiffres et les vidéos.\",\"model\":\"terra\",\"color\":\"#76c45d\",\"skin\":\"#efc3a2\",\"hair\":{\"style\":\"cap\",\"color\":\"#b98146\",\"accent\":\"#2f3b55\"},\"top\":{\"style\":\"shirt\",\"color\":\"#6cbf58\",\"accent\":\"#f4efe6\"},\"bottom\":{\"color\":\"#cbb995\"},\"shoes\":{\"color\":\"#3b3a40\",\"sole\":\"#f4efe6\"},\"accessory\":null,\"scale\":1.01,\"build\":1,\"energy\":0.5,\"temperament\":\"tranquille\"}}}"
+     },
+     {
+      "seq": 239,
+      "body": "{\"id\":\"46b649e1-2f33-4aaa-b84c-77e6bcce267e\",\"seq\":239,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"suivi\",\"text\":\"Chiffrer la campagne du jour\",\"owner\":\"agt_samir\",\"due\":\"16 h 45\",\"success\":\"Dépense publicitaire relevée\"}}"
+     },
+     {
+      "seq": 240,
+      "body": "{\"id\":\"e1d5b04a-6e29-4e8e-9e28-d230978f6c0b\",\"seq\":240,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-6\",\"title\":\"Chiffres de la campagne pour le bilan\",\"decisionId\":\"suivi\"}}"
+     },
+     {
+      "seq": 241,
+      "body": "{\"id\":\"e929c904-c234-4108-b021-74c32a5dfa20\",\"seq\":241,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.started\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-6\",\"title\":\"Chiffres de la campagne pour le bilan\",\"kind\":\"analyse\",\"screen\":{\"title\":\"Chiffres du jour\",\"text\":\"# Chiffres du jour\\nClics : 94 (1,9 %)\\nVentes : 1\\nDépense : 12,40 €\\nCoût par vente : 12,40 €\\n\"}}}"
+     },
+     {
+      "seq": 242,
+      "body": "{\"id\":\"4ffb7da2-e26f-4b4f-9b4d-bfe8d66d3cdf\",\"seq\":242,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":28,\"week\":66,\"sessionResetsAt\":\"2026-12-17T18:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 243,
+      "body": "{\"id\":\"60047c88-6bc1-4407-a378-e74c4fda9fb7\",\"seq\":243,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"gpt\",\"session\":71,\"week\":44,\"sessionResetsAt\":\"2026-12-17T19:30:00+01:00\",\"weekResetsAt\":\"2026-12-22T14:00:00+01:00\"}}"
+     },
+     {
+      "seq": 244,
+      "body": "{\"id\":\"07cf8085-6360-400b-986f-45393f4ea5c6\",\"seq\":244,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":{\"kind\":\"id\",\"value\":\"Meta Ads · facture du jour\",\"label\":\"Facture Meta Ads\"},\"type\":\"action.done\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-6\",\"title\":\"Dépense publicitaire du jour relevée\",\"cost\":12.4}}"
+     },
+     {
+      "seq": 245,
+      "body": "{\"id\":\"17b4a754-c4dc-4bb3-a7dd-eec8aff32c4f\",\"seq\":245,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"task.ended\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"t-samir-6\",\"status\":\"terminee\"}}"
+     },
+     {
+      "seq": 246,
+      "body": "{\"id\":\"7570e10a-74e8-4bbb-9fe0-25a8007ac8cf\",\"seq\":246,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"skill.updated\",\"agentId\":\"agt_nora\",\"payload\":{\"skill\":{\"id\":\"ton\",\"title\":\"Ton de marque\",\"description\":\"Pour les textes\",\"content\":\"Écrire au présent et préciser l’origine.\",\"members\":[\"agt_nora\",\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"]},\"removed\":false,\"author\":\"direction\"}}"
+     },
+     {
+      "seq": 247,
+      "body": "{\"id\":\"28b5d3a7-b500-4d10-9882-959b294f1842\",\"seq\":247,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"meeting.started\",\"agentId\":\"agt_nora\",\"payload\":{\"kind\":\"bilan\",\"title\":\"Bilan du jour\",\"agenda\":[\"Ce qui a marché\",\"Ce qui a raté\",\"Demain\"],\"participants\":[\"agt_nora\",\"agt_samir\",\"agt_lila\",\"agt_hugo\",\"agt_ines\"],\"leadId\":\"agt_nora\"}}"
+     },
+     {
+      "seq": 248,
+      "body": "{\"id\":\"99bedae6-c861-4828-8ab8-77cb08cec178\",\"seq\":248,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Bilan du jour : une première vente et une crise évitée. Qu’est-ce qui a marché ?\"}}"
+     },
+     {
+      "seq": 249,
+      "body": "{\"id\":\"2ae083b4-99d4-41aa-9165-5083dd4a7048\",\"seq\":249,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_samir\",\"payload\":{\"text\":\"La pub B : 1,9 % de clics et une vente, pour 12,40 € dépensés.\",\"mood\":\"ravi\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 250,
+      "body": "{\"id\":\"00e52be3-c4a7-4160-bebf-59aff9082308\",\"seq\":250,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_hugo\",\"payload\":{\"text\":\"La fiche a son badge et sa vidéo. Il manque encore deux photos.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 251,
+      "body": "{\"id\":\"15e19809-65dc-4dfd-aaa6-f352e894d014\",\"seq\":251,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_lila\",\"payload\":{\"text\":\"Le colis de la première commande part demain matin, avec sa carte.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 252,
+      "body": "{\"id\":\"d11a8317-22a9-43a6-9f21-7ed10cd382ae\",\"seq\":252,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_ines\",\"payload\":{\"text\":\"Ce qui a raté : j’ai annoncé le questionnaire trop tôt. Je vérifierai avant de parler.\",\"to\":[\"agt_nora\"]}}"
+     },
+     {
+      "seq": 253,
+      "body": "{\"id\":\"cbbb215f-2daf-4560-af4e-15d7fd679f0f\",\"seq\":253,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Merci Inès. Demain : les photos, et les premières réponses au questionnaire.\"}}"
+     },
+     {
+      "seq": 254,
+      "body": "{\"id\":\"c87f97c9-271c-43a3-a50c-4939faa041c9\",\"seq\":254,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-7\",\"text\":\"Refaire deux photos du coffret\",\"owner\":\"agt_hugo\",\"due\":\"demain, 12 h\",\"success\":\"Six photos sur la fiche\"}}"
+     },
+     {
+      "seq": 255,
+      "body": "{\"id\":\"2bcedc11-f1bf-4c5b-a2ce-438712c531e5\",\"seq\":255,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_hugo\",\"payload\":{\"taskId\":\"photos\",\"title\":\"Refaire deux photos du coffret\",\"decisionId\":\"d-7\"}}"
+     },
+     {
+      "seq": 256,
+      "body": "{\"id\":\"3b8bc7fd-9fce-4e8f-b5c4-ddf08b8b30ef\",\"seq\":256,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-8\",\"text\":\"Synthèse des réponses au questionnaire\",\"owner\":\"agt_ines\",\"due\":\"demain\",\"success\":\"Une synthèse en cinq points\"}}"
+     },
+     {
+      "seq": 257,
+      "body": "{\"id\":\"01929d9e-e510-4f2f-a065-3d8be9c78e93\",\"seq\":257,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_ines\",\"payload\":{\"taskId\":\"synthese\",\"title\":\"Synthèse des réponses au questionnaire\",\"decisionId\":\"d-8\"}}"
+     },
+     {
+      "seq": 258,
+      "body": "{\"id\":\"5f26b605-ecf5-49a7-bcb4-02dcb3d9b5d3\",\"seq\":258,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"decision.made\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-9\",\"text\":\"Chiffrer des paquets cadeaux pour Noël\",\"owner\":\"agt_samir\",\"due\":\"lundi\",\"success\":\"Une offre chiffrée\"}}"
+     },
+     {
+      "seq": 259,
+      "body": "{\"id\":\"a3e41f6f-4df8-4111-b526-40463dc35d31\",\"seq\":259,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"decision.closed\",\"agentId\":\"agt_nora\",\"payload\":{\"decisionId\":\"d-3\",\"reason\":\"Badge ajouté à la fiche.\"}}"
+     },
+     {
+      "seq": 260,
+      "body": "{\"id\":\"44861cf9-cbe3-4661-861f-dd97637347d7\",\"seq\":260,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"task.assigned\",\"agentId\":\"agt_samir\",\"payload\":{\"taskId\":\"noel\",\"title\":\"Chiffrer des paquets cadeaux pour Noël\",\"decisionId\":\"d-9\"}}"
+     },
+     {
+      "seq": 261,
+      "body": "{\"id\":\"eb2140ce-5414-43fe-8885-ed2d709320d6\",\"seq\":261,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"message.said\",\"agentId\":\"agt_nora\",\"payload\":{\"text\":\"Bonne soirée à tous !\"}}"
+     },
+     {
+      "seq": 262,
+      "body": "{\"id\":\"b79969ed-075e-47a7-8a32-ce3b516523a7\",\"seq\":262,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"meetingId\":\"mtg_bilan\",\"proof\":null,\"type\":\"meeting.ended\",\"agentId\":\"agt_nora\",\"payload\":{\"summary\":\"Une vente, une crise évitée ; photos et questionnaire demain.\"}}"
+     },
+     {
+      "seq": 263,
+      "body": "{\"id\":\"c8974289-82ca-4424-8c81-d11f7c61a759\",\"seq\":263,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"agent.departed\",\"agentId\":\"agt_emma\",\"payload\":{\"reason\":\"Fin de la mission temporaire validée : la vente du jour est terminée.\",\"to\":\"agt_ines\"}}"
+     },
+     {
+      "seq": 264,
+      "body": "{\"id\":\"bf022f9e-942c-44ff-a182-11654c4e23dd\",\"seq\":264,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"claude\",\"session\":35,\"week\":67,\"sessionResetsAt\":\"2026-12-17T18:20:00+01:00\",\"weekResetsAt\":\"2026-12-21T09:00:00+01:00\"}}"
+     },
+     {
+      "seq": 265,
+      "body": "{\"id\":\"cc02785a-2425-4168-869c-76e16347df98\",\"seq\":265,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"quota.updated\",\"payload\":{\"provider\":\"gpt\",\"session\":76,\"week\":45,\"sessionResetsAt\":\"2026-12-17T19:30:00+01:00\",\"weekResetsAt\":\"2026-12-22T14:00:00+01:00\"}}"
+     },
+     {
+      "seq": 266,
+      "body": "{\"id\":\"b0389c0d-0125-48f4-b857-e7d0658652db\",\"seq\":266,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"day.ended\",\"payload\":{\"summary\":\"Première vente (34,90 €, venue de la pub B). Crise du concurrent réglée sans baisser le prix.\"}}"
+     },
+     {
+      "seq": 267,
+      "body": "{\"id\":\"25f152cc-9f38-45a0-b66c-5406097bf0ac\",\"seq\":267,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"foundation.started\",\"payload\":{\"pitch\":\"Des lanternes\"}}"
+     },
+     {
+      "seq": 268,
+      "body": "{\"id\":\"6ea48d03-37df-4548-bb25-da66172cdef8\",\"seq\":268,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"memory.seeded\",\"payload\":{\"text\":\"La boutique existe depuis un an.\",\"links\":[],\"files\":[]}}"
+     },
+     {
+      "seq": 269,
+      "body": "{\"id\":\"799f1df1-e96f-49d8-bab1-c33535183986\",\"seq\":269,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"service.disconnected\",\"payload\":{\"service\":\"stripe\",\"name\":\"Stripe\",\"reason\":\"Autorisation expirée.\"}}"
+     },
+     {
+      "seq": 270,
+      "body": "{\"id\":\"eb685794-7097-4e39-b718-e86279c6f6b1\",\"seq\":270,\"companyId\":\"journal-complet\",\"dayId\":\"2027-01-06\",\"at\":\"2027-01-06T08:36:00.000Z\",\"proof\":null,\"type\":\"company.founded\",\"payload\":{\"charter\":{\"version\":1,\"name\":\"Lanternes\",\"pitch\":\"Des lanternes\",\"strategy\":[\"Tester\",\"Vendre\"],\"target\":500,\"deadline\":\"2027-06-30\",\"why\":\"Réaliste\",\"team\":[],\"waiting\":[],\"now\":[\"Rédaction\"],\"later\":[\"Boutique\"]},\"objective\":{\"result\":\"500 € par mois\",\"metric\":\"Chiffre d’affaires mensuel prouvé (€)\",\"target\":500,\"deadline\":\"2027-06-30\"},\"requestId\":\"r1\",\"structureId\":\"str_micro_de_leila\",\"hours\":{\"mode\":\"continu\",\"start\":\"00:00\",\"priorities\":\"09:30\",\"review\":\"17:00\",\"days\":[1,2,3,4,5,6,7]},\"admin\":true}}"
+     }
+    ],
+    "queue": [
+     {
+      "id": 1,
+      "run": "faf2f298-d131-4808-a479-fd6848ad1ba4",
+      "state": "{\"objective\":\"\",\"interventions\":[],\"direct\":[],\"after\":0,\"needs\":[],\"attempts\":{},\"efforts\":{},\"rules\":[],\"used\":{},\"budget\":null,\"ceiling\":0,\"scheduled\":false}"
+     }
+    ]
+   }
+  }
+ }
+}

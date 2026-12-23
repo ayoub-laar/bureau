@@ -1,6 +1,6 @@
 # Étape 5 · Sept jours en autonomie
 
-**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1, 0.5.3 et 0.5.4 publiées le 23 décembre. La 0.5.3 est la première pour Intel et puce Apple.
+**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1, 0.5.3, 0.5.4 et 0.5.5 publiées le 23 décembre. La 0.5.3 est la première pour Intel et puce Apple.
 
 | Lot | Contenu | État |
 | --- | --- | --- |
@@ -87,7 +87,11 @@ Les fiches visent une famille, et le Claude livré avec l’app la traduit en ve
 | Haiku | 5.5 | 5.5 | Réunion |
 | Fable | 5.2 | 5.2 | Refusé : ce modèle demande des crédits payants sur l’abonnement essayé |
 
-**Défaut connu, présent avant la 0.5.4** : ce refus de Fable est lu comme un quota épuisé. Un seul employé réglé sur Fable endort alors toute l’équipe Claude, jusqu’à la date donnée par Anthropic (ici le 1er janvier). Aucune équipe prête n’utilise Fable. À corriger.
+**Un modèle hors abonnement ne bloque que son employé (0.5.5).** Avant, ce refus de Fable était lu comme un quota épuisé : un seul employé réglé sur Fable endormait toute l’équipe Claude jusqu’au 1er janvier.
+
+- L’employé pose une question : « Passer sur Opus » ou « Réessayer Fable ». Changer le modèle sur sa fiche y répond aussi.
+- Les autres continuent : réunions, tâches et réponses à l’actionnaire. Si c’est la direction, la company attend la réponse.
+- Vérifié le 23 décembre 2026 avec un vrai refus d’Anthropic, l’employée concernée étant la seule à appeler Claude : la réunion s’est terminée sans elle, puis elle a répondu sur Opus 5.6.
 
 ### Ce qui n’est pas vérifié
 
@@ -103,4 +107,4 @@ Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028
 
 ## Contrôles
 
-Les 195 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 146 pour le serveur, 6 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.
+Les 202 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 153 pour le serveur, 6 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.
