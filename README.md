@@ -178,3 +178,7 @@ PORT=8790 BUREAU_ESSAI=1 BUREAU_DATA=/tmp/bureau-essai/ node server/src/index.ts
 ```
 
 Crédits et licences : [CREDITS.md](CREDITS.md).
+
+## Licence
+
+[MIT](LICENSE). Les polices et bibliothèques gardent la leur : voir [CREDITS.md](CREDITS.md).

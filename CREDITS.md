@@ -1,6 +1,6 @@
 # Crédits et licences
 
-Le cahier des charges demande de noter la licence de chaque modèle 3D, son et police.
+Le code de Bureau est sous [licence MIT](LICENSE). Ce fichier note la licence de chaque modèle 3D, son, police et bibliothèque.
 
 ## Modèles 3D
 

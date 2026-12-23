@@ -1146,7 +1146,7 @@ Sans réponse de ma part, le développement avance avec le choix par défaut.
 | Mode de Facebook | Assisté | Étape 4 |
 | Où tourne le navigateur piloté | Sur le Mac, avec le moteur. Pour un futur serveur, préférer une machine à la maison à un VPS si des sites bloquent les connexions venues d’un centre de données | Étape 4 |
 | Place de l'agent administratif dans la scène | Décidé à l’étape 3 : un bureau vitré « Administration » pris sur l’entrée, dans les locaux de chaque company rattachée à une micro-entreprise, avec le même avatar partout (Gaspard) | Étape 3 |
-| Licence du code | À choisir (MIT, Apache 2.0 ou autre) | Étape 6 |
+| Licence du code | Décidé le 23 décembre 2026 : MIT | Étape 6 |
 
 ## Consignes pour l’agent de développement
 
