@@ -404,7 +404,7 @@ Pas de congé : un agent n’en a pas besoin.
 
 Les équipes mêlent des modèles Claude et GPT : des familles différentes ne raisonnent pas de la même façon, ce qui donne plusieurs points de vue en réunion et limite les accords trop faciles.
 
-Une fiche vise une **famille**, jamais une version. Une seule table, dans `shared/src/team.ts`, donne la version en vigueur de chaque famille ; quand une version sort, on ne change que cette table.
+Une fiche vise une **famille**, jamais une version. Une seule table, dans `shared/src/team.ts`, donne la version en vigueur de chaque famille ; quand une version sort, on change cette table, et on met à jour le SDK de Claude livré avec l’app : c’est lui qui traduit « opus » ou « sonnet » en version précise.
 
 | Niveau | Claude | GPT |
 | --- | --- | --- |
@@ -412,7 +412,7 @@ Une fiche vise une **famille**, jamais une version. Une seule table, dans `share
 | Standard | Sonnet | Sol, ou Terra pour l'écriture, le visuel et l'usage d'applications |
 | Léger | Haiku | Luna |
 
-Versions au 17 décembre 2026 : Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 ; GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna.
+Versions au 23 décembre 2026 : Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 ; GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna.
 
 ### Effort de réflexion
 
@@ -440,7 +440,7 @@ Un modèle peut réfléchir plus ou moins longtemps avant de répondre. Plus d'e
 - **Maximum** n'est jamais utilisé par défaut : seulement si je le règle sur une fiche.
 - **La fiche d'un employé** peut fixer l'effort de ses tâches (par exemple un développeur en Maximum). Ses prises de parole en réunion restent en Rapide, et ses décisions importantes passent au moins en Approfondi. Un changement s'applique à sa prochaine prise de parole.
 - **L'agent ne choisit pas son effort** : c'est le moteur, selon le moment et la fiche. Sinon, un agent pourrait se mettre en Maximum partout et vider le quota.
-- **Visible dans la scène** : au survol, la pastille affiche le modèle et l'effort du moment, par exemple « Claude Opus 5.5 · Approfondi ». La consommation par employé et par réunion montre ce que coûte chaque réglage.
+- **Visible dans la scène** : au survol, la pastille affiche le modèle et l'effort du moment, par exemple « Claude Opus 5.6 · Approfondi ». La consommation par employé et par réunion montre ce que coûte chaque réglage.
 - **Modes de Codex non utilisés** : ultra (des sous-agents en parallèle) et persistent (plusieurs étapes en autonomie). Le moteur organise lui-même le travail, et ces modes multiplient la consommation.
 - **SDK** : la façon dont le Claude Agent SDK et le SDK de Codex exposent ce réglage est à vérifier dans la documentation au moment de coder.
 

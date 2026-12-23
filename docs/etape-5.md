@@ -1,6 +1,6 @@
 # Étape 5 · Sept jours en autonomie
 
-**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1 et 0.5.3 publiées le 23 décembre. La 0.5.3 est la première pour Intel et puce Apple.
+**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1, 0.5.3 et 0.5.4 publiées le 23 décembre. La 0.5.3 est la première pour Intel et puce Apple.
 
 | Lot | Contenu | État |
 | --- | --- | --- |
@@ -70,17 +70,30 @@ Aucun terminal, et rien d’autre à installer : ni Node.js, ni Claude Code, ni 
 | Aucun programme livré pour l’autre puce | Vérifié à chaque construction | Vérifié à chaque construction |
 | Moteur, Claude embarqué, recherche web | Vérifié | Vérifié sous émulation |
 | Scène 3D | 98 à 106 images par seconde, qualité haute (M3 Pro, fenêtre visible) | Pas vérifiable ici |
-| Mise à jour depuis un fichier de version commun | Essai réel, serveur local | Choix de l’archive vérifié par un test |
+| Mise à jour depuis un fichier de version commun | Essai réel, depuis GitHub | Choix de l’archive vérifié par un test |
 
 - **Un Intel ouvert sur une puce Apple** : à la prochaine mise à jour, une 0.5.1 Intel devient la version Apple. L’essai a duré trois minutes, l’installateur tournant sous émulation. Une version plus récente propose tout de suite de télécharger la bonne.
 - **macOS 13** : Playwright n’y livre plus de navigateur, sur aucune puce. L’équipe reçoit celui de macOS 14, qui accepte macOS 13. Installation et lancement vérifiés en simulant ce système, pas sur un vrai Mac.
 - **Deux moteurs sur les mêmes données** : ouverte depuis l’image disque puis rangée dans Applications, l’ancienne copie laissait un moteur actif. Présent en 0.5.0 et 0.5.1, corrigé en 0.5.3, avec un test (`desktop/main.test.mjs`).
 
+### Claude 5.6 (0.5.4)
+
+Les fiches visent une famille, et le Claude livré avec l’app la traduit en version. La 0.5.3 s’arrêtait à Opus 5.5 et Sonnet 5.5. La 0.5.4 livre Claude Code 2.1.357.
+
+| Famille | 0.5.3 | 0.5.4 | Vérifié par un tour réel, le 23 décembre 2026 |
+| --- | --- | --- | --- |
+| Opus | 5.5 | 5.6 | Réunion, et travail avec un outil |
+| Sonnet | 5.5 | 5.6 | Réunion, et travail avec un outil |
+| Haiku | 5.5 | 5.5 | Réunion |
+| Fable | 5.2 | 5.2 | Refusé : ce modèle demande des crédits payants sur l’abonnement essayé |
+
+**Défaut connu, présent avant la 0.5.4** : ce refus de Fable est lu comme un quota épuisé. Un seul employé réglé sur Fable endort alors toute l’équipe Claude, jusqu’à la date donnée par Anthropic (ici le 1er janvier). Aucune équipe prête n’utilise Fable. À corriger.
+
 ### Ce qui n’est pas vérifié
 
 - **Le Mac Intel lui-même.** Le moteur Intel et son Claude démarrent ici sous émulation. La scène 3D y est trop lente pour être jugée. Avec un processeur ralenti quatre fois, elle tient plus de 50 images par seconde, mais sa carte graphique reste une inconnue. Un Mac Intel démarre donc en qualité moyenne.
 - **macOS 13 au minimum** est exigé par Electron 45. À vérifier dans le menu Pomme → À propos de ce Mac.
-- La réception d’une mise à jour depuis GitHub : elle est vérifiée avec un serveur local, pas encore avec les vraies versions.
+- La réception d’une mise à jour depuis GitHub **sur un Mac Intel**. Sur puce Apple, elle est vérifiée : le 23 décembre 2026, une 0.5.2 installée est passée seule en 0.5.3, données copiées avant, un seul moteur après. Elle ne contenait aucune company.
 - La connexion à Claude jusqu’au bout avec un compte neuf : la page s’ouvre et l’annulation marche, la suite demande un vrai compte.
 - Le quota : une équipe entière sur un seul abonnement Claude l’épuisera plus vite qu’avec ChatGPT en renfort.
 
@@ -90,4 +103,4 @@ Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028
 
 ## Contrôles
 
-Les 194 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 145 pour le serveur, 6 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.
+Les 195 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 146 pour le serveur, 6 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.

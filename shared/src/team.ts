@@ -31,11 +31,11 @@ export interface ModelInfo {
   id: string;
 }
 
-/** Versions en vigueur le 17 décembre 2026. La démo n'appelle aucun de ces modèles. */
+/** Versions en vigueur le 23 décembre 2026. La démo n'appelle aucun de ces modèles. */
 export const MODEL_INFO: Record<ModelFamily, ModelInfo> = {
   fable: { provider: 'claude', level: 'expert', label: 'Fable', full: 'Claude Fable 5.2', id: 'fable' },
-  opus: { provider: 'claude', level: 'expert', label: 'Opus', full: 'Claude Opus 5.5', id: 'opus' },
-  sonnet: { provider: 'claude', level: 'standard', label: 'Sonnet', full: 'Claude Sonnet 5.5', id: 'sonnet' },
+  opus: { provider: 'claude', level: 'expert', label: 'Opus', full: 'Claude Opus 5.6', id: 'opus' },
+  sonnet: { provider: 'claude', level: 'standard', label: 'Sonnet', full: 'Claude Sonnet 5.6', id: 'sonnet' },
   haiku: { provider: 'claude', level: 'leger', label: 'Haiku', full: 'Claude Haiku 5.5', id: 'haiku' },
   astra: { provider: 'gpt', level: 'expert', label: 'GPT Astra', full: 'GPT-6.3 Astra', id: 'gpt-6.3-astra' },
   sol: { provider: 'gpt', level: 'standard', label: 'GPT Sol', full: 'GPT-6.2 Sol', id: 'gpt-6.2-sol' },

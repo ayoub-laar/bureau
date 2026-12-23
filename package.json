@@ -2,7 +2,7 @@
   "name": "bureau",
   "private": true,
   "license": "MIT",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Bureau : une entreprise d'agents IA, montrée en 3D.",
   "type": "module",
   "workspaces": [
