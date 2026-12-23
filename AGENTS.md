@@ -6,7 +6,7 @@ Bureau montre en 3D une entreprise dont tous les employés sont des agents IA. A
 
 1. `docs/cahier-des-charges.md` : le cahier des charges, à jour de toutes les décisions.
 2. Le dernier `docs/etape-N.md` : le bilan de l'étape en cours, qui dit où on en est et ce qui reste à faire. Les bilans précédents ne servent qu'en cas de besoin.
-3. `README.md` : lancer l'app, la vérifier, l'organisation du dépôt.
+3. `docs/developpement.md` : lancer l'app, la vérifier, l'organisation du dépôt. `README.md` est la vitrine publique : la scène 3D d'abord, le détail technique ailleurs.
 
 ## Où on en est
 

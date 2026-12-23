@@ -103,7 +103,7 @@ Les fiches visent une famille, et le Claude livré avec l’app la traduit en ve
 
 ### Publier
 
-Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028), le profil de notarisation et le jeton GitHub (jusqu’au 22 décembre 2027) sont dans le trousseau du Mac de développement. La marche à suivre est dans le README, « Publier une version ». Les versions vivent dans les « Releases » du dépôt public.
+Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028), le profil de notarisation et le jeton GitHub (jusqu’au 22 décembre 2027) sont dans le trousseau du Mac de développement. La marche à suivre est dans `docs/developpement.md`, « Publier une version ». Les versions vivent dans les « Releases » du dépôt public.
 
 ## Contrôles
 

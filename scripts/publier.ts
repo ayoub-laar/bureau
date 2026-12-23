@@ -2,7 +2,7 @@
  * Publie une version : contrôles, échantillon de compatibilité, apps Intel et Apple signées et
  * notarisées, puis envoi sur GitHub en brouillon. Rien n'arrive chez personne tant que le brouillon n'est pas publié.
  *   npm version patch --no-git-tag-version   puis   npm run publier
- * Prérequis, une seule fois (voir README, « Publier une version ») : le certificat Developer ID, le
+ * Prérequis, une seule fois (voir docs/developpement.md, « Publier une version ») : le certificat Developer ID, le
  * profil de notarisation « bureau » et le jeton GitHub « Bureau versions », tous dans le trousseau.
  */
 import { execFileSync } from 'node:child_process';
@@ -25,7 +25,7 @@ try {
   // Lu au moment de publier, jamais affiché.
   process.env.GH_TOKEN ??= read('/usr/bin/security', ['find-generic-password', '-s', 'Bureau versions', '-w']);
 } catch {
-  stop('Le jeton GitHub manque dans le trousseau. Voir « Publier une version » dans le README.');
+  stop('Le jeton GitHub manque dans le trousseau. Voir « Publier une version » dans docs/developpement.md.');
 }
 if (!read('/usr/bin/security', ['find-identity', '-v', '-p', 'codesigning']).includes('Developer ID Application')) stop('Le certificat « Developer ID Application » n’est pas dans le trousseau.');
 if (read('git', ['status', '--porcelain'])) stop('Des changements ne sont pas commités.');
