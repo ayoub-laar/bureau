@@ -1,0 +1,44 @@
+{
+  "name": "bureau",
+  "private": true,
+  "version": "0.5.0",
+  "description": "Bureau : une entreprise d'agents IA, montrée en 3D.",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "web",
+    "server"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "npm run build -w @bureau/web",
+    "start": "npm run start -w @bureau/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && node --test desktop/alerts.test.mjs",
+    "test:sound": "node scripts/test-sound.ts",
+    "fonts": "node scripts/make-typeface.ts",
+    "dev:web": "npm run dev -w @bureau/web",
+    "dev:server": "npm run dev -w @bureau/server",
+    "demo-day": "node scripts/make-demo-day.ts",
+    "mac": "npm run build && node scripts/mac.ts",
+    "compare": "node scripts/compare.ts",
+    "mac:login": "node scripts/login.ts",
+    "app": "node scripts/app.ts",
+    "publier": "node scripts/publier.ts",
+    "pousser": "node scripts/pousser.ts"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "26.18.0",
+    "electron-updater": "6.8.11",
+    "opentype.js": "^2.0.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

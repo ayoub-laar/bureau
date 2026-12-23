@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+# Données locales (journal SQLite, profils de navigateur, secrets) : jamais dans git
+data/
+*.sqlite
+*.sqlite-*
+# Contexte privé et motifs à ne jamais publier
+CLAUDE.local.md
+.prive
