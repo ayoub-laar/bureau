@@ -4,7 +4,7 @@
 
 | Lot | Contenu | État |
 | --- | --- | --- |
-| A | Installation simple et mises à jour sûres | Codé. Il manque le certificat Apple pour l’installer ailleurs que sur ce Mac |
+| A | Installation simple et mises à jour sûres | Codé, signé et publié en brouillon. Reste à l’installer sur le Mac du premier essai |
 | B | L’inscription TikTok en vrai | À faire. Le remplissage et le passage de main sont déjà codés |
 | C | Moins de travail humain : expéditions, retours, messages | À faire |
 | D | Les sept jours réels | À faire |
@@ -48,13 +48,13 @@ Aucun terminal, et rien d’autre à installer : ni Node.js, ni Claude Code, ni 
 
 - **Le Mac Intel lui-même.** Le moteur Intel et son Claude démarrent ici sous émulation. La scène 3D y est trop lente pour être jugée. Avec un processeur ralenti quatre fois, elle tient plus de 50 images par seconde, mais sa carte graphique reste une inconnue. Un Mac Intel démarre donc en qualité moyenne.
 - **macOS 13 au minimum** est exigé par Electron 45. À vérifier dans le menu Pomme → À propos de ce Mac.
-- La signature officielle, la notarisation et la réception d’une mise à jour depuis GitHub.
+- La réception d’une mise à jour depuis GitHub : elle est vérifiée avec un serveur local, pas encore avec les vraies versions.
 - La connexion à Claude jusqu’au bout avec un compte neuf : la page s’ouvre et l’annulation marche, la suite demande un vrai compte.
 - Le quota : une équipe entière sur un seul abonnement Claude l’épuisera plus vite qu’avec ChatGPT en renfort.
 
-### Ce qu’il faut pour publier
+### Publier
 
-Un certificat « Developer ID Application », un mot de passe d’app Apple pour la notarisation et un jeton GitHub. La marche à suivre est dans le README, « Publier une version ». Les versions vivent dans les « Releases » du dépôt public.
+Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028), le profil de notarisation et le jeton GitHub (jusqu’au 22 décembre 2027) sont dans le trousseau du Mac de développement. La marche à suivre est dans le README, « Publier une version ». Les versions vivent dans les « Releases » du dépôt public.
 
 ## Contrôles
 

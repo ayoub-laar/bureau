@@ -41,6 +41,18 @@ if (read('git', ['status', '--porcelain'])) {
   run('git', ['commit', '-m', `Version ${version} : échantillon de compatibilité`]);
 }
 // Intel d'abord : c'est le Mac du premier essai. La version Apple Silicon viendra à l'étape 6.
+// Le brouillon est créé d'avance : les envois en parallèle en créeraient chacun un.
+const draft = await fetch(`https://api.github.com/repos/${process.env.BUREAU_VERSIONS}/releases`, {
+  method: 'POST',
+  headers: { authorization: 'Bearer ' + process.env.GH_TOKEN, 'user-agent': 'bureau', 'content-type': 'application/json' },
+  body: JSON.stringify({
+    tag_name: 'v' + version,
+    name: 'Bureau ' + version,
+    draft: true,
+    body: `Télécharger **Bureau-${version}-x64.dmg**, l’ouvrir et glisser Bureau dans Applications. Il faut un Mac Intel, macOS 13 ou plus récent et un abonnement Claude.`,
+  }),
+});
+if (!draft.ok) stop(`GitHub refuse le brouillon (${draft.status}). Le jeton a peut-être expiré.`);
 run(process.execPath, ['scripts/app.ts', '--arch', 'x64', '--publier']);
 run('git', ['tag', 'v' + version]);
 console.log(`\n✓ Bureau ${version} est sur GitHub, en brouillon. Relis-le, puis publie-le : les Macs installés le recevront dans l’heure.\n`);
