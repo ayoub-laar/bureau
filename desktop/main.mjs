@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, Menu, nativeImage, Notification, shell, Tray } from 'electron';
+import { app, BrowserWindow, dialog, Menu, nativeImage, Notification, powerMonitor, powerSaveBlocker, shell, Tray } from 'electron';
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
 import { WebSocket } from 'ws';
 import { notices } from './alerts.mjs';
+import { keepAwake } from './awake.mjs';
 import { startUpdates } from './updates.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -21,6 +22,7 @@ let base = new URL(process.env.BUREAU_URL ?? 'http://127.0.0.1:8787');
 const measuring = process.argv.includes('--mesure');
 if (base.hostname !== '127.0.0.1' && !(base.protocol === 'https:' && base.hostname.endsWith('.ts.net')))
   throw new Error('Adresse privée requise.');
+const local = base.hostname === '127.0.0.1';
 if (base.username || base.password) throw new Error('Adresse sans identifiants requise.');
 const password =
   process.env.BUREAU_TAILSCALE || process.env.BUREAU_AUTH === '1' || base.protocol === 'https:'
@@ -115,6 +117,15 @@ function processAlerts() {
   for (const alert of notices(queue, sent, Date.now(), sent.from, sent.to)) notify(alert);
   if (before !== JSON.stringify(sent)) writeFileSync(stateFile, JSON.stringify(sent), { mode: 0o600 });
 }
+/** Réglé dans le menu « Bureau », actif par défaut. Un moteur sur une autre machine ne retient pas ce Mac. */
+const awakeFile = data + 'veille.json';
+let stayAwake = true;
+try {
+  stayAwake = JSON.parse(readFileSync(awakeFile, 'utf8')).eveille !== false;
+} catch {
+  /* jamais réglé */
+}
+let awake;
 function connect() {
   socket = new WebSocket(base.origin.replace(/^http/, 'ws') + '/api/mac', { headers });
   socket.on('message', (raw) => {
@@ -127,6 +138,7 @@ function connect() {
     night = data.night;
     sent.from = data.from;
     sent.to = data.to;
+    awake?.team(data.awake === true);
     tray.setTitle(queue.length ? 'Bureau • ' + queue.length : 'Bureau');
     processAlerts();
   });
@@ -252,9 +264,27 @@ app
               },
             ]
           : []),
+        ...(local
+          ? [
+              {
+                label: 'Garder le Mac éveillé quand l’équipe travaille (sur secteur)',
+                type: 'checkbox',
+                checked: stayAwake,
+                click: (item) => {
+                  stayAwake = item.checked;
+                  writeFileSync(awakeFile, JSON.stringify({ eveille: stayAwake }), { mode: 0o600 });
+                  awake?.apply();
+                },
+              },
+            ]
+          : []),
         { label: 'Quitter Bureau', click: () => app.quit() },
       ]),
     );
+    if (local && !measuring) {
+      awake = keepAwake({ blocker: powerSaveBlocker, monitor: powerMonitor, enabled: () => stayAwake });
+      setInterval(awake.apply, 15000);
+    }
     connect();
     setInterval(processAlerts, 15000);
     show();

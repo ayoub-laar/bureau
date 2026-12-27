@@ -1,6 +1,6 @@
 # Étape 5 · Sept jours en autonomie
 
-**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1, 0.5.3, 0.5.4 et 0.5.5 publiées le 23 décembre. La 0.5.3 est la première pour Intel et puce Apple.
+**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1, 0.5.3, 0.5.4 et 0.5.5 publiées le 23 décembre, 0.5.6 le 27. La 0.5.3 est la première pour Intel et puce Apple.
 
 | Lot | Contenu | État |
 | --- | --- | --- |
@@ -93,6 +93,16 @@ Les fiches visent une famille, et le Claude livré avec l’app la traduit en ve
 - Les autres continuent : réunions, tâches et réponses à l’actionnaire. Si c’est la direction, la company attend la réponse.
 - Vérifié le 23 décembre 2026 avec un vrai refus d’Anthropic, l’employée concernée étant la seule à appeler Claude : la réunion s’est terminée sans elle, puis elle a répondu sur Opus 5.6.
 
+### Le Mac ne s’endort plus pendant le travail (0.5.6)
+
+Jusqu’à la 0.5.5, un Mac laissé sans personne s’endormait, et l’équipe s’arrêtait avec lui.
+
+- **Sur secteur**, Bureau empêche la veille automatique pendant les horaires de la company, puis jusqu’à dix minutes après le dernier tour. L’écran peut s’éteindre. Une company ouverte en continu garde le Mac éveillé jour et nuit.
+- **Sur batterie, en pause ou bureaux fermés**, rien ne change.
+- Actif par défaut. Cela se coupe dans le menu « Bureau ».
+- **Limites** : fermer le capot endort le Mac, et Bureau ne le réveille pas le matin. S’il dort à 9 h, la journée commence quand on l’ouvre.
+- Vérifié le 27 décembre 2026 : macOS enregistre puis lève le blocage (`pmset -g assertions`), le secteur étant simulé. Pas encore essayé sur une journée entière, ni dans l’app installée.
+
 ### Ce qui n’est pas vérifié
 
 - **Le Mac Intel lui-même.** Le moteur Intel et son Claude démarrent ici sous émulation. La scène 3D y est trop lente pour être jugée. Avec un processeur ralenti quatre fois, elle tient plus de 50 images par seconde, mais sa carte graphique reste une inconnue. Un Mac Intel démarre donc en qualité moyenne.
@@ -107,4 +117,4 @@ Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028
 
 ## Contrôles
 
-Les 202 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 153 pour le serveur, 6 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.
+Les 205 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 154 pour le serveur, 8 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.

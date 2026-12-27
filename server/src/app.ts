@@ -206,17 +206,20 @@ export async function buildApp(
           .real()
           .flatMap((e) => e.events())
           .filter((e) => e.type === 'action.done' && Date.parse(e.at) > Date.now() - 10 * 3600000).length;
-        socket.send(JSON.stringify({ requests: companies.requests().map(({ id, at }) => ({ id, at })), night, from, to }));
+        socket.send(JSON.stringify({ requests: companies.requests().map(({ id, at }) => ({ id, at })), night, from, to, awake: companies.real().some((e) => e.awake) }));
       };
       const test = () => {
         if (socket.readyState === socket.OPEN) socket.send(JSON.stringify({ test: true }));
       };
       clients.add(test);
       companies.on('changed', update);
+      // L'heure d'ouverture passe et un long tour dure sans rien écrire : l'app du Mac doit le savoir.
+      const minute = setInterval(update, 60000);
       update();
       socket.on('close', () => {
         clients.delete(test);
         companies.off('changed', update);
+        clearInterval(minute);
       });
     });
   });

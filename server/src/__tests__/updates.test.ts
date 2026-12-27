@@ -207,3 +207,39 @@ it('sans ChatGPT, toute l’équipe tourne sur Claude, de la proposition à l’
   e.command({ type: 'member', member: gpt });
   expect(e.team.every((m) => MODEL_INFO[m.model].provider === 'claude')).toBe(true);
 });
+
+it('l’app du Mac sait quand l’équipe a besoin qu’il reste éveillé', async () => {
+  let now = Date.parse('2027-01-04T08:59:00+01:00');
+  const make = (hours?: Company['hours']) => {
+    const e = new Engine(':memory:', { ...company('veille'), hours }, idle, () => now);
+    clean.push(() => e.shutdown());
+    return e;
+  };
+  const e = make();
+  const at = (date: string) => ((now = Date.parse(date + '+01:00')), e.awake);
+  // Sans journées programmées, seul un tour en cours compte.
+  expect(at('2027-01-04T10:00:00')).toBe(false);
+  e.change(() => (e.state.scheduled = true));
+  // Lundi, 9 h-17 h.
+  expect(at('2027-01-04T08:59:00')).toBe(false);
+  expect(at('2027-01-04T09:00:00')).toBe(true);
+  expect(at('2027-01-04T16:59:00')).toBe(true);
+  expect(at('2027-01-04T17:00:00')).toBe(false);
+  // Le bilan du soir se termine après l'heure.
+  e['active'] = new AbortController();
+  expect(e.awake).toBe(true);
+  e['active'] = undefined;
+  expect(at('2027-01-09T10:00:00')).toBe(false);
+  // Journée déjà fermée, puis pause.
+  expect(at('2027-01-05T10:00:00')).toBe(true);
+  e.change(() => (e.state.closedOn = '2027-01-05'));
+  expect(e.awake).toBe(false);
+  expect(at('2027-01-06T10:00:00')).toBe(true);
+  e.change(() => e.write('engine.paused', { by: 'actionnaire' }));
+  expect(e.awake).toBe(false);
+  // Ouverte en continu : la nuit et le week-end aussi.
+  const nonstop = make({ mode: 'continu', start: '09:00', priorities: '09:30', review: '17:00', days: [1] });
+  nonstop.change(() => (nonstop.state.scheduled = true));
+  now = Date.parse('2027-01-10T03:00:00+01:00');
+  expect(nonstop.awake).toBe(true);
+});

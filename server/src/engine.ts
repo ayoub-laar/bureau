@@ -259,6 +259,18 @@ export class Engine extends Journal<Run> {
     const closed = this.office.day !== 'ouvert' || (this.hours.mode === 'continu' && !this.office.meeting);
     return closed && !this.active && !this.state.executions?.length && !this.state.running && !this.state.control;
   }
+  /** L'équipe a besoin du Mac : un tour ou un appel est en cours, ou la company est dans ses horaires. */
+  get awake() {
+    const s = this.state;
+    if (this.readonly) return false;
+    if (this.active || s.running) return true;
+    if (this.office.paused || s.recovery) return false;
+    if (s.executions?.length) return true;
+    if (!s.scheduled) return false;
+    const { day, time, workday } = this.parisNow();
+    if (this.hours.mode === 'continu') return true;
+    return workday && s.closedOn !== day && time >= this.hours.start && time < this.hours.review;
+  }
   startLoop() {
     if (this.readonly) return;
     this.timer ??= setInterval(() => {
@@ -676,12 +688,15 @@ export class Engine extends Journal<Run> {
   private get hours() {
     return this.company.hours ?? { mode: 'journee' as const, start: '09:00', priorities: '09:30', review: '17:00', days: [1, 2, 3, 4, 5] };
   }
+  private parisNow() {
+    const date = new Date(this.now());
+    const workday = this.hours.mode === 'continu' || (this.hours.days as number[]).includes(WEEKDAY[weekday.format(date)] ?? 1);
+    return { day: parisDay(date), time: hour.format(date), workday };
+  }
   private schedule() {
     const s = this.state,
       h = this.hours,
-      date = new Date(this.now()),
-      day = parisDay(date),
-      time = hour.format(date),
+      { day, time, workday } = this.parisNow(),
       continu = h.mode === 'continu';
     if (!s.scheduled || s.plan || s.meeting || s.aside || s.crisis || s.direct.length) return;
     // En continu, minuit ferme la journée du calendrier sans tour de modèle, puis la suivante s'ouvre.
@@ -689,7 +704,6 @@ export class Engine extends Journal<Run> {
       this.finishDay(this.office.summary ?? 'Fermeture de la journée.');
       return;
     }
-    const workday = continu || (h.days as number[]).includes(WEEKDAY[weekday.format(date)] ?? 1);
     if (this.office.day !== 'ouvert' && s.closedOn !== day && workday && (continu || (time >= h.start && time < h.review))) {
       this.open(s.objective);
     }

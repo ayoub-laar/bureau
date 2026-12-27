@@ -24,7 +24,7 @@ function engines({ inApplications, answer = 0 }) {
         export const dialog = { showMessageBoxSync: () => ${answer} };
         export class BrowserWindow { webContents = { setWindowOpenHandler() {}, on() {}, session: { setPermissionRequestHandler() {} } }; on() {} loadURL() {} }
         export class Tray { setTitle() {} setContextMenu() {} }
-        export const Menu = { buildFromTemplate() {} }, nativeImage = { createEmpty() {} }, shell = {}; export class Notification {}\`,
+        export const Menu = { buildFromTemplate() {} }, nativeImage = { createEmpty() {} }, shell = {}, powerSaveBlocker = {}, powerMonitor = { on() {} }; export class Notification {}\`,
       'electron-updater': 'export default { autoUpdater: { on() {}, checkForUpdates: async () => {} } };',
       'node:child_process': \`export const execFile = () => {}, execFileSync = () => '', spawn = () => { globalThis.faux.engines++; return { once() {}, kill() {}, unref() {} }; };\`,
       ws: 'export class WebSocket { on() {} close() {} }',

@@ -22,6 +22,7 @@ La recherche web est [sharp-search](https://github.com/Belluxx/sharp-search), sa
 - **Mode avancé** conserve les sept étapes et les trois modes d’équipe de [l’étape 3](etape-3.md). La case **Lancer tout de suite** y déclenche l’arrivée de l’équipe et les premiers tours.
 - Le serveur local écoute sur le port 8787 et Vite sur le port 5173. Pour la version compilée, lancer `npm run build` puis `npm start` et ouvrir <http://127.0.0.1:8787>.
 - `npm run mac` compile et ouvre le client Electron. Il se connecte au moteur local, ou le démarre si nécessaire. Fermer la fenêtre conserve la barre des menus et les alertes. Quitter Bureau arrête le moteur s’il a été démarré par ce client.
+- Sur secteur, le client Mac empêche la veille automatique pendant que l’équipe travaille (`desktop/awake.mjs`). `pmset -g assertions` montre le blocage. Il se coupe dans le menu « Bureau ».
 - Sur le Mac, `npm run mac:login` installe le lanceur à la prochaine ouverture de session. Faire au préalable une compilation. Pour retirer le lanceur, utiliser `npm run mac:login -- --retirer`.
 
 ### Utiliser Claude et GPT

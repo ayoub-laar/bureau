@@ -41,7 +41,7 @@ await bundle.close();
 
 cpSync(root + 'web/dist', stage + 'web/dist', { recursive: true });
 cpSync(root + 'shared/demo', stage + 'shared/demo', { recursive: true });
-for (const f of ['main.mjs', 'updates.mjs', 'alerts.mjs']) cpSync(root + 'desktop/' + f, stage + 'desktop/' + f);
+for (const f of ['main.mjs', 'updates.mjs', 'alerts.mjs', 'awake.mjs']) cpSync(root + 'desktop/' + f, stage + 'desktop/' + f);
 for (const f of ['CREDITS.md', 'LICENSE']) if (existsSync(root + f)) cpSync(root + f, stage + f);
 writeFileSync(
   stage + 'package.json',
