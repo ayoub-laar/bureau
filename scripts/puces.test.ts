@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { mergeManifests, wrongBinaries, type Puce } from './puces.ts';
+import { copyCodex, mergeManifests, PUCES, verifyCodex, wrongBinaries, type Puce } from './puces.ts';
 
 // Le vrai code des Macs installés : c'est lui qui lira le fichier et choisira l'archive.
 const require = createRequire(import.meta.url);
@@ -42,6 +42,29 @@ test('chaque Mac installé reçoit l’archive de sa puce', () => {
 test('deux versions différentes ou deux fois la même puce ne se réunissent pas', () => {
   assert.throws(() => mergeManifests(manifest('x64'), manifest('arm64', '0.5.3')), /différentes/);
   assert.throws(() => mergeManifests(manifest('x64'), manifest('x64')), /inattendu/);
+});
+
+test('Codex, son lanceur et son hôte d’outils sont exécutables sur les deux Mac', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'bureau-codex-app-'));
+  try {
+    const wrapper = join(dir, 'lanceur.sh');
+    writeFileSync(wrapper, '#!/bin/sh\n', { mode: 0o755 });
+    for (const arch of PUCES) {
+      const triple = arch === 'x64' ? 'x86_64-apple-darwin' : 'aarch64-apple-darwin';
+      const source = join(dir, 'node_modules/@openai/codex-darwin-' + arch, 'vendor', triple);
+      mkdirSync(join(source, 'bin'), { recursive: true });
+      writeFileSync(join(source, 'codex-package.json'), '{}');
+      for (const bin of ['codex', 'codex-code-mode-host']) writeFileSync(join(source, 'bin', bin), arch, { mode: 0o755 });
+      const app = join(dir, arch);
+      copyCodex(dir, app, arch, wrapper);
+      verifyCodex(app);
+      assert.equal(readFileSync(join(app, 'server/codex/bin/codex'), 'utf8'), arch);
+      rmSync(join(app, 'server/codex/bin/codex-code-mode-host'));
+      assert.throws(() => verifyCodex(app));
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('un programme de l’autre puce est repéré, un programme universel passe', () => {

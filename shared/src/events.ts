@@ -476,6 +476,8 @@ export const CompanySchema = z.object({
   accent: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
   /** Les employés GPT passent sur Sonnet (journal de l'étape 2). */
   claudeOnly: z.boolean().optional(),
+  /** Abonnement unique retenu pour cette équipe. Absent pour les équipes mixtes et les anciennes versions. */
+  only: ProviderSchema.optional(),
   /** `journal` : l'équipe vient des événements `agent.hired`. Sinon, de l'équipe prête `team`. */
   roster: z.enum(['template', 'journal']).optional(),
   /** Espace métier, si différent de celui de l'équipe prête. */

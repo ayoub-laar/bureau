@@ -1,11 +1,11 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
 import { classify, defaultLevel, hasSecret, maskKeys, redact, rosterOf, type Company } from '@bureau/shared';
 import { Engine, MAX_CALLS } from '../engine.ts';
 import { parseResults, publicUrl, sharpSearchArgs, WebConnector, PAGE, bundledSearch } from '../connectors/web.ts';
-import type { McpLink, UpstreamTool } from '../connectors/local-mcp.ts';
+import { LocalMcp, type McpLink, type UpstreamTool } from '../connectors/local-mcp.ts';
 import { Vault } from '../vault.ts';
 import { openGateway } from '../gateway.ts';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -125,11 +125,14 @@ it('la recherche normale tombe : Claude prend le relais, puis elle est réessay�
   await web.check();
   expect(web.card()).toMatchObject({ state: 'disponible', detail: expect.stringMatching(/secours/) });
   expect(web.usable()).toBe(true);
+  expect(web.usable(false)).toBe(false);
+  expect(web.card(false).state).toBe('indisponible');
   broken = false;
   now += 11 * 60000;
   web.usable();
   await web.check();
   expect(web.card()).toMatchObject({ state: 'disponible', detail: undefined });
+  expect(web.usable(false)).toBe(true);
 });
 
 it('n’est disponible qu’après un essai réussi, et se coupe si ses outils changent', async () => {
@@ -152,6 +155,45 @@ it('n’est disponible qu’après un essai réussi, et se coupe si ses outils c
   );
   await down.check();
   expect(down.card()).toMatchObject({ state: 'indisponible', detail: 'Le service de recherche ne répond pas.' });
+});
+
+/** Un petit serveur MCP : chaque démarrage écrit son numéro de processus, chaque réponse prend son temps. */
+const SLOW_MCP = `
+const { appendFileSync } = require('node:fs');
+appendFileSync(process.argv[1], process.pid + '\\n');
+const tools = ['search', 'fetch'].map((name) => ({ name, inputSchema: { type: 'object' }, annotations: { readOnlyHint: true } }));
+require('node:readline').createInterface({ input: process.stdin }).on('line', (line) => {
+  const m = JSON.parse(line);
+  const result = m.method === 'initialize' ? { protocolVersion: m.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: 'lent', version: '1' } }
+    : m.method === 'tools/list' ? { tools } : { content: [] };
+  if (m.id !== undefined) setTimeout(() => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: m.id, result }) + '\\n'), 250);
+});
+setInterval(() => {}, 1000);
+`;
+// L'arrêt tombe pendant le démarrage du programme, puis pendant la liste de ses outils.
+it.each([120, 420])('arrêt du moteur %s ms après le lancement de la recherche : aucun programme ne reste ni ne redémarre', async (delay) => {
+  const dir = mkdtempSync(join(tmpdir(), 'bureau-arret-'));
+  const pids = join(dir, 'pids');
+  const fallback = vi.fn(() => undefined);
+  const web = new WebConnector(new LocalMcp({ command: process.execPath, args: ['-e', SLOW_MCP, pids] }), undefined, fallback);
+  const check = web.check();
+  while (!existsSync(pids)) await new Promise((r) => setTimeout(r, 10));
+  await new Promise((r) => setTimeout(r, delay));
+  await web.close();
+  await check;
+  const started = readFileSync(pids, 'utf8').trim().split('\n').map(Number);
+  const alive = started.filter((pid) => {
+    try {
+      return process.kill(pid, 0);
+    } catch {
+      return false;
+    }
+  });
+  alive.forEach((pid) => process.kill(pid, 'SIGKILL'));
+  rmSync(dir, { recursive: true, force: true });
+  expect(started).toHaveLength(1);
+  expect(alive).toEqual([]);
+  expect(fallback).not.toHaveBeenCalled();
 });
 
 it('rend la page comme une donnée non fiable, coupée, sans clé, avec la suite à demander', async () => {

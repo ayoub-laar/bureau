@@ -247,6 +247,20 @@ it('la direction sans modèle attend une réponse, puis reprend là où elle en 
   expect(new Set(run.mock.calls.slice(1).map(([c]) => c.agent.id)).size).toBeGreaterThan(1);
   expect(asks(e)).toHaveLength(1);
 });
+it('un modèle GPT hors abonnement propose un autre GPT et attend l’accord', async () => {
+  const { e, run, steps } = setup((c) => {
+    if (c.agent.model === 'astra') throw new Error('model');
+    return normal(c);
+  });
+  e.command({ type: 'member', member: { ...e.office.members[nora]!, model: 'astra' } });
+  await steps(5);
+  expect(run).toHaveBeenCalledOnce();
+  const request = e.office.agents[nora]!.request!;
+  expect(JSON.stringify(request)).not.toContain('Claude');
+  e.command({ type: 'reply', requestId: request.id, text: 'Passer sur GPT Sol' });
+  await steps(2);
+  expect(run.mock.calls[1]![0].agent).toMatchObject({ model: 'sol', lead: true });
+});
 it('redémarrage pendant un tour incertain, sans double exécution', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'bureau-test-'));
   const file = join(dir, 'journal.sqlite');

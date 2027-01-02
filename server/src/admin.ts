@@ -22,13 +22,13 @@ export function adminPrompt(f: StructureFigures, today: string) {
   });
 }
 
-export async function adminNote(f: StructureFigures, provider: Provider, today: string, signal = new AbortController().signal) {
+export async function adminNote(f: StructureFigures, provider: Provider, today: string, agent = ADMIN_MEMBER, signal = new AbortController().signal) {
   let usage: Usage | undefined;
   const prompt = adminPrompt(f, today);
   if (hasSecret(prompt)) throw new Error('Contexte invalide');
   const raw = await provider.run({
     company: f.structure.name,
-    agent: ADMIN_MEMBER,
+    agent,
     turn: 'admin',
     effort: 'medium',
     prompt,

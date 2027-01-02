@@ -3,6 +3,17 @@
  * on la modifie, ou on compose la sienne (étape 3). Tout est en données.
  */
 export type Provider = 'claude' | 'gpt';
+export const PROVIDER_NAMES = { claude: 'Claude', gpt: 'ChatGPT' };
+export type Subscriptions = Record<Provider, boolean>;
+
+/** Un seul compte disponible, ou les deux pour une équipe mixte. */
+export function singleProvider({ claude, gpt }: Subscriptions): Provider | undefined {
+  return claude === gpt ? undefined : gpt ? 'gpt' : 'claude';
+}
+
+export function subscriptionNames(providers: Provider[]) {
+  return (['claude', 'gpt'] as const).filter((p) => providers.includes(p)).map((p) => PROVIDER_NAMES[p]).join(' et ');
+}
 /** Niveau d'un modèle : les équipes mêlent les niveaux selon le poste. */
 export type ModelLevel = 'expert' | 'standard' | 'leger';
 
@@ -42,8 +53,20 @@ export const MODEL_INFO: Record<ModelFamily, ModelInfo> = {
   terra: { provider: 'gpt', level: 'standard', label: 'GPT Terra', full: 'GPT-6.1 Terra', id: 'gpt-6.1-terra' },
   luna: { provider: 'gpt', level: 'leger', label: 'GPT Luna', full: 'GPT-6 Luna', id: 'gpt-6-luna' },
 };
-/** Modèle proposé quand l'abonnement Claude ne comprend pas celui d'un employé. */
-export const CLAUDE_FALLBACK = { fable: 'opus', opus: 'sonnet', sonnet: 'haiku', haiku: 'sonnet' } as const satisfies Partial<Record<ModelFamily, ModelFamily>>;
+/** À la création et lors d'une proposition, conserver le niveau du poste et les choix déjà compatibles. */
+export function fitModel<T extends { model: ModelFamily }>(member: T, only?: Provider): T {
+  const { provider, level } = MODEL_INFO[member.model];
+  if (!only || provider === only) return member;
+  const model = only === 'gpt'
+    ? ({ expert: 'astra', standard: 'sol', leger: 'luna' } as const)[level]
+    : ({ expert: 'opus', standard: 'sonnet', leger: 'haiku' } as const)[level];
+  return { ...member, model };
+}
+/** Un modèle du même abonnement, à valider par l'actionnaire. */
+export const MODEL_FALLBACK: Record<ModelFamily, ModelFamily> = {
+  fable: 'opus', opus: 'sonnet', sonnet: 'haiku', haiku: 'sonnet',
+  astra: 'sol', terra: 'sol', sol: 'luna', luna: 'sol',
+};
 export type HairStyle = 'bob' | 'curly' | 'bun' | 'cap' | 'puffs' | 'short' | 'long';
 export type TopStyle = 'blazer' | 'hoodie' | 'sweater' | 'shirt' | 'cardigan';
 export type Accessory = 'glasses' | 'headphones' | 'earrings' | 'lanyard' | null;

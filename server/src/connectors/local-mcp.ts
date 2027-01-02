@@ -17,6 +17,8 @@ export interface McpLink {
   tools(): Promise<UpstreamTool[]>;
   call(name: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<string>;
   close(): Promise<void>;
+  /** Arrêt du moteur : ferme tout de suite, et rien ne redémarre ensuite. */
+  stop?(): Promise<void>;
 }
 
 /** Environnement minimal : le serveur ne reçoit aucune clé du Mac. */
@@ -44,6 +46,8 @@ export interface LocalSpec {
 }
 export class LocalMcp implements McpLink {
   private client?: Promise<Client>;
+  private transport?: StdioClientTransport;
+  private stopped = false;
   readonly spec: LocalSpec;
   private timeout: number;
   constructor(spec: LocalSpec, timeout = 40000) {
@@ -52,8 +56,10 @@ export class LocalMcp implements McpLink {
   }
 
   private connect() {
+    if (this.stopped) return Promise.reject(new Error('Service arrêté'));
     this.client ??= (async () => {
       const transport = new StdioClientTransport({ command: this.spec.command, args: this.spec.args, env: this.spec.env ?? environment(), cwd: this.spec.cwd, stderr: 'ignore' });
+      this.transport = transport;
       const client = new Client({ name: 'bureau', version: '1.0.0' });
       transport.onclose = () => {
         this.client = undefined;
@@ -79,6 +85,13 @@ export class LocalMcp implements McpLink {
       .join('\n');
     if (r.isError) throw new ToolError(text.slice(0, 200) || 'Erreur du service');
     return text;
+  }
+
+  /** Sans attendre la fin d'un démarrage ni d'une vérification : sinon celle-ci relançait le programme, et le moteur ne s'arrêtait jamais. */
+  async stop() {
+    this.stopped = true;
+    await this.transport?.close().catch(() => undefined);
+    await this.close();
   }
 
   async close() {

@@ -4,15 +4,20 @@ import { createRequire } from 'node:module';
 import { release } from 'node:os';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright';
+import { PROVIDER_NAMES, type Provider } from '@bureau/shared';
+import { codexBinary, codexEnvironment } from './codex.ts';
 import { claudeBinary, claudeEnvironment } from './claude.ts';
 
 /**
  * Premier lancement : ce qui manque pour que l'équipe travaille, et comment l'obtenir sans
- * terminal. Aucun identifiant ne passe par Bureau : la connexion se fait sur la page d'Anthropic.
+ * terminal. Aucun identifiant ne passe par Bureau : chaque fournisseur ouvre sa page de connexion.
  */
 export interface SetupState {
   /** `null` : abonnement connecté. Sinon, ce qui manque. */
   claude: string | null;
+  gpt: string | null;
+  connecting?: Provider;
+  loginError?: string;
   login: 'non' | 'en-cours';
   browser: 'pret' | 'absent' | 'installation' | 'echec';
   progress?: number;
@@ -25,54 +30,93 @@ export interface SetupState {
 export const browserPlatform = (darwin = release(), arch: string = process.arch) =>
   darwin.startsWith('22.') ? { PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: 'mac14' + (arch === 'arm64' ? '-arm64' : '') } : {};
 
+function startLogin(provider: Provider) {
+  // Les deux programmes reçoivent eux-mêmes le retour dans le navigateur. Aucune sortie ni URL journalisée.
+  return provider === 'gpt'
+    ? spawn(codexBinary(), ['login'], { env: codexEnvironment(), stdio: 'ignore' })
+    : spawn(claudeBinary(), ['auth', 'login', '--claudeai'], { env: claudeEnvironment(), stdio: 'ignore' });
+}
+
+type Checks = Record<Provider, () => Promise<string | null>>;
+
 export class Setup {
-  private check: () => Promise<string | null>;
-  private claude: string | null = 'Vérification…';
-  private at = 0;
-  private login?: ReturnType<typeof spawn>;
+  private checks: Checks;
+  private startLogin: typeof startLogin;
+  private status: Record<Provider, string | null> = { claude: 'Vérification…', gpt: 'Vérification…' };
+  private at = { claude: 0, gpt: 0 };
+  private pending: Partial<Record<Provider, Promise<void>>> = {};
+  private login?: { provider: Provider; proc: ReturnType<typeof spawn> };
+  private loginError?: string;
   private installing = false;
   private failed = false;
   private progress = 0;
-  constructor(check: () => Promise<string | null>) {
-    this.check = check;
+  constructor(checks: Checks, login = startLogin) {
+    this.checks = checks;
+    this.startLogin = login;
   }
-  /** Relu au plus toutes les dix secondes, et tout de suite pendant une connexion. */
-  async refresh(force = false) {
-    if (force || this.login || (this.claude && Date.now() - this.at > 10000) || Date.now() - this.at > 300000) {
-      this.at = Date.now();
-      this.claude = await this.check().catch(() => 'Abonnement Claude impossible à vérifier.');
+
+  /** Un contrôle en cours est partagé par les écrans. Après connexion, relire même si un ancien contrôle finit. */
+  private async refreshOne(provider: Provider, force = false): Promise<void> {
+    if (this.pending[provider]) {
+      await this.pending[provider];
+      if (!force) return;
     }
-    return this.claude;
+    const age = Date.now() - this.at[provider];
+    if (!force && age < (this.status[provider] === null ? 300000 : 10000)) return;
+    this.pending[provider] = this.checks[provider]()
+      .catch(() => 'Abonnement ' + PROVIDER_NAMES[provider] + ' impossible à vérifier.')
+      .then((result) => {
+        this.status[provider] = result;
+        this.at[provider] = Date.now();
+        delete this.pending[provider];
+      });
+    await this.pending[provider];
   }
-  /** Ce que l'écran Moteur affiche quand l'abonnement manque. */
-  get connection() {
-    return this.claude;
+  async refresh() {
+    await Promise.all([this.refreshOne('claude'), this.refreshOne('gpt')]);
+  }
+  connection(provider: Provider) {
+    return this.status[provider];
   }
   async state(): Promise<SetupState> {
     await this.refresh();
     return {
-      claude: this.claude,
+      ...this.status,
       login: this.login ? 'en-cours' : 'non',
+      connecting: this.login?.provider,
+      loginError: this.loginError,
       browser: this.installing ? 'installation' : existsSync(chromium.executablePath()) ? 'pret' : this.failed ? 'echec' : 'absent',
       progress: this.installing ? this.progress : undefined,
     };
   }
 
-  /** Claude ouvre lui-même la page d'Anthropic et reçoit le retour. Bureau ne voit ni adresse, ni code. */
-  connectClaude() {
-    if (this.login) return;
-    const proc = (this.login = spawn(claudeBinary(), ['auth', 'login', '--claudeai'], { env: claudeEnvironment(), stdio: 'ignore' }));
+  connect(provider: Provider) {
+    if (this.login || this.status[provider] === null) return;
+    this.loginError = undefined;
+    let proc: ReturnType<typeof spawn>;
+    try {
+      proc = this.startLogin(provider);
+    } catch {
+      this.loginError = 'Connexion à ' + PROVIDER_NAMES[provider] + ' impossible. Réinstalle Bureau.';
+      return;
+    }
+    this.login = { provider, proc };
     const timer = setTimeout(() => proc.kill(), 10 * 60000);
-    const end = () => {
+    const end = async () => {
       clearTimeout(timer);
+      if (this.login?.proc !== proc) return;
+      await this.refreshOne(provider, true);
+      if (this.login?.proc !== proc) return;
       this.login = undefined;
-      void this.refresh(true);
+      if (this.status[provider]) this.loginError = this.status[provider] + ' Réessaie la connexion.';
     };
     proc.once('exit', end);
     proc.once('error', end);
   }
   cancelLogin() {
-    this.login?.kill();
+    this.login?.proc.kill();
+    this.login = undefined;
+    this.loginError = undefined;
   }
 
   /** Le Chromium de l'équipe, à part de celui de l'utilisateur. Téléchargé une fois, par Playwright. */
@@ -99,6 +143,6 @@ export class Setup {
     proc.once('error', end);
   }
   close() {
-    this.login?.kill();
+    this.cancelLogin();
   }
 }

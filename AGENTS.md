@@ -23,6 +23,11 @@ Bureau montre en 3D une entreprise dont tous les employés sont des agents IA. A
 
 Le code est public. Aucun secret, e-mail, nom de tiers, société ou détail de vie privée dans un fichier suivi, un message de commit ou une capture. `main` local garde l’historique complet et ne se pousse jamais tel quel : `npm run pousser -- "message"` contrôle le contenu, puis envoie un instantané.
 
+- **`npm run pousser` est la seule façon d’envoyer du code.** Jamais de `git push` : ni branche, ni tag, ni `--all` ou `--mirror`, ni vers une adresse écrite à la main. Les branches et les références locales contiennent le même historique privé que `main`.
+- L’adresse d’envoi d’`origin` est volontairement invalide. Ne pas la « réparer ».
+- Si le contrôle refuse l’envoi, corriger le contenu. Ne pas contourner le script, ni retirer un motif de `.prive`.
+- La règle vaut aussi pour tout ce qui est publié hors du code : notes de version, fichiers joints, tickets, captures et vidéos.
+
 ## Règles de travail
 
 Elles viennent de la section « Consignes pour l'agent de développement » du cahier des charges.

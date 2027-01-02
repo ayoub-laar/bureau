@@ -45,6 +45,7 @@ Les deux polices sont embarquées via les paquets `@fontsource/fredoka` et `@fon
 | electron-updater (mises à jour), electron-builder (construction) | MIT |
 | Electron (client Mac) | MIT |
 | Claude Agent SDK | Conditions d’Anthropic, voir le [paquet](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk) |
+| [Codex](https://github.com/openai/codex), son SDK et son hôte d’outils | Apache-2.0 |
 | Prettier (développement seulement) | MIT |
 
 ## Programmes livrés avec l’app

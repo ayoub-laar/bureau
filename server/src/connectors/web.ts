@@ -131,17 +131,20 @@ export class WebConnector {
   /** La recherche normale : livrée avec l'app, ou dans son conteneur en développement. */
   private primary: McpLink;
   /** En secours seulement : l'outil de Claude, plus limité, le temps que la recherche normale revienne. */
-  private fallback?: () => McpLink;
+  private fallback?: () => McpLink | undefined;
   private rescued = false;
+  private closed = false;
 
-  constructor(link?: McpLink, now = Date.now, fallback?: () => McpLink) {
+  constructor(link?: McpLink, now = Date.now, fallback?: () => McpLink | undefined) {
     this.fallback = fallback;
     this.now = now;
     const container = 'bureau-web-' + process.pid;
     this.link = this.primary = link ?? new LocalMcp({ command: 'docker', args: sharpSearchArgs(container), container });
   }
 
-  card(): ServiceCard {
+  card(allowClaude = true): ServiceCard {
+    if (this.rescued && !allowClaude)
+      return { id: this.id, name: this.name, description: this.description, state: 'indisponible', detail: 'Recherche web momentanément indisponible.' };
     return { id: this.id, name: this.name, description: this.description, state: this.state, detail: this.detail };
   }
 
@@ -154,17 +157,19 @@ export class WebConnector {
     return this.checking;
   }
   /** Proposée à un tour seulement si disponible. Une panne relance une vérification, au plus par minute. */
-  usable() {
+  usable(allowClaude = true) {
     const since = this.now() - this.checkedAt;
     if ((this.state === 'indisponible' && since > 60000) || (this.rescued && since > 10 * 60000)) void this.check();
-    return this.state === 'disponible';
+    return this.state === 'disponible' && (!this.rescued || allowClaude);
   }
 
   private async verify() {
     const fail = (detail: string) => {
-      if (this.fallback) {
+      if (this.closed) return;
+      const rescue = this.fallback?.();
+      if (rescue) {
         // Aucun essai de recherche ici : il consommerait l'abonnement à chaque vérification.
-        this.link = this.fallback();
+        this.link = rescue;
         this.rescued = true;
         this.state = 'disponible';
         this.detail = 'Recherche de secours par Claude, plus limitée. ' + detail;
@@ -265,7 +270,10 @@ export class WebConnector {
     }
   }
 
-  close() {
-    return this.link.close();
+  /** Seulement à l'arrêt du moteur. */
+  async close() {
+    this.closed = true;
+    await (this.primary.stop?.() ?? this.primary.close());
+    if (this.link !== this.primary) await this.link.close();
   }
 }

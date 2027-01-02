@@ -37,7 +37,7 @@ afterEach(() => {
 });
 
 type Script = (c: Call, n: number) => unknown;
-function setup(script: Script, members = suggestTeam({ type: 'boutique', stage: 'existant' }).slice(0, 1), mode: Creation['teamMode'] = 'directeur') {
+function setup(script: Script, members = suggestTeam({ type: 'boutique', stage: 'existant' }).slice(0, 1), mode: Creation['teamMode'] = 'directeur', only?: Creation['only']) {
   let now = Date.parse('2026-03-02T10:00:00+01:00');
   const calls: Call[] = [];
   const provider = {
@@ -61,6 +61,7 @@ function setup(script: Script, members = suggestTeam({ type: 'boutique', stage: 
     hours: { mode: 'journee', start: '09:00', priorities: '09:30', review: '17:00', days: [1, 2, 3, 4, 5, 6, 7] },
     access: [],
     teamMode: mode,
+    only,
     members,
     start: true,
   });
@@ -84,6 +85,15 @@ const founding =
         : speech;
 const staffingRequest = (e: Engine) =>
   e.events().findLast((x): x is BureauEvent & { type: 'approval.requested' } => x.type === 'approval.requested' && !!x.payload.staffing)!;
+
+it('sur ChatGPT seul, la fiche proposée, le quota estimé et la recrue validée restent sur GPT', async () => {
+  const { e, run } = setup(founding(), undefined, 'directeur', 'gpt');
+  await run();
+  const req = staffingRequest(e);
+  expect(req.payload.staffing).toMatchObject({ member: { model: 'luna' }, estimate: { provider: 'gpt' } });
+  e.command({ type: 'reply', requestId: req.payload.requestId, text: 'accepte', version: 1 });
+  expect(e.team.map((m) => m.model)).toEqual(['astra', 'luna']);
+});
 
 it('une embauche validée crée exactement un employé, sans accès ni plafond en plus', async () => {
   const { e, run, companies } = setup(founding());

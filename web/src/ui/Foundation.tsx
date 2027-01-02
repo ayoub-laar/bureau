@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Command, euros, hasSecret, longDate, MODEL_INFO, type Charter, type Company, type Structure } from '@bureau/shared';
+import { Command, deadlineOk, euros, hasSecret, lastDeadline, longDate, MODEL_INFO, providerOf, PROVIDER_NAMES, subscriptionNames, type Charter, type Company, type Structure } from '@bureau/shared';
 import { switchCompany, useJournal } from '../journal/store.ts';
 import { useBureau } from '../store.ts';
 import { loadAccueil, useAccueil } from './Accueil.tsx';
@@ -77,7 +77,7 @@ export function FoundationStatus() {
             {failure && (
               <button
                 className="chip primary"
-                disabled={busy || !!s.paused || !!s.limits.claude}
+                disabled={busy || !!s.paused || !lead || !!s.limits[providerOf(lead)]}
                 onClick={() => void submit({ type: 'retryFoundation', failureId: failure.id })}
               >
                 Réessayer
@@ -130,7 +130,7 @@ export function CharterSheet({ charter: ch, company }: { charter: Charter; compa
   const hours = choice.hours;
   const structure = structures.find((st) => st.id === choice.structureId);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
-  const expired = choice.deadline <= today;
+  const badDeadline = !deadlineOk(choice.deadline, today);
   useEffect(() => {
     if (!active || structuresOpen) return;
     const controller = new AbortController();
@@ -211,7 +211,7 @@ export function CharterSheet({ charter: ch, company }: { charter: Charter; compa
               </label>
               <label>
                 Échéance
-                <input type="date" value={choice.deadline} min={today} onChange={(e) => keep({ deadline: e.target.value })} />
+                <input type="date" value={choice.deadline} min={today} max={lastDeadline(today)} onChange={(e) => keep({ deadline: e.target.value })} />
               </label>
             </div>
           ) : (
@@ -364,7 +364,7 @@ export function CharterSheet({ charter: ch, company }: { charter: Charter; compa
                   Retour
                 </button>
                 <button className="chip primary" disabled={busy || !comment.trim() || !!s.paused} onClick={() => answer('revise')}>
-                  Envoyer · 1 tour Claude
+                  Envoyer · 1 tour {PROVIDER_NAMES[providerOf(lead)]}
                 </button>
               </div>
             </>
@@ -382,18 +382,16 @@ export function CharterSheet({ charter: ch, company }: { charter: Charter; compa
               )}
               <p>
                 Ton accord lance la journée sur{' '}
-                {ch.team.some((t) => choice.team.includes(t.member.id) && MODEL_INFO[t.member.model].provider === 'gpt')
-                  ? 'Claude et ChatGPT'
-                  : 'Claude'}
+                {subscriptionNames([providerOf(lead), ...ch.team.filter((t) => choice.team.includes(t.member.id)).map((t) => providerOf(t.member))])}
                 . Aucun accès ni aucune dépense accordés.
               </p>
-              {(expired || s.paused) && (
-                <p role="alert">{expired ? 'Choisis une échéance future.' : 'Reprends le moteur avant de valider.'}</p>
+              {(badDeadline || s.paused) && (
+                <p role="alert">{badDeadline ? 'Choisis une échéance future, dans les cinq ans.' : 'Reprends le moteur avant de valider.'}</p>
               )}
               <div>
                 <button
                   className="chip primary"
-                  disabled={busy || expired || !!s.paused || !structure || unavailable}
+                  disabled={busy || badDeadline || !!s.paused || !structure || unavailable}
                   onClick={() => answer(different ? 'modifie' : 'accepte')}
                 >
                   {different ? 'Valider ma version' : 'Accepter'}

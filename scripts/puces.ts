@@ -3,11 +3,25 @@
  * Chaque Mac installé lit le même `latest-mac.yml` et y choisit son archive : celle dont le nom
  * contient « arm64 » sur une puce Apple, l'autre sur un Mac Intel (electron-updater, `MacUpdater`).
  */
-import { closeSync, openSync, readdirSync, readSync } from 'node:fs';
+import { accessSync, closeSync, constants, cpSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 
 export type Puce = 'x64' | 'arm64';
 export const PUCES: Puce[] = ['x64', 'arm64'];
+
+/** Codex et son hôte d'outils, sans les bibliothèques de conversation vocale inutilisées. */
+export function copyCodex(source: string, app: string, arch: Puce, wrapper: string) {
+  const triple = (arch === 'arm64' ? 'aarch64' : 'x86_64') + '-apple-darwin';
+  const vendor = join(source, 'node_modules/@openai/codex-darwin-' + arch, 'vendor', triple);
+  for (const path of ['codex-package.json', 'bin/codex', 'bin/codex-code-mode-host'])
+    cpSync(join(vendor, path), join(app, 'server/codex', path));
+  cpSync(wrapper, join(app, 'server/bin/codex-bureau.sh'));
+}
+
+export function verifyCodex(app: string) {
+  for (const file of ['bin/codex-bureau.sh', 'codex/bin/codex', 'codex/bin/codex-code-mode-host'])
+    accessSync(join(app, 'server', file), constants.X_OK);
+}
 
 /** Réunit les deux fichiers de version. L'archive Intel reste en tête : c'est elle que décrit `path`. */
 export function mergeManifests(intel: string, apple: string) {

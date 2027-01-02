@@ -13,6 +13,10 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'lo
 /** « 30 juin 2027 », à partir d'une date `AAAA-MM-JJ`. */
 export const longDate = (day: string) => dateFormat.format(new Date(day + 'T12:00:00Z'));
 
+/** Dernière échéance acceptée à la fondation : cinq ans. Au-delà, c'est une erreur de saisie ou de modèle. */
+export const lastDeadline = (today: string) => `${Number(today.slice(0, 4)) + 5}-12-31`;
+export const deadlineOk = (day: string, today: string) => day > today && day <= lastDeadline(today);
+
 /** L'objectif verrouillé à la fondation, à partir de la cible et de l'échéance validées. */
 export function objectiveOf(c: Pick<Charter, 'target' | 'deadline'>): Objective {
   return {

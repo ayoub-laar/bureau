@@ -32,11 +32,8 @@ const auth =
 if (auth !== undefined && auth.length < 16) throw new Error('Configuration d’accès invalide');
 const claude = new Claude();
 const codex = new Codex();
-const setup = new Setup(() => claude.check());
-// L'app installée ne livre pas Codex : les employés GPT y viendront plus tard.
-const [connection, gptConnection] = await Promise.all([setup.refresh(), codex.check().catch(() => 'ChatGPT n’est pas disponible dans cette version.')]);
-if (connection) console.warn(connection);
-if (gptConnection) console.warn(gptConnection);
+const setup = new Setup({ claude: () => claude.check(), gpt: () => codex.check() });
+await setup.refresh();
 const PORT = Number(process.env.PORT ?? 8787);
 const webDist = fileURLToPath(new URL('../../web/dist/', import.meta.url));
 
@@ -51,7 +48,9 @@ if (essai) console.warn('Essai sans modèle : réponses écrites d’avance, auc
 const search = essai
   ? null
   : bundledSearch(process.env.BUREAU_RECHERCHE ?? fileURLToPath(new URL(`../../build/recherche-${process.arch}`, import.meta.url)), dir + 'recherche');
-const web = essai ? undefined : new WebConnector(search ? new LocalMcp(search) : undefined, undefined, () => new ClaudeWeb());
+const web = essai ? undefined : new WebConnector(search ? new LocalMcp(search) : undefined, undefined, () =>
+  setup.connection('claude') === null ? new ClaudeWeb() : undefined,
+);
 void web?.check();
 // Une nouvelle version copie les données avant de les ouvrir. Sans copie possible, elle ne démarre pas.
 const { from, backup } = prepareData(dir, version);
@@ -61,13 +60,14 @@ const companies = new Companies({
   demo,
   provider: essai ? new Essai() : { claude, gpt: codex },
   web,
-  gpt: () => !gptConnection,
+  claude: () => setup.connection('claude') === null || (essai && setup.connection('gpt') !== null),
+  gpt: () => setup.connection('gpt') === null,
   // Le coffre est créé au premier secret : la clé principale reste dans le trousseau du Mac.
   vault: new Vault(dir + 'coffre.sqlite'),
   // Navigateur piloté, sur le Mac. En essai, il n'ouvre qu'une page publique fixe et ce qu'Ayoub y fait.
   browsers: true,
 });
-const app = await buildApp(companies, { auth, domain: process.env.BUREAU_TAILSCALE, version, setup, connection: () => (essai ? null : setup.connection), gptConnection });
+const app = await buildApp(companies, { auth, domain: process.env.BUREAU_TAILSCALE, version, setup });
 
 app.get('/api/comparison', async () => {
   const path = dir + 'comparaison.json';
@@ -93,4 +93,6 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const)
     companies.shutdown();
     setup.close();
     void app.close();
+    // Les journaux sont fermés : un programme qui traîne ne doit pas laisser un moteur actif derrière l'app.
+    setTimeout(() => process.exit(0), 5000).unref();
   });

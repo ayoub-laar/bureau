@@ -1,4 +1,4 @@
-import { hasSecret, type BureauEvent, type Company, type OfficeState, type TeamMember } from '@bureau/shared';
+import { hasSecret, MODEL_INFO, type BureauEvent, type Company, type OfficeState, type TeamMember } from '@bureau/shared';
 
 /** Part du contexte réservée au jour 0 : assez pour s'en servir, sans écraser le reste. */
 export const MAX_DAY_ZERO = 8000;
@@ -129,6 +129,9 @@ export function context(
     comptes_existants: company?.access?.length ? company.access : undefined,
     jour0,
     equipe: team.map((m) => [m.id, m.name, m.role]),
+    modeles_recrutement: agent.id === office.leadId && company?.only
+      ? Object.entries(MODEL_INFO).filter(([, m]) => m.provider === company.only).map(([id]) => id)
+      : undefined,
     fiche: [agent.id, agent.mission, agent.temperament],
     interdits:
       'Aucune dépense, promesse ou publication. Aucun prix, accord ou historique inventé. Respecte tes promesses. Ne garde rien d’impayé. Aucune réclamation sans suite.',

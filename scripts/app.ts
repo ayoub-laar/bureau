@@ -13,7 +13,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { fileURLToPath } from 'node:url';
 import { rolldown } from 'rolldown';
 import { build, Platform, type Arch } from 'electron-builder';
-import { wrongBinaries } from './puces.ts';
+import { copyCodex, verifyCodex, wrongBinaries } from './puces.ts';
 import { buildSearch } from './recherche.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -63,8 +63,14 @@ writeFileSync(
     2,
   ),
 );
-// L'exécutable de Claude est propre à chaque puce : on installe celui du Mac visé, pas du nôtre.
-run('npm', ['install', '--omit=dev', '--no-audit', '--no-fund', '--ignore-scripts', '--os=darwin', '--cpu=' + arch], stage);
+// Les deux SDK lancent des programmes natifs. Le SDK Codex est dans le bundle, ses exécutables
+// viennent du paquet de la même version, installé à part pour la puce visée.
+const install = ['install', '--omit=dev', '--no-audit', '--no-fund', '--ignore-scripts', '--os=darwin', '--cpu=' + arch];
+run('npm', install, stage);
+const codexDir = `${root}build/codex-${arch}`;
+run('npm', [...install, '--prefix', codexDir, '--no-save', '@openai/codex@' + installed('@openai/codex')]);
+copyCodex(codexDir, stage, arch, root + 'server/bin/codex-bureau.sh');
+cpSync(root + 'node_modules/@openai/codex-sdk/LICENSE', stage + 'server/codex/LICENSE');
 
 const search = await buildSearch(arch);
 
@@ -90,12 +96,13 @@ await build({
     productName: 'Bureau',
     directories: { app: stage, output: root + 'build/versions-' + arch + (flag('essai') ? '-essai' : ''), buildResources: root + 'desktop' },
     electronVersion: installed('electron'),
-    // Fichiers en clair : l'exécutable de Claude et Playwright se lancent depuis le disque.
+    // Fichiers en clair : Codex, Claude et Playwright se lancent depuis le disque.
     asar: false,
     npmRebuild: false,
     // Copiée telle quelle avant la signature : les filtres d'electron-builder écarteraient le Python compilé.
     afterPack: async ({ appOutDir }) => {
       cpSync(search, appOutDir + '/Bureau.app/Contents/Resources/recherche', { recursive: true, verbatimSymlinks: true });
+      verifyCodex(appOutDir + '/Bureau.app/Contents/Resources/app');
       const wrong = wrongBinaries(appOutDir + '/Bureau.app', arch);
       if (wrong.length) throw new Error(`Ces programmes ne tournent pas sur ${arch} :\n` + wrong.join('\n'));
     },

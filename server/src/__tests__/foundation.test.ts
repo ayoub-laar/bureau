@@ -2,13 +2,13 @@ import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
-import { officeAt, REVENUE_METRIC, type Answer, type Command, type Guided } from '@bureau/shared';
+import { castOf, officeAt, providerOf, REVENUE_METRIC, type Answer, type Command, type Guided } from '@bureau/shared';
 import { Companies } from '../companies.ts';
 import { DemoEngine } from '../demo.ts';
 import { Essai } from '../essai.ts';
 import { buildApp } from '../app.ts';
-import type { Call, Provider } from '../provider.ts';
-import type { Engine } from '../engine.ts';
+import type { Call } from '../provider.ts';
+import type { Engine, Providers } from '../engine.ts';
 
 const idea: Guided = { guided: true, type: 'saas', stage: 'nouveau', pitch: 'Un outil pour les relances des architectes.' };
 const existing: Guided = {
@@ -36,7 +36,7 @@ afterEach(() => {
   for (const f of cleanup.splice(0)) f();
 });
 
-function setup(provider?: Provider) {
+function setup(provider?: Providers) {
   let now = Date.parse('2026-12-21T10:00:00+01:00');
   const dir = mkdtempSync(join(tmpdir(), 'bureau-fondation-')) + '/';
   const demo = new DemoEngine();
@@ -93,6 +93,88 @@ function answer(e: Engine) {
   };
   return command;
 }
+
+it.each([false, true])('ChatGPT seul, avec ou sans autre compte connecté (%s) : du contrôle à la première journée', async (both) => {
+  const claude = { check: vi.fn(), checkFoundation: vi.fn(), run: vi.fn() };
+  const gpt = {
+    check: async () => null,
+    checkFoundation: vi.fn(async () => null),
+    run: vi.fn(async (c: Call) => {
+      if (c.turn === 'admin') return { note: 'Note de test.', alerts: [] };
+      if (c.turn === 'plan') return { text: 'Allons-y.', mood: 'content', to: [], proposal: null, ask_shareholder: null, convene: true, agenda: ['Produit'], order: ['agt_malik'], solo: null };
+      return plan;
+    }),
+  };
+  const { companies, create, tick, restart } = setup(both ? { claude, gpt } : { gpt });
+  const e = await create(both ? { ...idea, only: 'gpt' } : idea);
+  expect(e.company.only).toBe('gpt');
+  expect(e.company.founders?.[0]?.model).toBe('astra');
+  expect(gpt.checkFoundation).toHaveBeenCalledOnce();
+  await tick(e, 8);
+  expect(gpt.run).toHaveBeenCalledOnce();
+  expect(gpt.run.mock.calls[0]![0]).toMatchObject({ turn: 'found', agent: { model: 'astra' } });
+  expect(gpt.run.mock.calls[0]![0].prompt).toContain('GPT Astra');
+  expect(e.office.day).toBe('avant');
+  expect(e.office.charter?.team[0]?.member.model).toBe('astra');
+  e.command({ type: 'reply', requestId: answer(e).requestId, version: 1, text: 'revise', comment: 'Précise le délai.' });
+  await tick(e, 3);
+  expect(e.office.charter?.version).toBe(2);
+  e.command(answer(e));
+  await companies.adminNote(e.company.structureId!);
+  expect(gpt.run.mock.calls.at(-1)![0]).toMatchObject({ turn: 'admin', agent: { model: 'sol' } });
+  const next = restart(e.company.id);
+  await tick(next, 2);
+  expect(gpt.run.mock.calls.at(-1)![0]).toMatchObject({ turn: 'plan', agent: { model: 'astra' } });
+  expect(next.team.map(providerOf)).toEqual(['gpt', 'gpt']);
+  expect(castOf(next.company, next.events()).map(providerOf)).toEqual(['gpt', 'gpt', 'gpt']);
+  expect(claude.checkFoundation).not.toHaveBeenCalled();
+  expect(claude.run).not.toHaveBeenCalled();
+});
+
+it('ne bascule pas une note administrative sur Claude après déconnexion de ChatGPT', async () => {
+  const claude = { check: vi.fn(), checkFoundation: vi.fn(), run: vi.fn() };
+  const gpt = { check: vi.fn(), checkFoundation: async () => null, run: vi.fn(async () => plan) };
+  const providers: Providers = { claude, gpt };
+  const { companies, create, tick } = setup(providers);
+  const e = await create({ ...idea, only: 'gpt' });
+  await tick(e, 8);
+  e.command(answer(e));
+  delete providers.gpt;
+  await expect(companies.adminNote(e.company.structureId!)).rejects.toThrow('ChatGPT indisponible');
+  expect(claude.run).not.toHaveBeenCalled();
+});
+
+it('ne bascule pas sur un autre abonnement si celui choisi est absent ou épuisé', async () => {
+  const claude = { check: vi.fn(), checkFoundation: vi.fn(), run: vi.fn() };
+  const gpt = { check: vi.fn(), checkFoundation: async () => 'Quota ChatGPT épuisé.', run: vi.fn() };
+  for (const providers of [{ claude }, { claude, gpt }, {}]) {
+    const { companies } = setup(providers);
+    await expect(companies.foundGuided({ ...idea, only: 'gpt' })).rejects.toThrow(/ChatGPT/);
+    expect(companies.real()).toHaveLength(0);
+    expect(companies.registry.structures()).toHaveLength(1);
+  }
+  expect(claude.checkFoundation).not.toHaveBeenCalled();
+  expect(gpt.run).not.toHaveBeenCalled();
+});
+
+it('le quota de fondation GPT bloque la proposition et désigne le bon abonnement', async () => {
+  const { create, tick } = setup({
+    gpt: {
+      check: async () => null,
+      checkFoundation: async () => null,
+      run: async (c) => {
+        c.limit('session', '2026-12-21T11:00:00Z');
+        throw new Error('limit');
+      },
+    },
+  });
+  const e = await create();
+  await tick(e, 5);
+  expect(e.office.foundation?.failure?.cause).toContain('Quota ChatGPT');
+  expect(e.office.limits.gpt).toBeDefined();
+  expect(e.office.limits.claude).toBeUndefined();
+  expect(e.office.charter).toBeNull();
+});
 
 it.each([
   new Essai(),
@@ -179,6 +261,7 @@ it('une phrase suffit, la réunion attend sans journée, tâche, accès ni nouve
       { target: 0 },
       { deadline: '2027-02-31' },
       { deadline: '2025-01-01' },
+      { deadline: '3067-06-30' },
       { structureId: 'str_demo' },
       { access: ['Stripe'] },
       { name: 'Autre' },
@@ -392,11 +475,13 @@ it('répare le registre depuis la décision du journal si le serveur s’est arr
   expect(run).toHaveBeenCalledTimes(1);
 });
 
-it('aucune proposition de remplacement quand le tour renvoie des données confidentielles ou un poste inconnu', async () => {
+it('aucune proposition de remplacement quand le tour renvoie des données confidentielles, un poste inconnu ou une échéance absurde', async () => {
   const { create, tick, run } = setup();
   for (const bad of [
     { ...plan, why: 'mot de passe : confidentiel' },
     { ...plan, team: [{ ...plan.team[0], id: 'agt_inconnu' }] },
+    // Vu en vrai le 2 janvier 2027 : une année mal écrite par le modèle.
+    { ...plan, deadline: '3067-06-30' },
   ]) {
     const e = await create();
     run.mockResolvedValueOnce(bad);
@@ -406,5 +491,5 @@ it('aucune proposition de remplacement quand le tour renvoie des données confid
     expect(JSON.stringify(e.events())).not.toContain('confidentiel');
     expect(e.office.requests).toEqual({});
   }
-  expect(run).toHaveBeenCalledTimes(2);
+  expect(run).toHaveBeenCalledTimes(3);
 });

@@ -10,7 +10,7 @@ import { useJournal } from '../journal/store.ts';
 import { restartDemo } from '../journal/live.ts';
 import { QuotaGauges } from './QuotaGauges.tsx';
 import { RequestsButton } from './Status.tsx';
-import { saveName, VersionSection } from './Depart.tsx';
+import { saveName, SubscriptionSettings, VersionSection } from './Depart.tsx';
 
 /**
  * Deux niveaux de réglages : l'écran de base ne garde que l'essentiel (company, quotas,
@@ -308,6 +308,7 @@ function SettingsPanel({ playing, onSoundClick }: SoundControls) {
           <p className="hint">La lumière suit l’heure du journal : l’heure de Paris en direct, l’heure rejouée en replay. Le curseur sert à essayer d’autres heures.</p>
         </section>
 
+        <SubscriptionSettings />
         <ShareholderSettings />
         <VersionSection />
         {company?.demo && <section className="demo-section">

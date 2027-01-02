@@ -131,6 +131,13 @@ it('refuse un résultat obtenu avec un outil interdit, une clé API ou du crédi
   await expect(forbidden.run(call())).rejects.toThrow('auth');
 });
 
+it('signale un modèle refusé par l’abonnement ChatGPT sans réessayer', async () => {
+  const run = vi.fn(async () => { throw new Error('The model is not supported when using Codex with a ChatGPT account.'); });
+  const codex = new Codex({ binary: fakeBinary(), readLimits: async () => free, start: () => ({ run }) });
+  await expect(codex.run(call())).rejects.toThrow('model');
+  expect(run).toHaveBeenCalledOnce();
+});
+
 it('une jauge pleine endort GPT sans appeler le modèle', async () => {
   const start = vi.fn();
   const codex = new Codex({
@@ -149,6 +156,64 @@ it('une jauge pleine endort GPT sans appeler le modèle', async () => {
     sessionResetsAt: new Date(1797710258 * 1000).toISOString(),
     weekResetsAt: new Date(1798146755 * 1000).toISOString(),
   });
+});
+
+it.each([
+  [free, null],
+  [null, 'vérifier'],
+  [{ ...free, secondary: null }, 'vérifier'],
+  [{ ...free, primary: { ...free.primary!, usedPercent: -1 } }, 'vérifier'],
+  [{ ...free, primary: { ...free.primary!, usedPercent: 100, resetsAt: null } }, 'épuisé'],
+  [{ ...free, secondary: { ...free.secondary!, usedPercent: 100 } }, 'épuisé'],
+  [{ ...free, credits: { hasCredits: false, unlimited: true } }, 'payants'],
+] as const)('contrôle ChatGPT avant création et à nouveau au moment de proposer (%#)', async (limits, reason) => {
+  const start = vi.fn();
+  const codex = new Codex({ binary: fakeBinary(), readLimits: async () => limits, start });
+  const message = await codex.checkFoundation();
+  if (reason) {
+    expect(message).toContain(reason);
+    await expect(codex.run(call({ turn: 'found' }))).rejects.toThrow(/limit|quota-unavailable|overage/);
+  } else expect(message).toBeNull();
+  expect(start).not.toHaveBeenCalled();
+});
+
+it.each([null, { ...free, secondary: null }])('un tour ordinaire continue quand une jauge ChatGPT manque (%#)', async (limits) => {
+  const run = vi.fn(async () => ({ items: [], finalResponse: '{"text":"Bonjour"}', usage: null }));
+  const codex = new Codex({ binary: fakeBinary(), readLimits: async () => limits, start: () => ({ run }) });
+  await expect(codex.run(call())).resolves.toEqual({ text: 'Bonjour' });
+  expect(run).toHaveBeenCalledOnce();
+});
+
+it('la fondation GPT ouvre un seul tour structuré sans passerelle et refuse un outil ou un quota épuisé en cours de route', async () => {
+  const readLimits = vi.fn(async (): Promise<RateLimits | null> => free);
+  let tool = false;
+  const codex = new Codex({
+    binary: fakeBinary(),
+    readLimits,
+    start: (_, config, env) => {
+      expect(config.mcp_servers).toEqual({});
+      expect(env.BUREAU_MCP_TOKEN).toBeUndefined();
+      return {
+        run: async (input, options) => {
+          expect(input).toContain('sans outil');
+          expect(options.outputSchema).toMatchObject({ required: expect.arrayContaining(['strategy', 'team', 'target']) });
+          return {
+            items: tool ? [{ id: '1', type: 'tool_call', tool: 'exec' }] : [],
+            finalResponse: '{"name":"Essai"}',
+            usage: null,
+          };
+        },
+      };
+    },
+  });
+  const c = call({ turn: 'found', agent: { ...samir, model: 'astra' } });
+  await expect(codex.run(c)).resolves.toEqual({ name: 'Essai' });
+  readLimits.mockResolvedValueOnce(free).mockResolvedValueOnce({ ...free, primary: { ...free.primary!, usedPercent: 100 } });
+  await expect(codex.run(c)).rejects.toThrow('limit');
+  readLimits.mockResolvedValueOnce(free).mockResolvedValueOnce(null);
+  await expect(codex.run(c)).rejects.toThrow('quota-unavailable');
+  tool = true;
+  await expect(codex.run(c)).rejects.toThrow('outil');
 });
 
 it('le schéma strict exige toutes les propriétés et accepte null pour les facultatives', () => {

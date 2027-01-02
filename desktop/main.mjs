@@ -235,7 +235,8 @@ app
       // Avant le moteur : si une nouvelle version ne démarre pas, le retour en arrière doit déjà être prêt.
       updates = startUpdates({ home, base: () => base.origin, quit: () => ((quitting = true), server?.kill()) });
       startServer();
-      for (let i = 0; i < 150 && !(await online()); i++) await wait(200);
+      // Jusqu'à 90 s : sur un Mac lent, le premier lancement d'une version contrôle deux gros programmes de plus.
+      for (const limit = Date.now() + 90000; !quitting && Date.now() < limit && !(await online()); ) await wait(200);
       // L'équipe travaille quand le Mac est allumé. Se règle ensuite dans le menu « Bureau ».
       if (!trial && !existsSync(home + 'demarrage.json')) {
         app.setLoginItemSettings({ openAtLogin: true });

@@ -27,7 +27,7 @@ En vidéo : [partir d’une idée](docs/captures/etape3-5-idee.mp4) · [partir d
 
 1. Télécharger la [dernière version](https://github.com/ayoub-laar/bureau/releases/latest), pour puce Apple ou pour Intel.
 2. Ouvrir le fichier et glisser Bureau dans Applications.
-3. Se connecter à son abonnement Claude. Un abonnement ChatGPT est facultatif, pour les employés GPT.
+3. Se connecter à son abonnement ChatGPT ou Claude. Un seul suffit.
 
 Rien d’autre à installer. Les mises à jour arrivent toutes seules.
 
@@ -50,6 +50,8 @@ npm install
 npx playwright install chromium   # navigateur piloté des employés
 npm run dev                       # puis ouvrir http://127.0.0.1:5173
 ```
+
+**Un seul abonnement suffit**, ChatGPT avec accès à Codex ou Claude. Connecte ton compte dans **Réglages → Abonnements IA**. Avec les deux comptes, tu peux choisir une équipe mixte, ChatGPT seul ou Claude seul à la création de chaque company.
 
 Le fonctionnement détaillé, l’organisation du dépôt, les vérifications et la publication sont dans [docs/developpement.md](docs/developpement.md). Toutes les décisions sont dans le [cahier des charges](docs/cahier-des-charges.md).
 

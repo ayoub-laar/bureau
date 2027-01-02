@@ -3,7 +3,7 @@ import type { Engine } from './engine.ts';
 import Fastify, { LogController } from 'fastify';
 import fastifyCompress from '@fastify/compress';
 import fastifyWebsocket from '@fastify/websocket';
-import { hasSecret, MODEL_INFO, type BureauEvent } from '@bureau/shared';
+import { hasSecret, providerOf, type BureauEvent } from '@bureau/shared';
 import { z } from 'zod';
 import type { DemoClock, DemoMode } from './demo.ts';
 import type { Setup } from './setup.ts';
@@ -30,7 +30,7 @@ const MajSchema = z.object({ prete: Version.nullable(), precedente: Version.null
 
 export async function buildApp(
   companies: Companies,
-  opts: { logLevel?: string; auth?: string; domain?: string; connection?: () => string | null; gptConnection?: string | null; version?: string; setup?: Setup } = {},
+  opts: { logLevel?: string; auth?: string; domain?: string; version?: string; setup?: Setup } = {},
 ) {
   const app = Fastify({
     logger: { level: opts.logLevel ?? process.env.LOG ?? 'info' },
@@ -83,11 +83,12 @@ export async function buildApp(
     version: opts.version ?? null,
     installee: process.env.BUREAU_APP === '1',
     prenom: companies.registry.shareholder(),
-    ...(opts.setup ? await opts.setup.state() : { claude: null, login: 'non' as const, browser: 'pret' as const }),
+    ...(opts.setup ? await opts.setup.state() : { claude: null, gpt: null, login: 'non' as const, browser: 'pret' as const }),
+    subscriptions: companies.subscriptions,
   }));
   app.post('/api/depart', async (req, reply) => {
     const action = (req.body as { action?: string } | null)?.action;
-    if (action === 'claude') opts.setup?.connectClaude();
+    if (action === 'claude' || action === 'gpt') opts.setup?.connect(action);
     else if (action === 'annuler') opts.setup?.cancelLogin();
     else if (action === 'navigateur') opts.setup?.installBrowser();
     else return reply.code(400).send();
@@ -111,14 +112,18 @@ export async function buildApp(
 
   const quiet = () => companies.real()[0]?.state.quiet ?? [22, 8];
   const clients = new Set<() => void>();
-  const info = (e: Engine) => ({
-    ...e.info(),
-    archive: e.readonly,
-    connection: opts.connection?.() ?? null,
-    gptConnection: e.team.some((m) => MODEL_INFO[m.model].provider === 'gpt') ? (opts.gptConnection ?? null) : null,
-    mac: clients.size > 0,
-    quiet: quiet(),
-  });
+  const info = (e: Engine) => {
+    const providers = [...new Set([...e.team, ...(e.state.arrivals ?? [])].map(providerOf))];
+    return {
+      ...e.info(),
+      archive: e.readonly,
+      providers,
+      connection: providers.includes('claude') && !companies.claude() ? opts.setup?.connection('claude') : null,
+      gptConnection: providers.includes('gpt') && !companies.gpt() ? opts.setup?.connection('gpt') : null,
+      mac: clients.size > 0,
+      quiet: quiet(),
+    };
+  };
   /** La company visée par une requête : `?company=`, et l'ancien lien `?source=claude` vers l'archive. */
   const target = (q: unknown) => {
     const { company, source } = (q ?? {}) as { company?: string; source?: string };
@@ -165,10 +170,15 @@ export async function buildApp(
   app.post<{ Params: { id: string } }>('/api/structures/:id/note', async (req, reply) => {
     const s = companies.registry.structure(req.params.id);
     if (!s || s.demo || s.form !== 'micro') return reply.code(409).send({ error: 'Aucune note : structure de démonstration ou forme non gérée en V1.' });
-    companies.adminNote(s.id).catch((e) => app.log.warn({ err: e instanceof Error ? e.message : 'note' }, 'note administrative'));
+    await opts.setup?.refresh();
+    const agent = companies.administrator(s.id);
+    const expected = (req.body as { model?: string } | null)?.model;
+    if (!companies.subscriptions[providerOf(agent)] || (expected && expected !== agent.model))
+      return reply.code(409).send({ error: 'Abonnement indisponible ou modifié. Vérifie le modèle de la note.' });
+    companies.adminNote(s.id).catch(() => app.log.warn('Échec de la note administrative'));
     return reply.code(202).send({ ok: true });
   });
-  app.get('/api/actionnaire', async () => ({ look: companies.registry.look(), prenom: companies.registry.shareholder(), gpt: companies.gpt() }));
+  app.get('/api/actionnaire', async () => ({ look: companies.registry.look(), prenom: companies.registry.shareholder(), ...companies.subscriptions }));
   app.post('/api/actionnaire', async (req, reply) => {
     try {
       const body = (req.body ?? {}) as { look?: unknown; prenom?: unknown };
@@ -181,6 +191,7 @@ export async function buildApp(
   /** Parcours de création : la demande complète, revalidée par le serveur. */
   app.post('/api/companies', { bodyLimit: 400000 }, async (req, reply) => {
     try {
+      await opts.setup?.refresh();
       const company =
         req.body && typeof req.body === 'object' && 'guided' in req.body
           ? await companies.foundGuided(req.body)
@@ -231,6 +242,7 @@ export async function buildApp(
   app.get('/api/engine', async (req, reply) => {
     const e = companies.engine(target(req.query));
     if (!e) return reply.code(404).send();
+    await opts.setup?.refresh();
     return info(e);
   });
   app.post('/api/engine', async (req, reply) => {

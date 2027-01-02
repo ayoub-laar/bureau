@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { EFFORT_NAMES, hasSecret, HOLDER_FIELDS, HOLDER_NAMES, MODEL_INFO, type Command, type Effort, type EventOf, type Skill, type Staffing, type TeamMember } from '@bureau/shared';
+import { EFFORT_NAMES, hasSecret, HOLDER_FIELDS, HOLDER_NAMES, MODEL_INFO, subscriptionNames, type Provider, type Command, type Effort, type EventOf, type Skill, type Staffing, type TeamMember } from '@bureau/shared';
 import { MemberEditor } from './Creation.tsx';
 import { ServiceRequest, ServicesSection, type ServiceCard, type WebCard } from './Services.tsx';
 import { companyQuery, useJournal, useKind } from '../journal/store.ts';
@@ -11,6 +11,7 @@ type Info = {
   quiet: [number, number];
   connection?: string;
   gptConnection?: string;
+  providers: Provider[];
   ceiling: number;
   budget: { amount: number; until: number } | null;
   scheduled: boolean;
@@ -321,8 +322,8 @@ function Pilot() {
   const kind = useKind();
   const name = useJournal((s) => s.state?.foundation ? 'En fondation' : s.company?.name);
   const subtitle = useJournal((s) => s.company?.subtitle);
-  const gpt = cast.some((m) => m.provider === 'gpt');
   if (!state || !info) return <p>Connexion au moteur…</p>;
+  const subscriptions = subscriptionNames(info.providers);
   if (kind === 'archive' || state.foundation) live = false;
   const usages = events.filter((e) => e.type === 'usage.recorded').filter((e) => e.seq <= state.seq);
   const meetings = events.filter((e) => e.type === 'meeting.started').filter((e) => e.seq <= state.seq);
@@ -335,7 +336,7 @@ function Pilot() {
       <p className="hint">
         {kind === 'archive'
           ? `Archive · ${name} · ${subtitle ?? 'lecture seule'} · aucun tour de modèle`
-          : `${gpt ? 'Claude et ChatGPT' : 'Claude'} sur abonnement · ${name} · Brouillons internes uniquement`}
+          : `${subscriptions} sur abonnement · ${name} · Brouillons internes uniquement`}
       </p>
       <button
         className="chip"
@@ -364,14 +365,14 @@ function Pilot() {
           </p>
           <button
             className="chip primary"
-            disabled={busy || !!info.connection || !objective.trim()}
+            disabled={busy || !!info.connection || !!info.gptConnection || !objective.trim()}
             onClick={async () => {
               setBusy(true);
               if (await send({ type: 'start', mode, objective })) close();
               setBusy(false);
             }}
           >
-            {gpt ? 'Démarrer avec mes quotas Claude et ChatGPT' : 'Démarrer avec mon quota Claude'}
+            Démarrer avec {info.providers.length > 1 ? 'mes quotas' : 'mon quota'} {subscriptions}
           </button>
         </section>
       )}

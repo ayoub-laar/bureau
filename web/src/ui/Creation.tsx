@@ -2,6 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import {
   hasSecret,
+  fitModel,
+  singleProvider,
+  PROVIDER_NAMES,
+  providerOf,
+  type Provider,
   GUIDED_TYPES,
   GuidedSchema,
   pitchExample,
@@ -170,8 +175,41 @@ export function CreationPanel() {
   return open ? <CreationDialog /> : null;
 }
 
+function SubscriptionChoice({ only, change }: { only?: Provider; change: (choice?: Provider) => void }) {
+  const { claude, gpt } = useBureau((s) => s.subscriptions);
+  if (!claude && !gpt) return <p role="alert">Connecte ChatGPT ou Claude dans Réglages → Abonnements IA.</p>;
+  const available = singleProvider({ claude, gpt });
+  if (available) {
+    if (!only || only === available) return null;
+    return (
+      <div role="alert">
+        <p>{PROVIDER_NAMES[only]} est déconnecté. Tu peux te reconnecter dans Réglages → Abonnements IA.</p>
+        <button type="button" className="chip" onClick={() => change(available)}>Utiliser {PROVIDER_NAMES[available]} seul</button>
+      </div>
+    );
+  }
+  return (
+    <div className="chips" role="group" aria-label="Abonnements de cette équipe">
+      {([undefined, 'gpt', 'claude'] as const).map((provider) => (
+        <button
+          key={provider ?? 'mixte'}
+          type="button"
+          className={'chip' + (only === provider ? ' primary' : '')}
+          aria-pressed={only === provider}
+          onClick={() => change(provider)}
+        >
+          {provider ? PROVIDER_NAMES[provider] + ' seul' : 'Équipe mixte'}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function CreationDialog() {
   const [advanced, setAdvanced] = useState(false);
+  const accounts = useBureau((s) => s.subscriptions);
+  const [choice, setChoice] = useState<Provider>();
+  const only = choice ?? singleProvider(accounts);
   const [type, setType] = useState<GuidedType>('app');
   const [stage, setStage] = useState<Guided['stage']>('nouveau');
   const [pitch, setPitch] = useState('');
@@ -184,12 +222,13 @@ function CreationDialog() {
   useEffect(() => {
     if (!advanced) ref.current?.showModal();
   }, [advanced]);
-  if (advanced) return <Advanced onBack={() => setAdvanced(false)} />;
+  if (advanced) return <Advanced only={only} change={setChoice} onBack={() => setAdvanced(false)} />;
   const existing = stage === 'existant';
-  const lead = suggestTeam({ type, stage })[0]!;
+  const lead = fitModel(suggestTeam({ type, stage })[0]!, only);
   async function submit() {
     const data = GuidedSchema.safeParse({
       guided: true,
+      only,
       type,
       pitch,
       stage,
@@ -279,11 +318,12 @@ function CreationDialog() {
               <Documents files={files} change={setFiles} error={setError} reading={setReading} />
             </div>
           )}
+          <SubscriptionChoice only={only} change={(provider) => { setChoice(provider); setError(null); }} />
         </fieldset>
         <div className="guide-next">
           <strong>
             <span className="member-dot" style={{ background: lead.color }} />
-            Réunion avec {lead.name} · Claude Opus
+            Réunion avec {lead.name} · {MODEL_INFO[lead.model].full}
           </strong>
           <p>En un tour, {lead.name} te propose un nom, une stratégie, un objectif et une équipe. Tu décides avant la première journée.</p>
           <p className="hint">
@@ -301,8 +341,8 @@ function CreationDialog() {
               Abandonner
             </button>
           )}
-          <button type="submit" className="chip primary" disabled={busy || reading || pitch.trim().length < 3}>
-            {busy ? 'Vérification de Claude…' : error ? 'Réessayer' : 'Rejoindre la réunion'}
+          <button type="submit" className="chip primary" disabled={busy || reading || !accounts[providerOf(lead)] || pitch.trim().length < 3}>
+            {busy ? `Vérification du quota ${PROVIDER_NAMES[providerOf(lead)]}…` : error ? 'Réessayer' : 'Rejoindre la réunion'}
           </button>
         </div>
       </form>
@@ -310,7 +350,7 @@ function CreationDialog() {
   );
 }
 
-function Advanced({onBack}: {onBack: () => void}) {
+function Advanced({ onBack, only, change }: { onBack: () => void; only?: Provider; change: (choice?: Provider) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState(0);
   const [project, setProject] = useState<Project>({ type: 'boutique', stage: 'nouveau', detail: '' });
@@ -325,7 +365,9 @@ function Advanced({onBack}: {onBack: () => void}) {
   const [access, setAccess] = useState<string[]>([]);
   const [accessDraft, setAccessDraft] = useState('');
   const [teamMode, setTeamMode] = useState<Creation['teamMode']>('pret');
-  const [members, setMembers] = useState<TeamMember[]>([]);
+  const [drafts, setMembers] = useState<TeamMember[]>([]);
+  const members = drafts.map((m) => fitModel(m, only));
+  const accounts = useBureau((s) => s.subscriptions);
   const [editing, setEditing] = useState<string | null>(null);
   const [start, setStart] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -393,6 +435,7 @@ function Advanced({onBack}: {onBack: () => void}) {
     hours,
     access,
     teamMode,
+    only,
     members: members.map((m, i) => ({ ...m, lead: i === 0 ? true : undefined })),
     start,
   };
@@ -670,6 +713,7 @@ function Advanced({onBack}: {onBack: () => void}) {
         {step === 6 && (
           <section>
             <h3>Équipe de départ</h3>
+            <SubscriptionChoice only={only} change={(provider) => { change(provider); setError(null); }} />
             <div className="choice-grid three">
               {(
                 [
@@ -707,12 +751,12 @@ function Advanced({onBack}: {onBack: () => void}) {
                       Modifier
                     </button>
                     {i > 0 && teamMode !== 'directeur' && (
-                      <button type="button" className="chip small" onClick={() => (setTouched(true), setMembers(members.filter((x) => x.id !== m.id)))}>
+                      <button type="button" className="chip small" onClick={() => (setTouched(true), setMembers(drafts.filter((x) => x.id !== m.id)))}>
                         Retirer
                       </button>
                     )}
                   </div>
-                  {editing === m.id && <MemberEditor member={m} onChange={(c) => edit(m.id, c)} />}
+                  {editing === m.id && <MemberEditor member={m} creation={{ only }} onChange={(c) => edit(m.id, c)} />}
                 </li>
               ))}
             </ul>
@@ -725,7 +769,7 @@ function Advanced({onBack}: {onBack: () => void}) {
                     className="chip small"
                     onClick={() => {
                       setTouched(true);
-                      setMembers([...members, freshMember(r, members.map((x) => x.id), members.length)]);
+                      setMembers([...drafts, freshMember(r, members.map((x) => x.id), members.length)]);
                     }}
                   >
                     + {r.role}
@@ -734,7 +778,7 @@ function Advanced({onBack}: {onBack: () => void}) {
               </div>
             )}
             <p className="hint">
-              {members.length} {members.length > 1 ? 'employés' : 'employé'} · {members.length - gpt} sur Claude, {gpt} sur ChatGPT.
+              {members.length} {members.length > 1 ? 'employés' : 'employé'} · {only ? 'sur ' + PROVIDER_NAMES[only] : `${members.length - gpt} sur Claude, ${gpt} sur ChatGPT`}.
               {gpt > 0 && ' Les employés GPT puisent dans ton abonnement ChatGPT, partagé avec ton usage personnel.'}
             </p>
             <label className="toggle-line">
@@ -755,7 +799,7 @@ function Advanced({onBack}: {onBack: () => void}) {
               Continuer
             </button>
           ) : (
-            <button type="button" className="chip primary" disabled={busy || reading || problems.some(Boolean)} onClick={() => void submit()}>
+            <button type="button" className="chip primary" disabled={busy || reading || members.some((m) => !accounts[providerOf(m)]) || problems.some(Boolean)} onClick={() => void submit()}>
               Créer la company
             </button>
           )}
@@ -765,7 +809,11 @@ function Advanced({onBack}: {onBack: () => void}) {
   );
 }
 
-export function MemberEditor({ member, onChange }: { member: TeamMember; onChange: (c: Partial<TeamMember>) => void }) {
+export function MemberEditor({ member, onChange, creation }: { member: TeamMember; onChange: (c: Partial<TeamMember>) => void; creation?: { only?: Provider } }) {
+  const accounts = useBureau((s) => s.subscriptions);
+  const current = useJournal((s) => s.company?.only);
+  const only = creation ? creation.only : current;
+  const available = (f: ModelFamily) => accounts[MODEL_INFO[f].provider] && (!only || MODEL_INFO[f].provider === only);
   return (
     <div className="member-editor">
       <div className="field-row">
@@ -780,7 +828,8 @@ export function MemberEditor({ member, onChange }: { member: TeamMember; onChang
         <label className="field">
           Modèle
           <select value={member.model} onChange={(e) => onChange({ model: e.target.value as ModelFamily })}>
-            {(Object.keys(MODEL_INFO) as ModelFamily[]).filter((f) => useBureau.getState().gpt || MODEL_INFO[f].provider === 'claude').map((f) => (
+            {!available(member.model) && <option disabled value={member.model}>{MODEL_INFO[member.model].full} · hors ligne</option>}
+            {(Object.keys(MODEL_INFO) as ModelFamily[]).filter(available).map((f) => (
               <option key={f} value={f}>
                 {MODEL_INFO[f].full}
               </option>

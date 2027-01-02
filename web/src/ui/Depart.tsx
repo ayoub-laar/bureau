@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
+import { PROVIDER_NAMES, subscriptionNames, type Provider, type Subscriptions } from '@bureau/shared';
 import { useBureau } from '../store.ts';
 import { useCreation } from './Creation.tsx';
 
@@ -8,6 +9,10 @@ type State = {
   installee: boolean;
   prenom: string | null;
   claude: string | null;
+  gpt: string | null;
+  subscriptions: Subscriptions;
+  connecting?: Provider;
+  loginError?: string;
   login: 'non' | 'en-cours';
   browser: 'pret' | 'absent' | 'installation' | 'echec';
   progress?: number;
@@ -15,7 +20,10 @@ type State = {
 const useDepart = create<{ state?: State }>(() => ({}));
 async function load() {
   const r = await fetch('/api/depart').catch(() => null);
-  if (r?.ok) useDepart.setState({ state: (await r.json()) as State });
+  if (!r?.ok) return;
+  const state = (await r.json()) as State;
+  useDepart.setState({ state });
+  useBureau.setState({ subscriptions: state.subscriptions });
 }
 const act = async (action: string) => {
   await fetch('/api/depart', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action }) }).catch(() => undefined);
@@ -42,34 +50,71 @@ function Step({ done, title, children }: { done: boolean; title: string; childre
   );
 }
 
-/**
- * Premier lancement de l'app installée : un prénom, l'abonnement Claude, le navigateur de l'équipe.
- * Aucun identifiant ne se saisit ici : la connexion se fait sur la page d'Anthropic.
- */
+const providers = ['gpt', 'claude'] as const;
+
+function LoginButtons({ s }: { s: State }) {
+  return (
+    <>
+      {s.loginError && <p role="alert">{s.loginError}</p>}
+      {s.connecting ? (
+        <>
+          <p className="hint">Termine la connexion à {PROVIDER_NAMES[s.connecting]} dans ton navigateur. Bureau la détectera automatiquement.</p>
+          <button type="button" className="chip" onClick={() => void act('annuler')}>Annuler la connexion</button>
+        </>
+      ) : (
+        <div className="request-actions">
+          {providers.filter((p) => s[p] !== null).map((p) => (
+            <button key={p} type="button" className="chip primary" onClick={() => void act(p)}>
+              Se connecter à {PROVIDER_NAMES[p]}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+export function SubscriptionSettings() {
+  const s = useDepart((x) => x.state);
+  if (!s) return null;
+  const connected = subscriptionNames(providers.filter((p) => s[p] === null));
+  return (
+    <section>
+      <h3>Abonnements IA</h3>
+      <p className="hint">{connected ? 'Compte connecté · ' + connected : 'Connecte ChatGPT ou Claude pour faire travailler ton équipe.'}</p>
+      <LoginButtons s={s} />
+    </section>
+  );
+}
+
+/** Une seule connexion suffit. Les identifiants restent sur le site du fournisseur. */
 export function Depart() {
   const s = useDepart((x) => x.state);
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [closed, setClosed] = useState(false);
   const wanted = useRef(false);
-  const missing = !!s?.installee && (!s.prenom || !!s.claude);
+  const settings = useBureau((x) => x.settingsOpen);
+  const creating = useCreation((x) => x.open);
+  const connected = subscriptionNames(providers.filter((p) => s?.[p] === null));
+  const missing = !!s?.installee && (!s.prenom || !connected);
   if (missing) wanted.current = true;
   const show = wanted.current && !closed;
   useEffect(() => {
     void load();
-  }, []);
+  }, [settings, creating]);
   useEffect(() => {
-    if (!show) return;
+    if (!show && !s?.connecting && !settings) return;
     const t = setInterval(() => void load(), 2000);
     return () => clearInterval(t);
-  }, [show]);
+  }, [show, s?.connecting, settings]);
   // Le navigateur de l'équipe se télécharge pendant que la personne se connecte.
   const absent = show && s?.browser === 'absent';
   useEffect(() => {
     if (absent) void act('navigateur');
   }, [absent]);
   if (!show || !s) return null;
-  const ready = !!s.prenom && !s.claude;
+  const ready = !!s.prenom && !!connected;
   return (
     <div className="depart" role="dialog" aria-modal="true" aria-label="Bienvenue dans Bureau">
       <div className="depart-sheet">
@@ -93,21 +138,11 @@ export function Depart() {
               </form>
             )}
           </Step>
-          <Step done={!s.claude} title={s.claude ? 'Ton abonnement Claude' : 'Abonnement Claude connecté'}>
-            {s.claude && (
+          <Step done={!!connected} title={connected ? 'Connecté à ' + connected : 'Ton abonnement IA'}>
+            {!connected && (
               <>
-                <p>{s.login === 'en-cours' ? 'Termine la connexion dans ton navigateur. Bureau s’en rend compte tout seul.' : 'La page de Claude s’ouvre dans ton navigateur. Bureau ne voit jamais ton mot de passe.'}</p>
-                <div className="request-actions">
-                  {s.login === 'en-cours' ? (
-                    <button type="button" className="chip" onClick={() => void act('annuler')}>
-                      La page ne s’est pas ouverte ? Recommencer
-                    </button>
-                  ) : (
-                    <button type="button" className="chip primary" onClick={() => void act('claude')}>
-                      Se connecter à Claude
-                    </button>
-                  )}
-                </div>
+                <p>Un seul abonnement suffit. La connexion se fait dans ton navigateur, sans partager ton mot de passe avec Bureau.</p>
+                <LoginButtons s={s} />
               </>
             )}
           </Step>

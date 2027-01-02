@@ -65,8 +65,7 @@ export function App() {
   useEffect(() => {
     void fetch('/api/actionnaire')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { look: BureauState['shareholderLook']; prenom: string | null; gpt?: boolean } | null) => {
-        useBureau.setState({ gpt: d?.gpt ?? true });
+      .then((d: { look: BureauState['shareholderLook']; prenom: string | null } | null) => {
         useBureau.getState().setShareholderLook(d?.look ?? null);
         useBureau.getState().setShareholderName(d?.prenom ?? '');
       })

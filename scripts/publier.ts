@@ -67,7 +67,7 @@ const created = await github(api, {
 | Puce Apple (M1, M2, M3…) | **[Bureau pour puce Apple](${link('arm64')})** |
 | Processeur Intel | **[Bureau pour Intel](${link('x64')})** |
 
-Pour savoir lequel choisir : menu Pomme → À propos de ce Mac. Ouvrir ensuite le fichier et glisser Bureau dans Applications. Il faut macOS 13 ou plus récent et un abonnement Claude.`,
+Pour savoir lequel choisir : menu Pomme → À propos de ce Mac. Ouvrir ensuite le fichier et glisser Bureau dans Applications. Il faut macOS 13 ou plus récent et un abonnement ChatGPT ou Claude.`,
   }),
 });
 if (!created.ok) stop(`GitHub refuse le brouillon (${created.status}). Le jeton a peut-être expiré.`);

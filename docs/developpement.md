@@ -12,12 +12,12 @@ npx playwright install chromium   # navigateur piloté des employés
 npm run dev
 ```
 
-La recherche web est [sharp-search](https://github.com/Belluxx/sharp-search), sans clé ni quota. L’app installée la livre, avec son propre Python. En développement, `node scripts/recherche.ts` l’assemble dans `build/` ; sans cet assemblage, Bureau utilise le conteneur Docker. L’outil de Claude ne sert qu’en secours.
+La recherche web est [sharp-search](https://github.com/Belluxx/sharp-search), sans clé ni quota. L’app installée la livre, avec son propre Python. En développement, `node scripts/recherche.ts` l’assemble dans `build/`. Sans cet assemblage, Bureau utilise le conteneur Docker. Le secours par Claude est désactivé pour une company sur ChatGPT seul.
 
 - [Bureau](http://127.0.0.1:5173/) rouvre la dernière company vue, la démo au premier lancement. Le nom de la company, en haut à gauche, ouvre l’**Accueil** : une carte par company, **+ Nouvelle company** et **Structures**.
 - La démo rejoue la journée inventée de Coffret & Co. Les deux essais de l’étape 2 sont archivés : ils se relisent sans aucun tour de modèle.
 - **+ Nouvelle company** ouvre la création guidée. Choisir le type, indiquer si le produit existe et le décrire en une phrase. On peut joindre un lien et des documents pour un produit existant. Le lien reste une référence.
-- **Rejoindre la réunion** vérifie l’abonnement et le quota de Claude avant de créer la company. Chaque tentative de proposition utilise un tour. En cas d’interruption en réunion, choisir **Réessayer** ou **Abandonner**. La frise permet ensuite de rejouer la **Fondation** sans appel de modèle.
+- **Rejoindre la réunion** vérifie l’abonnement et le quota de la direction avant de créer la company. Chaque tentative de proposition utilise un tour. En cas d’interruption en réunion, choisir **Réessayer** ou **Abandonner**. La frise permet ensuite de rejouer la **Fondation** sans appel de modèle.
 - **Lire la proposition** ouvre le tableau. La validation lance la journée et programme les suivantes, ce qui peut consommer les quotas Claude et ChatGPT selon l’équipe retenue. Les accès et dépenses nécessitent des accords distincts.
 - **Mode avancé** conserve les sept étapes et les trois modes d’équipe de [l’étape 3](etape-3.md). La case **Lancer tout de suite** y déclenche l’arrivée de l’équipe et les premiers tours.
 - Le serveur local écoute sur le port 8787 et Vite sur le port 5173. Pour la version compilée, lancer `npm run build` puis `npm start` et ouvrir <http://127.0.0.1:8787>.
@@ -25,9 +25,15 @@ La recherche web est [sharp-search](https://github.com/Belluxx/sharp-search), sa
 - Sur secteur, le client Mac empêche la veille automatique pendant que l’équipe travaille (`desktop/awake.mjs`). `pmset -g assertions` montre le blocage. Il se coupe dans le menu « Bureau ».
 - Sur le Mac, `npm run mac:login` installe le lanceur à la prochaine ouverture de session. Faire au préalable une compilation. Pour retirer le lanceur, utiliser `npm run mac:login -- --retirer`.
 
-### Utiliser Claude et GPT
+### Utiliser ChatGPT, Claude ou les deux
 
-Bureau utilise l’exécutable de Claude livré avec le SDK : il suffit qu’un abonnement Claude soit connecté sur le Mac. L’app installée propose la connexion au premier lancement. La présence d’une clé API ou d’un jeton Anthropic dans l’environnement bloque les appels. L’activation de l’usage supplémentaire payant les bloque aussi. Les jauges viennent du SDK et peuvent être inconnues. L’équivalent en dollars est une estimation au tarif API.
+Un compte ChatGPT avec accès à Codex suffit pour faire tourner Bureau. Un compte Claude seul convient aussi. **Réglages → Abonnements IA** permet de se connecter dans son navigateur. L’app Mac propose aussi la connexion au premier lancement. Une session déjà ouverte est détectée. Aucune commande à saisir ni clé API à fournir.
+
+Avec un seul compte, Bureau adapte automatiquement toute l’équipe. Avec les deux, choisir **Équipe mixte** (par défaut), **ChatGPT seul** ou **Claude seul** à la création. En mode avancé, ce choix se trouve dans **Équipe de départ**. Le champ facultatif `company.only` conserve le fournisseur choisi. Les anciennes fiches restent inchangées.
+
+Sur ChatGPT seul, GPT Astra prépare la fondation, sans outil et sans lancer la journée. Le serveur lit les deux jauges de Codex avant de créer la company. Si le quota est épuisé ou invérifiable, la création s’arrête. Pour l’app Mac, `scripts/app.ts` embarque Codex et son hôte d’outils à la version du SDK pour chaque puce. Le lanceur est dans `server/bin/codex-bureau.sh`.
+
+Pour Claude, Bureau utilise l’exécutable livré avec le SDK. La présence d’une clé API ou d’un jeton Anthropic dans l’environnement bloque les appels à Claude. L’activation de l’usage supplémentaire payant les bloque aussi. Les jauges viennent du SDK et peuvent être inconnues. L’équivalent en dollars est une estimation au tarif API.
 
 Les employés GPT passent par le SDK de Codex, avec la connexion ChatGPT du Mac (`codex login`), sans clé API. Chaque tour ignore la configuration personnelle de Codex et n’a aucun accès au disque, au réseau ni au terminal. Une clé API OpenAI présente, ou un crédit payant activé, bloque les tours GPT. Un quota épuisé n’endort que les employés de ce fournisseur.
 
@@ -163,7 +169,7 @@ Ce script pilote le moteur de Brave en arrière-plan, avec un profil vierge. Il 
 
 Le journal de démonstration s'écrit depuis un scénario lisible : `npm run demo-day`.
 
-Le serveur d’essai permet de vérifier le mode avancé dans un dossier à part, avec des réponses écrites d’avance et marquées « [Essai] ». Il refuse toute création guidée, qui nécessite Claude et du quota.
+Le serveur d’essai permet de vérifier le mode avancé dans un dossier à part, avec des réponses écrites d’avance et marquées « [Essai] ». Il refuse toute création guidée, qui nécessite une IA connectée et du quota.
 
 ```bash
 npm run build

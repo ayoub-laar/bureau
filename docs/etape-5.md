@@ -1,6 +1,6 @@
 # Étape 5 · Sept jours en autonomie
 
-**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1, 0.5.3, 0.5.4 et 0.5.5 publiées le 23 décembre, 0.5.6 le 27. La 0.5.3 est la première pour Intel et puce Apple.
+**En cours.** Lot A codé le 22 décembre 2026, versions 0.5.0, 0.5.1, 0.5.3, 0.5.4 et 0.5.5 publiées le 23 décembre, 0.5.6 le 27 et 0.5.8 le 2 janvier 2027. La 0.5.3 est la première pour Intel et puce Apple.
 
 | Lot | Contenu | État |
 | --- | --- | --- |
@@ -13,7 +13,7 @@
 
 ![Premier lancement](captures/etape5-premier-lancement.jpg)
 
-### Ce que la personne fait
+### Ce que la personne fait en version 0.5.6
 
 1. Ouvrir le fichier `.dmg` de la dernière version et glisser Bureau dans Applications.
 2. Donner son prénom et se connecter à Claude sur la page d’Anthropic.
@@ -103,6 +103,20 @@ Jusqu’à la 0.5.5, un Mac laissé sans personne s’endormait, et l’équipe 
 - **Limites** : fermer le capot endort le Mac, et Bureau ne le réveille pas le matin. S’il dort à 9 h, la journée commence quand on l’ouvre.
 - Vérifié le 27 décembre 2026 : macOS enregistre puis lève le blocage (`pmset -g assertions`), le secteur étant simulé. Pas encore essayé sur une journée entière, ni dans l’app installée.
 
+### ChatGPT seul · 1er janvier 2027 · en développement
+
+La connexion à ChatGPT suffit dès le premier lancement. Avec les deux abonnements, la création guidée et le mode avancé proposent une équipe mixte par défaut, ChatGPT seul ou Claude seul. Le choix d’un fournisseur unique est conservé après redémarrage, y compris pour les recrutements. Les companies existantes gardent leurs fiches.
+
+Un essai réel sous Linux, avec une idée fictive dans un dossier temporaire, a produit une proposition de GPT Astra et deux recrues GPT en un seul tour. Seule la jauge ChatGPT a été utilisée. La company est restée en attente de validation, sans démarrage de journée. La révision, la validation, la reprise, les notes et les recrutements sont couverts par des tests avec des modèles simulés.
+
+Le script de construction embarque Codex, son lanceur et son hôte d’outils. Les exécutables Intel et puce Apple ont été contrôlés pour les deux architectures. Sur un Mac à puce Apple, les deux apps 0.5.7 ont été construites et signées. Leur moteur, lancé sans fenêtre (l’Intel par Rosetta), détecte les deux abonnements et lit les jauges. L’Intel y a mis 35,7 s la première fois : l’app attend maintenant son moteur jusqu’à 90 s, au lieu de 30. Restent à vérifier la première connexion à ChatGPT et un vrai Mac Intel.
+
+Le 2 janvier 2027, un essai réel sur le moteur de l’app Apple, sans fenêtre, a mené une company fictive de la fondation à sa première tâche : 5 tours GPT en 276 s, 18 recherches et lectures web réussies, 3 % de la fenêtre de 5 h, aucun tour Claude. La 0.5.7 a ensuite été signée, notarisée et envoyée en brouillon, sans être publiée. Elle est remplacée par la 0.5.8, signée, notarisée et publiée le même jour pour les deux puces. Trois défauts avaient été trouvés :
+
+- **Arrêt bloqué.** Quitter pendant la vérification de la recherche web relançait celle-ci, et le moteur restait actif. Plus rien ne redémarre après l’arrêt, et le moteur se coupe au bout de 5 s au plus. Vérifié sur les apps 0.5.8 : 16 arrêts sur 16, en 2 s environ au plus, sans programme restant.
+- **Échéance absurde.** GPT avait fixé l’objectif en 3067. Une échéance à plus de cinq ans est refusée, dans la proposition comme dans la réponse de l’actionnaire.
+- **ChatGPT vu « non connecté »** au premier lancement de l’app Intel sous Rosetta. **Pas entièrement corrigé.** Le contrôle attend 15 s au lieu de 5, mais le tout premier lancement du programme de ChatGPT prend 33 s sous Rosetta. Un nouveau contrôle 10 s plus tard réussit, et les lancements suivants sont immédiats. L’écran de bienvenue refait ce contrôle seul. Attendre plus longtemps retarderait l’ouverture de l’app.
+
 ### Ce qui n’est pas vérifié
 
 - **Le Mac Intel lui-même.** Le moteur Intel et son Claude démarrent ici sous émulation. La scène 3D y est trop lente pour être jugée. Avec un processeur ralenti quatre fois, elle tient plus de 50 images par seconde, mais sa carte graphique reste une inconnue. Un Mac Intel démarre donc en qualité moyenne.
@@ -117,4 +131,4 @@ Le certificat « Developer ID Application » (valable jusqu’au 22 janvier 2028
 
 ## Contrôles
 
-Les 205 tests passent : 11 pour le journal partagé, 32 pour l’interface et la scène, 154 pour le serveur, 8 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.
+Au 2 janvier 2027, les 231 tests passent, dont 11 pour le journal partagé, 32 pour l’interface et la scène, 179 pour le serveur et 9 pour l’app du Mac et sa publication. Le contrôle TypeScript et la compilation passent aussi.

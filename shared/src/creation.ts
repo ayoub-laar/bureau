@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DayZeroSchema, HoursSchema, MemberSchema, ObjectiveSchema, ProjectSchema, StructureSchema, type Project } from './events.ts';
+import { DayZeroSchema, HoursSchema, MemberSchema, ObjectiveSchema, ProjectSchema, ProviderSchema, StructureSchema, type Project } from './events.ts';
 import { MODEL_INFO, teamTemplate, type BusinessSpace, type ModelFamily, type TeamId, type TeamMember } from './team.ts';
 
 /**
@@ -137,6 +137,7 @@ export const CreationSchema = z
     /** Comptes qui existent déjà : seulement leur nom, jamais d'identifiant. */
     access: z.array(z.string().trim().min(1).max(120)).max(12).default([]),
     teamMode: z.enum(['directeur', 'pret', 'perso']),
+    only: ProviderSchema.optional(),
     members: z.array(MemberSchema).min(1).max(MAX_MEMBERS),
     start: z.boolean().default(true),
   })
@@ -181,6 +182,7 @@ const productLink = z
 export const GuidedSchema = z
   .object({
     guided: z.literal(true),
+    only: ProviderSchema.optional(),
     pitch: z.string().trim().min(3).max(300),
     type: z.enum(['boutique', 'saas', 'app']),
     stage: z.enum(['nouveau', 'existant']),

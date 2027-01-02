@@ -15,7 +15,7 @@ import { rules, type Call, type Provider, type Quota, type Usage } from './provi
  */
 export function claudeBinary() {
   const sdk = createRequire(import.meta.url).resolve('@anthropic-ai/claude-agent-sdk');
-  return join(dirname(createRequire(sdk).resolve(`@anthropic-ai/claude-agent-sdk-darwin-${process.arch}/package.json`)), 'claude');
+  return join(dirname(createRequire(sdk).resolve(`@anthropic-ai/claude-agent-sdk-${process.platform}-${process.arch}/package.json`)), 'claude');
 }
 // Même environnement pour le contrôle et pour le processus du SDK. Aucun secret hérité.
 export function claudeEnvironment() {

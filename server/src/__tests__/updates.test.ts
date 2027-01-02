@@ -1,5 +1,6 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
+import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -9,6 +10,7 @@ import { backups, lastVersion, prepareData, restore } from '../backup.ts';
 import { Companies } from '../companies.ts';
 import { DemoEngine } from '../demo.ts';
 import { Engine } from '../engine.ts';
+import { Setup } from '../setup.ts';
 import { readSample, samples, unpack } from './samples.ts';
 
 /** Une mise à jour ne casse jamais une company existante. */
@@ -186,6 +188,39 @@ it('la mise à jour attend que rien ne soit en cours, et le prénom suit l’éq
   const e = c.adopt(new Engine(':memory:', company('trois'), { run, check: async () => null }));
   e.shareholder = () => c.registry.shareholder();
   expect(e.shareholder()).toBe('Leïla');
+});
+
+it('détecte ChatGPT après la connexion, sans relancer Bureau ni exiger Claude', async () => {
+  let connected = false;
+  const start = vi.fn(() => spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' }));
+  const setup = new Setup({
+    claude: async () => 'Claude déconnecté',
+    gpt: async () => connected ? null : 'ChatGPT déconnecté',
+  }, start);
+  clean.push(() => setup.close());
+  const c = new Companies({
+    dir: folder(), demo: new DemoEngine(), provider: idle,
+    claude: () => !setup.connection('claude'), gpt: () => !setup.connection('gpt'),
+  });
+  clean.push(() => c.shutdown());
+  const app = await buildApp(c, { logLevel: 'silent', setup });
+  clean.push(() => app.close());
+  const state = async () => (await app.inject({ url: '/api/depart' })).json();
+  const action = (action: string) => app.inject({ method: 'POST', url: '/api/depart', payload: { action } });
+  expect((await state()).subscriptions).toEqual({ claude: false, gpt: false });
+  await action('gpt');
+  await action('claude');
+  expect(await state()).toMatchObject({ login: 'en-cours', connecting: 'gpt' });
+  expect(start).toHaveBeenCalledExactlyOnceWith('gpt');
+  await action('annuler');
+  expect((await state()).login).toBe('non');
+  await action('gpt');
+  connected = true;
+  start.mock.results.at(-1)!.value.kill();
+  await vi.waitFor(async () => expect(await state()).toMatchObject({
+    login: 'non', gpt: null, subscriptions: { claude: false, gpt: true },
+  }));
+  expect((await app.inject({ url: '/api/actionnaire' })).json()).toMatchObject({ claude: false, gpt: true });
 });
 
 it('sans ChatGPT, toute l’équipe tourne sur Claude, de la proposition à l’embauche', async () => {

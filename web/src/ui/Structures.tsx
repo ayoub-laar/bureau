@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
-import { ADMIN_MEMBER, hasSecret, MICRO_2026, type Structure, type StructureFigures } from '@bureau/shared';
+import { ADMIN_MEMBER, hasSecret, MICRO_2026, MODEL_INFO, type ModelFamily, type Structure, type StructureFigures } from '@bureau/shared';
 import { switchCompany } from '../journal/store.ts';
 
 type Row = {
@@ -8,6 +8,7 @@ type Row = {
   figures: StructureFigures;
   note: { id: string; at: string; note: string; alerts: string[]; tokens: number } | null;
   writing: boolean;
+  adminModel: ModelFamily;
   companies: { id: string; name: string; subtitle?: string; kind: string }[];
 };
 export const useStructures = create<{ open: boolean; rows: Row[] }>(() => ({ open: false, rows: [] }));
@@ -105,8 +106,12 @@ function StructureCard({ row }: { row: Row }) {
   };
   const ask = async () => {
     setError(null);
-    const r = await fetch('/api/structures/' + encodeURIComponent(s.id) + '/note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-    if (!r.ok) setError('Note indisponible pour le moment.');
+    const r = await fetch('/api/structures/' + encodeURIComponent(s.id) + '/note', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: row.adminModel }),
+    });
+    if (!r.ok) setError('Note indisponible. Vérifie le modèle et la connexion dans Réglages.');
     void load();
   };
   return (
@@ -186,7 +191,7 @@ function StructureCard({ row }: { row: Row }) {
             <p className="hint">Aucune note pour l’instant. Il ne lit que les chiffres de la structure, jamais les journaux des companies.</p>
           )}
           <button type="button" className="chip small" disabled={writing} onClick={() => void ask()}>
-            {writing ? 'Note en cours…' : 'Demander une note · un tour de Claude Sonnet'}
+            {writing ? 'Note en cours…' : 'Demander une note · un tour de ' + MODEL_INFO[row.adminModel].full}
           </button>
           <p className="hint">Il prépare des notes. Les déclarations et les paiements restent hors de la V1.</p>
         </div>

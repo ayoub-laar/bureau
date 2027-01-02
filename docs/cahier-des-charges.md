@@ -32,7 +32,7 @@ L’outil est pour un seul utilisateur, moi. L’interface est en français.
 - Un agent administratif par micro-entreprise, qui suit le chiffre d’affaires, les plafonds et les échéances. Décidé le 19 décembre 2026 : la V1 ne gère que la micro-entreprise
 - Création d’employés, avec choix du modèle, Claude ou GPT
 - Démarrage possible avec un directeur seul, qui constitue son équipe puis l’adapte aux besoins de la company avec mon accord
-- Connexion aux abonnements Claude et ChatGPT
+- Connexion à ChatGPT, à Claude ou aux deux abonnements
 - Application desktop sur le Mac, site web sur téléphone
 - Connecteurs MCP et API, et navigateur piloté à défaut
 - Budgets, validations, pause, arrêt d’urgence, et son d’alerte sur le Mac quand un agent a besoin de moi
@@ -260,7 +260,7 @@ Pendant un replay, l’écran porte clairement la mention « Replay » et le mot
 
 L'écran de base ne montre que l'essentiel : le nom de la company et son sélecteur, les quotas, le son, la vue (3D, 2D, Pièce), le bouton Actionnaire, les demandes en attente, Pause et arrêt d'urgence.
 
-Les quotas s'affichent comme dans Claude et ChatGPT : pour chaque abonnement, une jauge pour la fenêtre de 5 heures et une pour la semaine, chacune avec son heure de remise à zéro. Les abonnements n'ont pas de quota quotidien. Ils viennent du journal (`quota.updated`) : en replay, les jauges montrent l'instant rejoué.
+Les quotas s'affichent comme dans Claude et ChatGPT : pour chaque abonnement utilisé par l’équipe, une jauge pour la fenêtre de 5 heures et une pour la semaine, chacune avec son heure de remise à zéro. Les abonnements n'ont pas de quota quotidien. Ils viennent du journal (`quota.updated`) : en replay, les jauges montrent l'instant rejoué.
 
 ### Tableau de métriques
 
@@ -402,7 +402,9 @@ Pas de congé : un agent n’en a pas besoin.
 
 ### Modèles
 
-Les équipes mêlent des modèles Claude et GPT : des familles différentes ne raisonnent pas de la même façon, ce qui donne plusieurs points de vue en réunion et limite les accords trop faciles.
+**Décision du 1er janvier 2027.** Un seul abonnement suffit pour toute la company. Si seul ChatGPT est connecté, la direction et tous les employés utilisent GPT. Si seul Claude est connecté, toute l’équipe utilise Claude. Avec les deux comptes, le choix par défaut est une équipe mixte. L’actionnaire peut aussi choisir **ChatGPT seul** ou **Claude seul** à la création, en mode guidé comme en mode avancé.
+
+Le choix d’un seul fournisseur est conservé dans la company. Il s’applique aux propositions de recrutement et aux modifications de fiches, même si un autre compte est connecté plus tard. Une déconnexion ou un quota épuisé ne fait jamais basculer une tâche vers l’autre abonnement. Les anciennes companies gardent leurs fiches et leur journal.
 
 Une fiche vise une **famille**, jamais une version. Une seule table, dans `shared/src/team.ts`, donne la version en vigueur de chaque famille ; quand une version sort, on change cette table, et on met à jour le SDK de Claude livré avec l’app : c’est lui qui traduit « opus » ou « sonnet » en version précise.
 
@@ -448,7 +450,9 @@ Un modèle peut réfléchir plus ou moins longtemps avant de répondre. Plus d'e
 
 Je peux ajouter, retirer ou renommer un employé, changer son modèle ou son apparence. Chaque équipe prête fixe aussi la couleur de la company et l’espace métier.
 
-Règles de composition des équipes prêtes à l’emploi :
+Avec ChatGPT seul, la direction et les postes experts passent sur GPT Astra, les postes standard sur GPT Sol et les postes légers sur GPT Luna. Les modèles déjà compatibles, dont GPT Terra, sont conservés. Une équipe sur Claude seul utilise les familles de même niveau Opus, Sonnet et Haiku. L’agent administratif utilise GPT Sol pour une structure entièrement sur GPT. La demande de note indique le modèle qui sera utilisé.
+
+Les équipes prêtes à l’emploi suivent ces règles en mode mixte.
 
 - La direction, qui anime et tranche, est sur Claude Opus.
 - Les développeurs sont sur Opus : c'est là que la qualité du code compte le plus, et Opus finit souvent une tâche en moins de tours. Avec deux développeurs, le lead est sur Opus et le second sur Sonnet.
@@ -621,7 +625,7 @@ Ma réponse entre dans le journal et dans « Décidé ». Si elle débloque la t
 
 - **Budget** : le plafond d'argent validé pour la période (voir ci-dessous), appliqué par le serveur. Une alerte à 80 %, un arrêt à 100 %.
 - **Quota atteint** : quand une jauge d'un abonnement atteint 100 %, l'événement `limit.reached` est émis. Les employés de ce fournisseur s'endorment sur leur bureau et reprennent seuls à la remise à zéro. Il n'y a pas de plafond de quota par company ni par employé. Une jauge hebdomadaire vide coupe aussi mon accès personnel ; on ajustera si la consommation est trop forte.
-- **Modèle hors abonnement** : si l’abonnement Claude ne comprend pas le modèle d’un employé (Fable demande des crédits payants), lui seul attend. Il me propose de passer sur un modèle compris, et sa fiche ne change qu’avec mon accord. Ce refus n’est jamais compté comme un quota épuisé. Si c’est la direction, la company attend ma réponse.
+- **Modèle hors abonnement** : si l’abonnement ne comprend pas le modèle d’un employé, lui seul attend. Il me propose un autre modèle du même fournisseur et sa fiche ne change qu’avec mon accord. Ce refus n’est jamais compté comme un quota épuisé. Si c’est la direction, la company attend ma réponse.
 - **Veille du Mac** (décidé le 27 décembre 2026) : sur secteur, l’app empêche la mise en veille automatique pendant les horaires de la company et tant qu’un tour est en cours. L’écran peut s’éteindre. Sur batterie, en pause ou bureaux fermés, le Mac dort comme d’habitude. Cela se coupe dans le menu « Bureau ». Fermer le capot endort quand même le Mac, et l’app ne le réveille pas à l’ouverture des bureaux.
 - **Pause** : aucune nouvelle action, celle en cours se termine.
 - **Arrêt d’urgence** : tous les processus et navigateurs sont coupés en moins de 2 secondes.
@@ -662,7 +666,7 @@ Le moteur tourne d'abord sur mon Mac, où Claude Code est déjà connecté à mo
 
 ### Brancher l'abonnement ChatGPT
 
-Les employés GPT passent par le SDK de Codex, connecté avec mon compte ChatGPT Plus, sans clé API si c'est possible. À vérifier dans la documentation au moment de coder.
+Les employés GPT passent par le SDK de Codex, connecté à l’abonnement ChatGPT de l’actionnaire, sans clé API. La connexion à Claude est facultative.
 
 - Depuis décembre 2026, l'abonnement Plus partage une même enveloppe entre ChatGPT et Codex : les employés GPT consomment aussi mon usage personnel de ChatGPT.
 - Dans Codex, avec ce compte, tous les modèles GPT proposent les efforts low, medium, high, xhigh et max (constaté le 17 décembre 2026 dans la liste de modèles que Codex reçoit pour le compte). Le curseur Light, Medium et Pro de l'app ChatGPT est un autre réglage, propre à la conversation dans ChatGPT.
@@ -673,6 +677,8 @@ Les employés GPT passent par le SDK de Codex, connecté avec mon compte ChatGPT
 - **Coût mesuré** : environ 31 500 tokens en entrée pour un tour de réunion minimal, surtout les consignes de base de Codex. Quatre tours ont fait passer la jauge de 5 heures de 51 à 52 % sur un compte Plus. À surveiller pendant les réunions.
 
 ### Un moteur, deux fournisseurs
+
+Avant toute création guidée, Bureau vérifie la connexion et les deux fenêtres de quota de la direction sans transmettre l’idée au modèle. Si la vérification échoue ou si le quota est épuisé, aucune company n’est créée. Sur ChatGPT seul, la proposition de fondation utilise un tour de GPT Astra sans outil ni accès à la passerelle. Une révision utilise un nouveau tour. En cas d’interruption, aucune proposition de substitution n’est produite. La journée commence uniquement après validation par l’actionnaire.
 
 Le moteur passe par une interface commune aux deux fournisseurs : tour de réunion structuré, outils, `ask_shareholder`. Les niveaux d'autorisation sont contrôlés par la passerelle de connecteurs, pas par le SDK de chaque fournisseur, pour que les règles soient les mêmes pour tous.
 
@@ -723,7 +729,7 @@ Un connecteur est décrit par une fiche en données : sa source, son mode de con
 
 Connecteurs à livrer en V1 :
 
-1. **Recherche web**, en lecture, par [sharp-search](https://github.com/Belluxx/sharp-search) (licence MIT), hébergé sur le Mac dans un conteneur Docker. Il est gratuit, sans clé ni compte, et les recherches ne partent chez aucun prestataire. Décidé le 21 décembre 2026. L’app installée le livre sans Docker, avec son propre Python, dans un bac à sable de macOS (étape 5) ; l’outil de Claude ne sert qu’en secours. sharp-search passe les vérifications anti-robot des pages publiques, mais ne se connecte jamais à un compte : le navigateur piloté, lui, s’arrête devant un CAPTCHA. Il tourne sans ses replis qui se font passer pour Slack ou iMessage (`--no-fallbacks`). Le `.dmg` de l’étape 6 devra prévoir une solution sans Docker. L’équipe peut toujours demander un outil payant dans sa demande de budget.
+1. **Recherche web**, en lecture, par [sharp-search](https://github.com/Belluxx/sharp-search) (licence MIT), hébergé sur le Mac dans un conteneur Docker. Il est gratuit, sans clé ni compte, et les recherches ne partent chez aucun prestataire. Décidé le 21 décembre 2026. L’app installée le livre sans Docker, avec son propre Python, dans un bac à sable de macOS (étape 5). Le secours par Claude est réservé aux companies qui autorisent Claude et disposent de sa connexion. sharp-search passe les vérifications anti-robot des pages publiques, mais ne se connecte jamais à un compte : le navigateur piloté, lui, s’arrête devant un CAPTCHA. Il tourne sans ses replis qui se font passer pour Slack ou iMessage (`--no-fallbacks`). Le `.dmg` de l’étape 6 devra prévoir une solution sans Docker. L’équipe peut toujours demander un outil payant dans sa demande de budget.
 2. **Catalogue de services** : chaque service a sa fiche dans Bureau (ce qu’il permet, comment s’y connecter). L’utilisateur ne voit jamais le mot MCP ni une adresse. Quand l’équipe a besoin d’un service, il clique sur « Connecter » et se connecte sur la page du service. Décidé le 21 décembre 2026 : Bureau doit rester utilisable par quelqu’un qui n’est pas technique.
 3. **MCP générique**, dans Réglages → Avancé : j’ajoute un serveur par son adresse, l’app liste ses outils, les classe et pré-remplit leur niveau d’autorisation, que j’ajuste
 4. **Meta Ads**, par le serveur MCP de Meta (`https://mcp.facebook.com/ads`). Depuis Claude Code ou un outil maison, [il faut sa propre app Meta](https://cassandra.app/learn/claude-google-ads-meta-ads-mcp).
@@ -936,19 +942,14 @@ L’app sera publiée en open source sur GitHub, avec un lien de téléchargemen
 - **Mac seulement au début.** Windows et Linux viendront plus tard, si des gens le demandent. Le client est Electron, ce qui laisse la porte ouverte.
 - **Un fichier `.dmg`**, un pour puce Apple et un pour Intel, téléchargé depuis la page des versions (« Releases ») du dépôt GitHub : on le glisse dans Applications et on l’ouvre.
 - **Aucun prérequis technique côté machine** : le moteur est embarqué dans l’app, sans Node.js, npm ni Docker à installer.
-- **Premier lancement guidé** : un écran dit ce qui manque (connexion à Claude, connexion à ChatGPT si on veut des employés GPT) et guide pas à pas. L’app ne demande jamais d’identifiants : la connexion passe par Claude Code ou Codex eux-mêmes (voir « Brancher l’abonnement Claude »).
-- **Avec ou sans Claude Code déjà installé, le résultat est le même.** Le Claude Agent SDK livre son propre exécutable de Claude Code (constaté dans la version 0.3.353 : un paquet par plateforme, dont `darwin-arm64` et `darwin-x64`), donc l’app embarque ce qu’il faut et n’exige pas d’installation séparée :
-  - **Déjà connecté à Claude Code** : l’app le détecte (`claude auth status`) et passe directement à la suite.
-  - **Pas installé ou pas connecté** : un bouton « Se connecter à Claude » lance `claude auth login` avec l’exécutable embarqué. Le navigateur s’ouvre sur la page de connexion d’Anthropic, l’utilisateur s’y connecte, et l’app n’a jamais vu ses identifiants. Il n’y a pas de terminal ni de commande à copier.
-  - **Pas d’abonnement Claude** : l’écran le dit clairement et renvoie vers la page d’abonnement d’Anthropic. L’app n’avance pas sans.
-- **Données hors de l’app** (dossier « Application Support » de l’utilisateur) : une mise à jour ou une réinstallation ne touche pas aux companies ni au journal.
+- **Premier lancement guidé.** Le premier écran propose « Se connecter à ChatGPT » et « Se connecter à Claude ». Un seul compte suffit. Le second peut être connecté plus tard dans **Réglages → Abonnements IA**.
+- **Les deux exécutables sont embarqués**, pour Intel et puce Apple. Bureau détecte les connexions existantes (`codex login status` et `claude auth status`). Si besoin, il lance `codex login` ou `claude auth login --claudeai`. L’utilisateur s’identifie dans son navigateur sur le site du fournisseur. Aucun identifiant ne transite par Bureau et aucun terminal n’est nécessaire.
+- **Données hors de l’app.** Une mise à jour ou une réinstallation conserve les companies et le journal dans le dossier « Application Support » de l’utilisateur.
 
 ### Ce qui reste un prérequis, même avec le `.dmg`
 
-- **Un abonnement Claude**, utilisé par le Claude Agent SDK. C’est le vrai frein pour le grand public : l’app ne fonctionne pas sans, et ce choix est volontaire (aucun identifiant n’est saisi dans l’app).
-- **Un abonnement ChatGPT Plus**, seulement pour les employés GPT.
-- **Décision** : l’app se greffe sur l’abonnement de chaque utilisateur, comme le font déjà d’autres outils (Paperclip, T3 Code). Pas de clé API par défaut.
-- **À vérifier avant l’étape 6** : que la connexion faite par l’exécutable embarqué est bien reprise par le moteur, et que l’exécutable embarqué et un Claude Code déjà installé se partagent proprement la même connexion. Pareil pour Codex : voir ce que le SDK de Codex embarque.
+- Pour faire travailler l’équipe, il faut son propre abonnement ChatGPT avec accès à Codex ou un abonnement Claude compatible avec Claude Code. Les deux sont nécessaires pour une équipe mixte. La démo fonctionne sans abonnement.
+- Avant l’étape 6, vérifier sur chaque famille de Mac la première connexion et la reprise d’une connexion existante par le moteur pour chacun des deux fournisseurs.
 
 ### Signature et publication
 
@@ -1128,11 +1129,11 @@ La company est une vraie boutique TikTok Shop (voir « Points à trancher »). E
 Après l’étape 5 et la validation de la V1 (voir « Distribution »).
 
 - [ ] Un `.dmg` signé et notarisé s’ouvre sur un Mac neuf, sans Node.js, sans terminal et sans avertissement de macOS
-- [ ] Le premier lancement guide la connexion à Claude (et à ChatGPT en option) sans jamais demander d’identifiants dans l’app
-- [ ] Testé sur deux Mac neufs : un sans Claude Code (l’app embarquée suffit, la connexion se fait par le navigateur) et un avec Claude Code déjà connecté (aucune reconnexion demandée)
+- [ ] Le premier lancement guide la connexion à ChatGPT ou à Claude sans jamais demander d’identifiants dans l’app
+- [ ] Sur Mac Intel et puce Apple, vérifier le premier lancement avec ChatGPT seul et avec Claude seul, puis avec un compte déjà connecté
 - [ ] Un tag de version publie la release automatiquement, et le README donne le lien de la dernière version
 - [ ] Une mise à jour automatique conserve les companies et le journal
-- [ ] Le README dit ce qui est exigé de l’utilisateur (abonnement Claude, et ChatGPT en option)
+- [ ] Le README indique qu’un abonnement ChatGPT avec accès à Codex ou un abonnement Claude suffit
 - [ ] La licence est choisie, `CREDITS.md` couvre la redistribution, et le dépôt ne contient aucun secret ni donnée personnelle
 
 ## Points à trancher

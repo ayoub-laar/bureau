@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { RoomId } from './scene/world/plan.ts';
-import type { ShareholderLook } from '@bureau/shared';
+import type { ShareholderLook, Subscriptions } from '@bureau/shared';
 
 export type Quality = 'auto' | 'haute' | 'moyenne' | 'basse';
 export type ViewMode = '3d' | '2d' | 'piece';
@@ -95,8 +95,8 @@ export interface BureauState {
   setFx: (fx: Partial<BureauState['fx']>) => void;
   /** Apparence de l'avatar d'Ayoub, lue sur le serveur. */
   shareholderLook: ShareholderLook | null;
-  /** ChatGPT est connecté sur le Mac : ses modèles se proposent. */
-  gpt: boolean;
+  /** Abonnements disponibles, relus après une connexion dans le navigateur. */
+  subscriptions: Subscriptions;
   /** Prénom de l'actionnaire. Vide tant qu'il ne l'a pas donné. */
   shareholderName: string;
   setShareholderName: (name: string) => void;
@@ -161,7 +161,7 @@ export const useBureau = create<BureauState>((set) => ({
   fx: { ao: true, bloom: true, smaa: true, shadows: true },
   setFx: (fx) => set((s) => ({ fx: { ...s.fx, ...fx } })),
   shareholderLook: null,
-  gpt: true,
+  subscriptions: { claude: false, gpt: false },
   shareholderName: '',
   setShareholderName: (shareholderName) => set({ shareholderName }),
   setShareholderLook: (shareholderLook) => set({ shareholderLook }),

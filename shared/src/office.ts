@@ -1,7 +1,7 @@
 import type { Effort, Skill, PayloadOf, BureauEvent, Charter, Company, ScreenContent } from './events.ts';
 import { charterLines, goalOf } from './founding.ts';
 import { baseMoodForQuota, type Mood } from './mood.ts';
-import { LOAD_TEST_EXTRAS, MODEL_INFO, teamTemplate, type Provider, type TeamMember } from './team.ts';
+import { fitModel, LOAD_TEST_EXTRAS, MODEL_INFO, teamTemplate, type Provider, type TeamMember } from './team.ts';
 import { ADMIN_MEMBER } from './admin.ts';
 
 /**
@@ -164,10 +164,6 @@ const PASSING_MOOD_MS: Partial<Record<Mood, number>> = { ravi: 45000, fete: 1200
 // ---------------------------------------------------------------------------
 // Équipe
 // ---------------------------------------------------------------------------
-/** Le même employé sur un modèle Claude, quand ChatGPT n'est pas connecté : personne n'est embauché sans pouvoir travailler. */
-export function onClaude<T extends { model: TeamMember['model'] }>(m: T): T {
-  return MODEL_INFO[m.model].provider === 'claude' ? m : { ...m, model: m.model === 'luna' ? 'haiku' : 'sonnet' };
-}
 /** Employés d'une company, dans l'ordre : la direction d'abord. */
 export function rosterOf(company: Pick<Company, 'team' | 'extras' | 'claudeOnly'>): TeamMember[] {
   const team = teamTemplate(company.team);
@@ -185,7 +181,7 @@ export function rosterOf(company: Pick<Company, 'team' | 'extras' | 'claudeOnly'
  * Tous les employés que la scène doit connaître : l'équipe de départ, puis les recrues du
  * journal, avec leur dernière fiche. Une company à équipe prête garde son modèle.
  */
-export function castOf(company: Pick<Company, 'team' | 'extras' | 'claudeOnly' | 'roster' | 'founders' | 'admin'>, events: BureauEvent[]): TeamMember[] {
+export function castOf(company: Pick<Company, 'team' | 'extras' | 'claudeOnly' | 'roster' | 'founders' | 'admin' | 'only'>, events: BureauEvent[]): TeamMember[] {
   const byId = new Map<string, TeamMember>();
   for (const m of company.roster === 'journal' ? (company.founders ?? []) : rosterOf(company)) byId.set(m.id, m as TeamMember);
   for (const e of events)
@@ -193,7 +189,7 @@ export function castOf(company: Pick<Company, 'team' | 'extras' | 'claudeOnly' |
   const all = [...byId.values()];
   const lead = all.find((m) => m.lead);
   const cast = lead ? [lead, ...all.filter((m) => m !== lead)] : all;
-  return company.admin ? [...cast, ADMIN_MEMBER] : cast;
+  return company.admin ? [...cast, fitModel(ADMIN_MEMBER, company.only)] : cast;
 }
 
 /** Chaise de réunion attribuée à chacun : toujours la même, d'une réunion à l'autre. */
@@ -239,7 +235,7 @@ function newAgent(m: TeamMember, lead: boolean): AgentState {
  * Bureau avant le premier événement. Une company créée par le parcours (`roster: journal`)
  * part vide : ses employés arrivent par `agent.hired`.
  */
-export function initialOffice(company: Pick<Company, 'team' | 'extras' | 'claudeOnly' | 'roster' | 'admin'>): OfficeState {
+export function initialOffice(company: Pick<Company, 'team' | 'extras' | 'claudeOnly' | 'roster' | 'admin' | 'only'>): OfficeState {
   const roster = company.roster === 'journal' ? [] : rosterOf(company);
   const agents: Record<string, AgentState> = {};
   const members: Record<string, TeamMember> = {};
@@ -248,7 +244,7 @@ export function initialOffice(company: Pick<Company, 'team' | 'extras' | 'claude
     members[m.id] = m;
   }
   // L'agent administratif a un poste, hors de l'équipe : ni réunion, ni tâche de la direction.
-  if (company.admin) agents[ADMIN_MEMBER.id] = newAgent(ADMIN_MEMBER, false);
+  if (company.admin) agents[ADMIN_MEMBER.id] = newAgent(fitModel(ADMIN_MEMBER, company.only), false);
   return {
     seq: -1,
     at: 0,
@@ -434,7 +430,7 @@ export function applyEvent(prev: OfficeState, e: BureauEvent): OfficeState {
     case 'company.founded': {
       const p = e.payload;
       s.foundation = null;
-      if (p.admin) s.agents[ADMIN_MEMBER.id] ??= newAgent(ADMIN_MEMBER, false);
+      if (p.admin) s.agents[ADMIN_MEMBER.id] ??= newAgent(fitModel(ADMIN_MEMBER, s.agents[s.leadId]?.provider), false);
       else delete s.agents[ADMIN_MEMBER.id];
       s.name = p.charter.name;
       s.charter = p.charter;

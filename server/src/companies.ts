@@ -8,7 +8,11 @@ import {
   GuidedSchema,
   HolderSchema,
   HoursSchema,
-  onClaude,
+  fitModel,
+  providerOf,
+  PROVIDER_NAMES,
+  singleProvider,
+  type Provider,
   suggestTeam,
   teamTemplate,
   figures,
@@ -97,6 +101,7 @@ export class Companies extends EventEmitter {
   /** Secrets des connecteurs, chiffrés. Chaque moteur ne lit que ceux de sa company. */
   private vault?: Vault;
   private browsers: boolean;
+  readonly claude: () => boolean;
   readonly gpt: () => boolean;
   /** Services branchés : un client par company, avec les jetons de cette company seulement. */
   private hub?: ServiceHub;
@@ -112,7 +117,8 @@ export class Companies extends EventEmitter {
     vault?: Vault;
     /** Remplace l'API de TikTok Shop : tests et essais, jamais une vraie boutique. */
     shopApi?: typeof fetch;
-    /** ChatGPT est-il connecté sur ce Mac ? Par défaut, oui. */
+    /** Connexions du Mac, relues après une connexion sans redémarrer les moteurs. */
+    claude?: () => boolean;
     gpt?: () => boolean;
     /** Un navigateur piloté par company réelle. Coupé dans les tests. */
     browsers?: boolean;
@@ -125,7 +131,8 @@ export class Companies extends EventEmitter {
     this.web = opts.web;
     this.vault = opts.vault;
     this.browsers = !!opts.browsers;
-    this.gpt = opts.gpt ?? (() => true);
+    this.claude = opts.claude ?? (() => 'run' in this.provider || !!this.provider.claude);
+    this.gpt = opts.gpt ?? (() => 'run' in this.provider || !!this.provider.gpt);
     this.photos = new Photos(this.dir + 'photos');
     if (this.vault) this.hub = new ServiceHub(this.vault, { 'tiktok-shop': new TikTokShop(this.photos, { fetch: opts.shopApi, now: this.now }) });
     mkdirSync(this.dir + 'companies', { recursive: true, mode: 0o700 });
@@ -164,7 +171,7 @@ export class Companies extends EventEmitter {
     this.engines.set(c.id, e);
     e.structure = (id) => this.registry.structure(id);
     e.shareholder = () => this.registry.shareholder();
-    e.gpt = this.gpt;
+    e.subscriptions = () => this.subscriptions;
     e.web = this.web;
     e.services = this.hub;
     // Profil du navigateur : un dossier par company, protégé comme un mot de passe.
@@ -250,13 +257,29 @@ export class Companies extends EventEmitter {
     this.emit('changed', done.company);
   }
 
-  /** Aucun identifiant, dossier, compte ou journal créé avant le contrôle des deux fenêtres Claude. */
+  get subscriptions() {
+    return { claude: this.claude(), gpt: this.gpt() };
+  }
+
+  /** Ne jamais utiliser un autre abonnement que celui affiché à l'actionnaire. */
+  private choose(only?: Provider) {
+    const accounts = this.subscriptions;
+    if (!accounts.claude && !accounts.gpt) throw new FoundationUnavailable('Connecte ChatGPT ou Claude dans les réglages. Aucune company créée.');
+    if (only && !accounts[only]) throw new FoundationUnavailable(PROVIDER_NAMES[only] + ' indisponible. Aucune company créée.');
+    return only ?? singleProvider(accounts);
+  }
+
+  /** Aucun identifiant, dossier, compte ou journal créé avant le contrôle des deux fenêtres de la direction. */
   async foundGuided(raw: unknown) {
     const g = GuidedSchema.parse(raw);
     if (hasSecret(g)) throw new Error('Secret détecté');
-    const provider = 'run' in this.provider ? this.provider : this.provider.claude;
-    if (!provider?.checkFoundation) throw new FoundationUnavailable('Claude indisponible. Aucune company créée.');
-    const reason = await provider.checkFoundation().catch(() => 'Impossible de vérifier le quota Claude.');
+    const only = this.choose(g.only);
+    const lead = fitModel(suggestTeam(g)[0]!, only);
+    const idProvider = providerOf(lead);
+    const name = PROVIDER_NAMES[idProvider];
+    const provider = 'run' in this.provider ? this.provider : this.provider[idProvider];
+    if (!provider?.checkFoundation) throw new FoundationUnavailable(name + ' indisponible. Aucune company créée.');
+    const reason = await provider.checkFoundation().catch(() => 'Impossible de vérifier le quota ' + name + '.');
     if (reason !== null) throw new FoundationUnavailable(reason);
     const id = 'cmp_' + randomUUID();
     const existing = this.registry.structures().find((s) => !s.demo);
@@ -281,7 +304,8 @@ export class Companies extends EventEmitter {
       accent: teamTemplate(team).accent,
       guided: true,
       roster: 'journal',
-      founders: [suggestTeam(g)[0]!],
+      only,
+      founders: [lead],
       demo: false,
       kind: 'reelle',
       extras: false,
@@ -307,8 +331,9 @@ export class Companies extends EventEmitter {
    */
   found(raw: unknown) {
     const c = CreationSchema.parse(raw);
-    if (!this.gpt()) c.members = c.members.map(onClaude);
     if (hasSecret(c)) throw new Error('Secret détecté');
+    const only = this.choose(c.only);
+    c.members = c.members.map((m) => fitModel(m, only));
     const slug = (t: string) =>
       t
         .normalize('NFD')
@@ -354,6 +379,7 @@ export class Companies extends EventEmitter {
       teamMode: c.teamMode,
       access: c.access,
       founders: c.members,
+      only,
     };
     const e = this.create(company);
     try {
@@ -438,6 +464,13 @@ export class Companies extends EventEmitter {
     return figures(s, this.revenues(structureId), today);
   }
   private writing = new Set<string>();
+  /** Une note appartient à la structure, qui peut réunir plusieurs équipes. */
+  administrator(structureId: string) {
+    const teams = this.real().filter((e) => e.company.structureId === structureId);
+    const only = teams[0]?.company.only;
+    if (only && teams.every((e) => e.company.only === only)) return fitModel(ADMIN_MEMBER, only);
+    return fitModel(ADMIN_MEMBER, singleProvider(this.subscriptions));
+  }
   /**
    * Note de l'agent administratif, sur demande d'Ayoub. Dans les locaux de chaque company
    * rattachée, on le voit travailler, sans qu'aucun chiffre n'entre dans leur journal.
@@ -445,8 +478,10 @@ export class Companies extends EventEmitter {
   async adminNote(structureId: string) {
     const s = this.registry.structure(structureId);
     if (!s || s.demo || s.form !== 'micro' || this.writing.has(structureId)) throw new Error('Note indisponible');
-    const provider = 'run' in this.provider ? this.provider : this.provider.claude;
-    if (!provider) throw new Error('Claude indisponible');
+    const agent = this.administrator(structureId);
+    const key = providerOf(agent);
+    const provider = 'run' in this.provider ? this.provider : this.provider[key];
+    if (!provider || !this.subscriptions[key]) throw new Error(PROVIDER_NAMES[key] + ' indisponible');
     const today = parisDay(new Date(this.now()));
     const offices = this.real().filter((e) => e.company.structureId === structureId && e.office.agents[ADMIN_MEMBER.id]?.present);
     const taskId = randomUUID();
@@ -473,7 +508,7 @@ export class Companies extends EventEmitter {
       ),
     );
     try {
-      const note = await adminNote(this.figures(structureId, today), provider, today);
+      const note = await adminNote(this.figures(structureId, today), provider, today, agent);
       this.registry.addNote(structureId, note);
       mark((e) => {
         e.write('action.done', { taskId, title: 'Note administrative remise à l’actionnaire' }, ADMIN_MEMBER.id, undefined, {
@@ -499,6 +534,7 @@ export class Companies extends EventEmitter {
       figures: this.figures(s.id),
       note: this.registry.lastNote(s.id),
       writing: this.writing.has(s.id),
+      adminModel: this.administrator(s.id).model,
       companies: [...this.engines.values(), this.demo as unknown as Live]
         .filter((l) => l.company.structureId === s.id)
         .map((l) => ({ id: l.company.id, name: l.company.name, subtitle: l.company.subtitle, kind: companyKind(l.company) })),

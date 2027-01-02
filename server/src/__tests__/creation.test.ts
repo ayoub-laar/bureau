@@ -69,6 +69,30 @@ it('l’assistant adapte l’équipe au type de projet et à l’avancement', ()
   expect(suggestTeam({ type: 'autre', stage: 'nouveau' })).toHaveLength(4);
 });
 
+it('mode avancé sur ChatGPT seul : équipe prête, démarrage différé, modèles et fiches', async () => {
+  const { companies, advance, calls } = setup();
+  const members = suggestTeam({ type: 'boutique', stage: 'existant' });
+  const company = companies.found(base({ only: 'gpt', teamMode: 'pret', members, start: false }));
+  expect(company.founders!.map((m) => m.model)).toEqual(['astra', 'sol', 'sol', 'terra', 'luna']);
+  const app = await buildApp(companies, { logLevel: 'silent' });
+  const url = '/api/engine?company=' + company.id;
+  try {
+    expect((await app.inject({ url })).json()).toMatchObject({ providers: ['gpt'], connection: null, gptConnection: null });
+    expect((await app.inject({ url, method: 'POST', payload: { type: 'start', mode: 'meeting', objective: 'Tester' } })).statusCode).toBe(200);
+  } finally {
+    await app.close();
+  }
+  const e = companies.engine(company.id)!;
+  for (let i = 0; i < members.length + 1; i++) {
+    advance();
+    await e.tick();
+  }
+  expect(calls[0]?.agent.model).toBe('astra');
+  e.command({ type: 'member', member: { ...members[0], model: 'sonnet' } });
+  expect(e.team[0]?.model).toBe('sol');
+  expect(e.team.slice(1).map((m) => m.model)).toEqual(['sol', 'sol', 'terra', 'luna']);
+});
+
 it('directrice seule : jour 0, arrivée, analyse initiale et budget distinct, sans réunion', async () => {
   const { companies, calls, advance } = setup();
   const company = companies.found(base());
